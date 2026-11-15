@@ -1,4 +1,4 @@
-#item
+﻿#item
 item.briquette.name=Briquette
 item.halfBriquette.name=Half Briquette
 item.methaneClathrate.name=Methane Clathrate
@@ -45,6 +45,7 @@ mte.common.tooltips1=The use of muffler can make the machine really silenced!
 mte.common.tooltips2=Production machine
 mte.common.tooltips3=Generator
 mte.common.tooltips4=§3Support Tec energy hatch
+mte.common.tooltips5=§bNo efficiency loss when overclocking
 
 mte.common.error.1=Pipe casing error
 
@@ -151,8 +152,27 @@ mte.tungstenSteelCrucible.tooltips4=§aHeat ≥ 70%%: 30%% speed bonus
 mte.tungstenSteelCrucible.tooltips5=§cFuel consumed only while running recipes
 mte.tungstenSteelCrucible.tooltips6=Fuel must go in dedicated Fuel Input Bus (25 slots)
 
+mte.ThermalDrill=Thermal Drill
+mte.ThermalDrill.tooltips1=§eAny furnace fuel is accepted; no EU or external steam is required
+mte.ThermalDrill.tooltips2=§bDescends IC2 mining pipes and mines ores in a §617x17§b area, one operation every §6160 ticks
+mte.ThermalDrill.tooltips3=§bSteam input buses supply mining pipes; steam output buses receive products
+mte.ThermalDrill.tooltips4=§bBurn time follows the fuel's furnace burn value
+mte.ThermalDrill.tooltips5=§cMining and burning pause when coal, pipes or output space runs out; burn time is saved
+mte.ThermalDrill.tooltips6=§bFurnace fuel is consumed from the steam input bus; there is no controller fuel slot
+mte.ThermalDrill.ui.fuel_source=Fuel: steam input bus
+mte.ThermalDrill.tooltips7=§bThe drill pipe descends from the center A position
+mte.ThermalDrill.hatch.steam_input_bus=Steam Input Bus (mining pipes)
+mte.ThermalDrill.hatch.steam_output_bus=Steam Output Bus (products)
+mte.ThermalDrill.ui.burn=Remaining burn time: %s ticks
+mte.ThermalDrill.ui.progress=Mining progress: %s%% (%s/%s ticks)
+GT5U.gui.text.recipe_result.thermal_drill_no_coal=No coal in the controller fuel slot
+GT5U.gui.text.recipe_result.thermal_drill_no_pipe=Waiting for mining pipes in the steam input bus
+GT5U.gui.text.recipe_result.thermal_drill_output_full=Output bus is full; mining paused
+GT5U.gui.text.recipe_result.thermal_drill_blocked=Cannot break the target block
+
 #Recipe
 tht.recipe.implosion_generator=Implosion Generator
+tht.recipe.kiln=§eKiln
 tht.recipe.CSCF=Czochralski Single Crystal Furnace
 tht.recipe.SAF=General Chemical Factory
 tht.recipe.NGES=Noble Gas Enrichment System

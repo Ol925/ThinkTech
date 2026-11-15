@@ -20,6 +20,7 @@ public class ThTMachineLoader {
     public static ItemStack StainlessCrucible;
     public static ItemStack TitaniumCrucible;
     public static ItemStack TungstenSteelCrucible;
+    public static ItemStack ThermalDrill;
 
     public static void loadMachine() {
         ExplosiveGenerator = new ThT_ImplosionGenerator(
@@ -93,5 +94,11 @@ public class ThTMachineLoader {
             "NameTungstenSteelCrucible",
             translateToLocalFormatted("mte.tungstenSteelCrucible")).getStackForm(1);
         ThTList.TungstenSteelCrucible.set(TungstenSteelCrucible);
+
+        ThermalDrill = new ThT_ThermalDrill(
+            27012,
+            "NameThermalDrill",
+            translateToLocalFormatted("mte.ThermalDrill")).getStackForm(1);
+        ThTList.ThermalDrill.set(ThermalDrill);
     }
 }

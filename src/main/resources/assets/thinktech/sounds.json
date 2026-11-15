@@ -1,0 +1,11 @@
+{
+  "steamboat_engine": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "thinktech:steamboat_engine",
+        "stream": false
+      }
+    ]
+  }
+}

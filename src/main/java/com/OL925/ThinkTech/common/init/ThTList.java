@@ -41,6 +41,7 @@ public enum ThTList {
     StainlessCrucible,
     TitaniumCrucible,
     TungstenSteelCrucible,
+    ThermalDrill,
 
     TestItem;
 
