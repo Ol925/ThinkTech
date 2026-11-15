@@ -157,20 +157,18 @@ mte.tungstenSteelCrucible.tooltips5=§c仅配方运行时消耗燃料
 mte.tungstenSteelCrucible.tooltips6=燃料需放入专用燃料输入舱（25槽）
 
 mte.ThermalDrill=热力钻机
-mte.ThermalDrill.tooltips1=§e接受所有具有熔炉燃值的燃料；无需供电或外部蒸汽，也不接收或存储 EU
-mte.ThermalDrill.tooltips2=§b沿钻管下钻，在 §617x17§b 范围内采掘矿石，每 §6160 tick§b 完成一个工作周期
-mte.ThermalDrill.tooltips3=§b蒸汽输入总线供应钻管，蒸汽输出总线接收产物
-mte.ThermalDrill.tooltips4=§b燃烧时间等于燃料的熔炉燃值
-mte.ThermalDrill.tooltips5=§c缺煤、缺钻管或输出堵塞时暂停采掘与燃烧，剩余燃烧时间写入存档
-mte.ThermalDrill.tooltips6=§b燃料由蒸汽输入总线供给；控制器没有独立燃料槽
+mte.ThermalDrill.tooltips1=§e使用常见的固体燃料，比如煤炭，无需电或蒸汽
+mte.ThermalDrill.tooltips2=§b在 §617x17§b 范围内采掘矿石，每论采矿耗时 §640 tick§b
+mte.ThermalDrill.tooltips3=§b请在输入总线里放入燃料和采矿管道
+mte.ThermalDrill.tooltips4=§b燃烧时间等同于它的燃烧刻
+mte.ThermalDrill.tooltips5=§c缺少燃料和采矿管道或输出堵塞时自动暂停
 mte.ThermalDrill.ui.fuel_source=燃料：蒸汽输入总线
-mte.ThermalDrill.tooltips7=§b钻管从结构中心 A 位下方下钻
 mte.ThermalDrill.hatch.steam_input_bus=蒸汽输入总线（钻管）
 mte.ThermalDrill.hatch.steam_output_bus=蒸汽输出总线（产物）
 mte.ThermalDrill.ui.burn=剩余燃烧时间：%s tick
 mte.ThermalDrill.ui.progress=采掘进度：%s%%（%s/%s tick）
-GT5U.gui.text.recipe_result.thermal_drill_no_coal=控制器燃料槽中没有煤
-GT5U.gui.text.recipe_result.thermal_drill_no_pipe=等待蒸汽输入总线供应钻管
+GT5U.gui.text.recipe_result.thermal_drill_no_coal=输入总线中没有煤
+GT5U.gui.text.recipe_result.thermal_drill_no_pipe=输入总线中没有采矿管道
 GT5U.gui.text.recipe_result.thermal_drill_output_full=输出总线已满，采掘暂停
 GT5U.gui.text.recipe_result.thermal_drill_blocked=无法破坏目标方块
 

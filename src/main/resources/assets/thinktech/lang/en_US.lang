@@ -153,20 +153,18 @@ mte.tungstenSteelCrucible.tooltips5=§cFuel consumed only while running recipes
 mte.tungstenSteelCrucible.tooltips6=Fuel must go in dedicated Fuel Input Bus (25 slots)
 
 mte.ThermalDrill=Thermal Drill
-mte.ThermalDrill.tooltips1=§eAny furnace fuel is accepted; no EU or external steam is required
-mte.ThermalDrill.tooltips2=§bDescends IC2 mining pipes and mines ores in a §617x17§b area, one operation every §6160 ticks
-mte.ThermalDrill.tooltips3=§bSteam input buses supply mining pipes; steam output buses receive products
-mte.ThermalDrill.tooltips4=§bBurn time follows the fuel's furnace burn value
-mte.ThermalDrill.tooltips5=§cMining and burning pause when coal, pipes or output space runs out; burn time is saved
-mte.ThermalDrill.tooltips6=§bFurnace fuel is consumed from the steam input bus; there is no controller fuel slot
+mte.ThermalDrill.tooltips1=§eUses common solid fuels such as coal; no electricity or steam is required
+mte.ThermalDrill.tooltips2=§bMines ores in a §617x17§b area; each mining cycle takes §640 ticks
+mte.ThermalDrill.tooltips3=§bPut fuel and mining pipes in the input bus
+mte.ThermalDrill.tooltips4=§bBurn time equals the fuel's burn ticks
+mte.ThermalDrill.tooltips5=§cAutomatically pauses when fuel or mining pipes are missing, or output is blocked
 mte.ThermalDrill.ui.fuel_source=Fuel: steam input bus
-mte.ThermalDrill.tooltips7=§bThe drill pipe descends from the center A position
 mte.ThermalDrill.hatch.steam_input_bus=Steam Input Bus (mining pipes)
 mte.ThermalDrill.hatch.steam_output_bus=Steam Output Bus (products)
 mte.ThermalDrill.ui.burn=Remaining burn time: %s ticks
 mte.ThermalDrill.ui.progress=Mining progress: %s%% (%s/%s ticks)
-GT5U.gui.text.recipe_result.thermal_drill_no_coal=No coal in the controller fuel slot
-GT5U.gui.text.recipe_result.thermal_drill_no_pipe=Waiting for mining pipes in the steam input bus
+GT5U.gui.text.recipe_result.thermal_drill_no_coal=No coal in the input bus
+GT5U.gui.text.recipe_result.thermal_drill_no_pipe=No mining pipes in the input bus
 GT5U.gui.text.recipe_result.thermal_drill_output_full=Output bus is full; mining paused
 GT5U.gui.text.recipe_result.thermal_drill_blocked=Cannot break the target block
 

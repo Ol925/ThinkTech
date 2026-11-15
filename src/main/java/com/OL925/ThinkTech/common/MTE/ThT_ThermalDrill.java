@@ -73,15 +73,15 @@ import mods.railcraft.common.blocks.hidden.TileHidden;
  * <p>
  * The controller sits at a corner of a 3x2x3 bronze structure. The drill shaft is the center A
  * position (A=1, C=1) and descends IC2 mining pipes below the structure, mirroring the vanilla LV
- * {@code MTEMiner} cycle (17x17 area, 160 ticks per descent/mining operation). The only power
- * source is coal in the controller's dedicated fuel slot; every work tick consumes one burn tick.
- * Outputs are inserted atomically into the attached steam output bus so a blocked output pauses
- * mining instead of voiding drops.
+ * {@code MTEMiner} cycle (17x17 area), running at 4x speed: 40 ticks per descent/mining operation.
+ * The only power source is furnace fuel in the steam input bus; every work tick consumes one burn
+ * tick. Outputs are inserted atomically into the attached steam output bus so a blocked output
+ * pauses mining instead of voiding drops.
  */
 public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill>
         implements ISurvivalConstructable {
 
-    private static final int CYCLE_TICKS = 160;
+    private static final int CYCLE_TICKS = 20;
     private static final int MINING_RADIUS = 8;
     /** Vanilla LV miner fortune/tier used for OreManager drops. */
     private static final int MACHINE_TIER = 1;
@@ -846,8 +846,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips3"))
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips5"))
-            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips6"))
-            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips7"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips2"))
             .beginStructureBlock(3, 2, 3, false)
             .addController("Front top")
