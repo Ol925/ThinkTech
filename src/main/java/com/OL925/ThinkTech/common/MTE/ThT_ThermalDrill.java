@@ -68,22 +68,12 @@ import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.MTEHatchSteam
 import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.MTEHatchSteamBusOutput;
 import mods.railcraft.common.blocks.hidden.TileHidden;
 
-/**
- * Coal-powered GT multiblock ore miner.
- * <p>
- * The controller sits at a corner of a 3x2x3 bronze structure. The drill shaft is the center A
- * position (A=1, C=1) and descends IC2 mining pipes below the structure, mirroring the vanilla LV
- * {@code MTEMiner} cycle (17x17 area), running at 4x speed: 40 ticks per descent/mining operation.
- * The only power source is furnace fuel in the steam input bus; every work tick consumes one burn
- * tick. Outputs are inserted atomically into the attached steam output bus so a blocked output
- * pauses mining instead of voiding drops.
- */
 public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill>
         implements ISurvivalConstructable {
 
     private static final int CYCLE_TICKS = 20;
     private static final int MINING_RADIUS = 8;
-    /** Vanilla LV miner fortune/tier used for OreManager drops. */
+
     private static final int MACHINE_TIER = 1;
 
     private static final String STRUCTURE_PIECE_MAIN = "main";
@@ -93,9 +83,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         .getCasingTextureForId(GTUtility.getCasingTextureIndex(GregTechAPI.sBlockCasings1, BRONZE_CASING_META));
     private static final int BRONZE_CASING_INDEX = Textures.BlockIcons.getTextureIndex(BRONZE_CASING);
 
-    // StructureLib normal scan: 3x2x3, controller offset (0, 0, 0).
-    // The B frame directly below the controller is the drill guide; it may be replaced by a
-    // mining pipe / pipe tip once the drill descends through it.
     private static final String[][] Shape = new String[][] {
         { "~CA", "B B" },
         { "AAA", "   " },
@@ -106,13 +93,12 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     private final ArrayList<ChunkPosition> oreBlockPositions = new ArrayList<>();
     private final XSTR rng = new XSTR();
 
-    /** Center shaft (A=1, C=1) in world coordinates, relative to the controller facing. */
     private int mShaftX;
     private int mShaftZ;
-    /** Drill tip depth relative to the controller Y coordinate. Zero means no pipe placed yet. */
+
     private int mTipDepth = 0;
     private int mBurnTime = 0;
-    /** Drops that did not fit into the output bus on the last attempt, used to pause precisely. */
+
     private List<ItemStack> mPendingDrops = null;
     private boolean mBlocked = false;
     private long mBlockedUntil = 0L;
@@ -145,9 +131,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
                         .hint(1)
                         .buildAndChain(Casings.BronzePlatedBricks.asElement()))
                 .addElement('B', ofFrame(Materials.Bronze))
-                // C is a Railcraft hidden tracking tile. BlockHidden is air-like, has no item and
-                // can expire, so air is accepted too; otherwise the machine could not be built or
-                // would break when the hidden tile disappears.
                 .addElement(
                     'C',
                     ofChain(
@@ -165,14 +148,12 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     @Override
     public void checkMachine(IGregTechTileEntity aBaseMetaTileEntity, ItemStack aStack, List<StructureError> errors) {
         if (!checkPiece(STRUCTURE_PIECE_MAIN, 0, 0, 0, errors)) {
-            // Keep mTipDepth/shaft position so a disabled machine can still retract its pipe.
             oreBlockPositions.clear();
             mPendingDrops = null;
             mBlocked = false;
             return;
         }
-        // A structure change can happen while the machine is running; always resynchronize with the
-        // actual pipe column instead of trusting a stale depth.
+
         updateShaftPosition(aBaseMetaTileEntity);
         mTipDepth = scanTipDepth(aBaseMetaTileEntity);
         fillOreList(aBaseMetaTileEntity);
@@ -271,8 +252,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     @Nonnull
     @Override
     public CheckRecipeResult checkProcessing() {
-        // A pending output transaction must fit before a new cycle starts; otherwise the machine
-        // would burn fuel and immediately stall on the final tick.
+
         if (mPendingDrops != null && !storeItems(mPendingDrops, true, false)) {
             return SimpleCheckRecipeResult.ofFailure("thermal_drill_output_full");
         }
@@ -343,18 +323,14 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             recipeCheckImmediately = true;
         }
 
-        // Auto-resume when coal, pipes or output space appear without a nearby inventory event.
         if (mMachine && mMaxProgresstime == 0 && aTick % 20 == 0) {
             recipeCheckImmediately = true;
         }
 
-        // While paused on a full output, periodically re-test the pending transaction. This also
-        // covers output buses whose contents were changed by an item pipe rather than our eject.
         if (mPendingDrops != null && aTick % 20 == 0 && storeItems(mPendingDrops, true, false)) {
             recipeCheckImmediately = true;
         }
 
-        // MTEHatchSteamBusOutput disables GT's own auto-eject, so push its contents manually.
         if (aTick % 8 == 0) {
             boolean freedSpace = false;
             for (MTEHatchOutputBus bus : validMTEList(mOutputBusses)) {
@@ -382,7 +358,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return mineCachedOre(base);
     }
 
-    /** Mines one cached ore in the current layer. The ore position is kept when output is blocked. */
     private boolean mineCachedOre(IGregTechTileEntity base) {
         while (!oreBlockPositions.isEmpty()) {
             ChunkPosition oreBlockPos = oreBlockPositions.remove(0);
@@ -403,7 +378,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return false;
     }
 
-    /** Descends the pipe one block and mines whatever is directly below the old tip. */
     private boolean descendAndMine(IGregTechTileEntity base) {
         int x = mShaftX;
         int z = mShaftZ;
@@ -412,7 +386,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
 
         if (targetY < 0 || GTUtility.getBlockHardnessAt(base.getWorld(), x, targetY, z) < 0
             || !canFakePlayerInteract(base, x, targetY, z)) {
-            // Bottom of the world, bedrock or a protected block: shut down and retract the pipe.
             base.disableWorking();
             mMaxProgresstime = 0;
             return false;
@@ -439,7 +412,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             return false;
         }
 
-        // All checks passed; mutate the world and inventories.
         if (base.getWorld().getBlock(x, y + mTipDepth, z) == DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK) {
             base.getWorld()
                 .setBlock(x, y + mTipDepth, z, DrillingLogicDelegate.MINING_PIPE_BLOCK);
@@ -514,7 +486,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         }
     }
 
-    /** The drill shaft is the center A position: A=1, C=1 relative to the controller. */
     private void updateShaftPosition(IGregTechTileEntity base) {
         Vec3Impl offset = getExtendedFacing().getWorldOffset(new Vec3Impl(1, 0, 1));
         mShaftX = base.getXCoord() + offset.get0();
@@ -532,10 +503,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             true);
     }
 
-    /**
-     * Retracts the center shaft one pipe block at a time while the machine is disabled. The GT
-     * delegate cannot be reused here because it is hard-wired to the controller's own X/Z.
-     */
     private void retractPipe(IGregTechTileEntity base, long tick) {
         if (mTipDepth >= 0) return;
         if (tick % (CYCLE_TICKS / 5) != 0) return;
@@ -628,7 +595,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return false;
     }
 
-    /** Consumes one work tick of burn time, igniting a fresh furnace fuel item when empty. */
     private boolean consumeBurnTick() {
         if (mBurnTime <= 0) {
             if (!consumeFuelFromInputBus()) return false;
@@ -661,17 +627,12 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return storeItems(Collections.singletonList(GTUtility.copyAmount(count, stack)), simulate, allowInputSlots);
     }
 
-    /**
-     * Atomically stores all given stacks. The whole list is simulated first, so a failed call never
-     * inserts a partial drop list. This is what guarantees blocks and products are neither lost nor
-     * duplicated when the output bus is full.
-     */
     private boolean storeItems(List<ItemStack> stacks, boolean simulate, boolean includeInputBusses) {
         List<SlotState> slots = snapshotSlots(includeInputBusses);
         for (ItemStack stack : stacks) {
             if (stack == null || stack.stackSize <= 0) continue;
             int remaining = stack.stackSize;
-            // Fill partially used matching slots first so stacks stay compact.
+
             for (SlotState slot : slots) {
                 if (remaining <= 0) break;
                 if (slot.stack == null || !GTUtility.areStacksEqual(slot.stack, stack)) continue;
@@ -847,6 +808,8 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips2"))
+            .addInfo("添加者：§4§nOL925")
+            .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(3, 2, 3, false)
             .addController("Front top")
             .addCasingInfoExactly("Bronze Plated Bricks", 6, false)
