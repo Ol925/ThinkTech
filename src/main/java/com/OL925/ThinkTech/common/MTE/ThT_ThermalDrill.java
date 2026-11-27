@@ -29,7 +29,10 @@ import com.OL925.ThinkTech.Tags;
 import com.OL925.ThinkTech.gui.ThT_ThermalDrillGui;
 import com.google.common.collect.ImmutableList;
 import com.gtnewhorizon.structurelib.StructureLibAPI;
+import com.gtnewhorizon.structurelib.alignment.IAlignmentLimits;
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
+import com.gtnewhorizon.structurelib.alignment.enumerable.Flip;
+import com.gtnewhorizon.structurelib.alignment.enumerable.Rotation;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
@@ -56,6 +59,8 @@ import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.recipe.check.SimpleCheckRecipeResult;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.structure.error.StructureError;
+import gregtech.api.structure.error.StructureErrors;
+import gregtech.api.structure.error.TranslatableText;
 import gregtech.api.util.GTItemTransfer;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
@@ -99,7 +104,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     private int mTipDepth = 0;
     private int mBurnTime = 0;
 
-    private List<ItemStack> mPendingDrops = null;
+    private ChunkPosition mPendingMiningPosition = null;
     private boolean mBlocked = false;
     private long mBlockedUntil = 0L;
 
@@ -114,6 +119,13 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     @Override
     public IMetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
         return new ThT_ThermalDrill(mName);
+    }
+
+    @Override
+    protected IAlignmentLimits getInitialAlignmentLimits() {
+        return (direction, rotation, flip) -> direction.offsetY == 0 && direction != ForgeDirection.UNKNOWN
+            && rotation == Rotation.NORMAL
+            && flip == Flip.NONE;
     }
 
     @Override
@@ -145,9 +157,20 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
 
     @Override
     public void checkMachine(IGregTechTileEntity aBaseMetaTileEntity, ItemStack aStack, List<StructureError> errors) {
-        if (!checkPiece(STRUCTURE_PIECE_MAIN, 0, 0, 0, errors)) {
+        boolean structureValid = checkPiece(STRUCTURE_PIECE_MAIN, 0, 0, 0, errors);
+        if (mInputBusses.isEmpty()) {
+            errors.add(StructureErrors.of(
+                "GT5U.gui.text.structure_error.missing_hatch",
+                TranslatableText.lang(DrillHatch.STEAM_INPUT_BUS.getDescriptionLangKey())));
+        }
+        if (mOutputBusses.isEmpty()) {
+            errors.add(StructureErrors.of(
+                "GT5U.gui.text.structure_error.missing_hatch",
+                TranslatableText.lang(DrillHatch.STEAM_OUTPUT_BUS.getDescriptionLangKey())));
+        }
+        if (!structureValid || !errors.isEmpty()) {
             oreBlockPositions.clear();
-            mPendingDrops = null;
+            mPendingMiningPosition = null;
             mBlocked = false;
             return;
         }
@@ -155,7 +178,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         updateShaftPosition(aBaseMetaTileEntity);
         mTipDepth = scanTipDepth(aBaseMetaTileEntity);
         fillOreList(aBaseMetaTileEntity);
-        mPendingDrops = null;
+        mPendingMiningPosition = null;
         mBlocked = false;
     }
 
@@ -247,10 +270,10 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     @Override
     public CheckRecipeResult checkProcessing() {
 
-        if (mPendingDrops != null && !storeItems(mPendingDrops, true, false)) {
+        if (mPendingMiningPosition != null && !hasPendingOutputRoom()) {
             return SimpleCheckRecipeResult.ofFailure("thermal_drill_output_full");
         }
-        mPendingDrops = null;
+        mPendingMiningPosition = null;
 
         if (mBlocked) {
             if (mTotalRunTime < mBlockedUntil) {
@@ -320,7 +343,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             recipeCheckImmediately = true;
         }
 
-        if (mPendingDrops != null && aTick % 20 == 0 && storeItems(mPendingDrops, true, false)) {
+        if (mPendingMiningPosition != null && aTick % 20 == 0 && hasPendingOutputRoom()) {
             recipeCheckImmediately = true;
         }
 
@@ -339,7 +362,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
                     freedSpace = true;
                 }
             }
-            if (freedSpace && mPendingDrops != null) recipeCheckImmediately = true;
+            if (freedSpace && mPendingMiningPosition != null) recipeCheckImmediately = true;
         }
     }
 
@@ -395,8 +418,9 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             }
             drops = OreManager
                 .mineBlock(rng, base.getWorld(), x, targetY, z, false, MACHINE_TIER, true, true);
+            rng.setSeed(seed);
             if (!storeItems(drops, true, false)) {
-                mPendingDrops = copyStacks(drops);
+                mPendingMiningPosition = new ChunkPosition(x, targetY, z);
                 return false;
             }
         }
@@ -420,7 +444,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         base.getWorld()
             .setBlock(x, targetY, z, DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK);
         mTipDepth--;
-        mPendingDrops = null;
+        mPendingMiningPosition = null;
         fillOreList(base);
         return true;
     }
@@ -436,19 +460,30 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         rng.setSeed(seed);
 
         if (!storeItems(drops, true, false)) {
-            mPendingDrops = copyStacks(drops);
+            mPendingMiningPosition = new ChunkPosition(x, y, z);
             return false;
         }
         storeItems(drops, false, false);
         OreManager.mineBlock(rng, base.getWorld(), x, y, z, false, MACHINE_TIER, false, true);
-        mPendingDrops = null;
+        mPendingMiningPosition = null;
         return true;
     }
 
-    private static List<ItemStack> copyStacks(List<ItemStack> stacks) {
-        List<ItemStack> copy = new ArrayList<>(stacks.size());
-        for (ItemStack stack : stacks) copy.add(GTUtility.copy(stack));
-        return copy;
+    private boolean hasPendingOutputRoom() {
+        IGregTechTileEntity base = getBaseMetaTileEntity();
+        int x = mPendingMiningPosition.chunkPosX;
+        int y = mPendingMiningPosition.chunkPosY;
+        int z = mPendingMiningPosition.chunkPosZ;
+        Block block = base.getWorld().getBlock(x, y, z);
+        int meta = base.getWorld().getBlockMetadata(x, y, z);
+        // A removed ore will be skipped by mineCachedOre. Shaft blocks are still mined on descent.
+        if (block.isAir(base.getWorld(), x, y, z) || !needsDescent() && !GTUtility.isOre(block, meta)) {
+            return true;
+        }
+        long seed = rng.getSeed();
+        List<ItemStack> drops = OreManager.mineBlock(rng, base.getWorld(), x, y, z, false, MACHINE_TIER, true, true);
+        rng.setSeed(seed);
+        return storeItems(drops, true, false);
     }
 
     private void fillOreList(IGregTechTileEntity base) {
@@ -725,7 +760,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
     public void loadNBTData(NBTTagCompound aNBT) {
         super.loadNBTData(aNBT);
         mBurnTime = Math.max(0, aNBT.getInteger("mBurnTime"));
-        mPendingDrops = null;
+        mPendingMiningPosition = null;
         mBlocked = false;
     }
 

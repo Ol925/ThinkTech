@@ -2,6 +2,7 @@ package com.OL925.ThinkTech.common.init;
 
 import gregtech.api.enums.ItemList;
 import gregtech.api.util.GTModHandler;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 import com.OL925.ThinkTech.Recipe.*;
@@ -24,6 +25,10 @@ public class RecipeLoader {
         GTModHandler.addCraftingRecipe(
             ThTList.Kiln.get(1),
             new Object[] { "CCC", "CMC", "CCC", 'M', ItemList.Hull_Bronze_Bricks, 'C', ItemList.Firebrick.get(1) });
+        GTModHandler.addCraftingRecipe(
+            ThTList.ThermalDrill.get(1),
+            new Object[] { "BBB", "GRG", "BBB", 'B', "plateBronze", 'G', "gearGtIron", 'R',
+                new ItemStack(Items.redstone) });
     }
 
     public static void registerSmelting() {
