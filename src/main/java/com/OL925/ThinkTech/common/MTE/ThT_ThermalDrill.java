@@ -116,8 +116,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return new ThT_ThermalDrill(mName);
     }
 
-    // ==================== Structure ====================
-
     @Override
     public IStructureDefinition<ThT_ThermalDrill> getStructureDefinition() {
         if (STRUCTURE_DEFINITION == null) {
@@ -171,8 +169,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         if (mMachine) return -1;
         return survivalBuildPiece(STRUCTURE_PIECE_MAIN, stackSize, 0, 0, 0, elementBudget, env, false, true);
     }
-
-    // ==================== Steam bus hatch elements ====================
 
     private enum DrillHatch implements IHatchElement<ThT_ThermalDrill> {
 
@@ -247,8 +243,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return mOutputBusses.add(bus);
     }
 
-    // ==================== Drilling cycle ====================
-
     @Nonnull
     @Override
     public CheckRecipeResult checkProcessing() {
@@ -281,7 +275,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
 
     @Override
     public boolean onRunningTick(ItemStack aStack) {
-        // Shutdown, structure loss and player disable all stop the sound loop and the fuel burn.
         if (!getBaseMetaTileEntity().isAllowedToWork()) {
             mMaxProgresstime = 0;
             return false;
