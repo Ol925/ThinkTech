@@ -154,7 +154,7 @@ mte.tungstenSteelCrucible.tooltips6=Fuel must go in dedicated Fuel Input Bus (25
 
 mte.ThermalDrill=Thermal Drill
 mte.ThermalDrill.tooltips1=§eUses common solid fuels such as coal; no electricity or steam is required
-mte.ThermalDrill.tooltips2=§bMines ores in a §617x17§b area; each mining cycle takes §640 ticks
+mte.ThermalDrill.tooltips2=§bMines ores in a §617x17§b area; each mining cycle takes §620 ticks
 mte.ThermalDrill.tooltips3=§bPut fuel and mining pipes in the input bus
 mte.ThermalDrill.tooltips4=§bBurn time equals the fuel's burn ticks
 mte.ThermalDrill.tooltips5=§cAutomatically pauses when fuel or mining pipes are missing, or output is blocked

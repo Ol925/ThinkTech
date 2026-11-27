@@ -158,7 +158,7 @@ mte.tungstenSteelCrucible.tooltips6=燃料需放入专用燃料输入舱（25槽
 
 mte.ThermalDrill=热力钻机
 mte.ThermalDrill.tooltips1=§e使用常见的固体燃料，比如煤炭，无需电或蒸汽
-mte.ThermalDrill.tooltips2=§b在 §617x17§b 范围内采掘矿石，每轮采矿耗时 §640 tick§b
+mte.ThermalDrill.tooltips2=§b在 §617x17§b 范围内采掘矿石，每轮采矿耗时 §620 tick§b
 mte.ThermalDrill.tooltips3=§b请在输入总线里放入燃料和采矿管道
 mte.ThermalDrill.tooltips4=§b燃烧时间等同于它的燃烧刻
 mte.ThermalDrill.tooltips5=§c缺少燃料和采矿管道或输出堵塞时自动暂停
