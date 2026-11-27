@@ -538,8 +538,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         return mTipDepth == 0 || oreBlockPositions.isEmpty();
     }
 
-    // ==================== Fuel ====================
-
     private static int getFuelBurnTime(ItemStack stack) {
         return stack == null ? 0 : GTModHandler.getFuelValue(stack);
     }
@@ -602,8 +600,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         mBurnTime--;
         return true;
     }
-
-    // ==================== Bus item transactions ====================
 
     private boolean pullInputs(Item item, int count, boolean simulate) {
         for (MTEHatchInputBus bus : validMTEList(mInputBusses)) {
@@ -717,8 +713,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         }
     }
 
-    // ==================== Lifecycle / persistence ====================
-
     @Override
     public void onFirstTick(IGregTechTileEntity aBaseMetaTileEntity) {
         super.onFirstTick(aBaseMetaTileEntity);
@@ -741,8 +735,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
         mPendingDrops = null;
         mBlocked = false;
     }
-
-    // ==================== Textures / GUI / sound ====================
 
     @Override
     public ITexture[] getTexture(IGregTechTileEntity aBaseMetaTileEntity, ForgeDirection side, ForgeDirection facing,
@@ -796,8 +788,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             true);
     }
 
-    // ==================== Tooltip ====================
-
     @Override
     protected MultiblockTooltipBuilder createTooltip() {
         MultiblockTooltipBuilder tt = new MultiblockTooltipBuilder();
@@ -820,8 +810,6 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             .toolTipFinisher();
         return tt;
     }
-
-    // ==================== Misc ====================
 
     @Override
     public boolean showRecipeTextInGUI() {
