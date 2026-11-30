@@ -1,6 +1,7 @@
 package com.OL925.ThinkTech.Recipe;
 
 import static bartworks.system.material.WerkstoffLoader.SodiumNitrate;
+import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GregTech;
 import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.OrePrefixes.dust;
@@ -254,8 +255,8 @@ public class MaterialsRecipePool {
                 .duration(20 * 45)
                 .addTo(ThTRecipeMap.GeneralChemicalFactory);
 
-        ItemStack indium_comb = GTBees.combs.getStackForType(CombType.INDIUM, 12);
-        if (indium_comb != null) {
+        if (Forestry.isModLoaded()) {
+            ItemStack indium_comb = GTBees.combs.getStackForType(CombType.INDIUM, 12);
             GTValues.RA.stdBuilder()
                        .fluidInputs(ThTMaterial.Sxcqyry.getFluidOrGas(4000))
                        .fluidOutputs(ThTMaterial.Dndcq.getFluidOrGas(2500))
