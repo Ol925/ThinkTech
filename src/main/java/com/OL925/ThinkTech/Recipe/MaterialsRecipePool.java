@@ -1,6 +1,7 @@
 package com.OL925.ThinkTech.Recipe;
 
 import static bartworks.system.material.WerkstoffLoader.SodiumNitrate;
+import static gregtech.api.enums.Mods.Forestry;
 import static gregtech.api.enums.Mods.GregTech;
 import static gregtech.api.enums.Mods.IndustrialCraft2;
 import static gregtech.api.enums.OrePrefixes.dust;
@@ -20,10 +21,13 @@ import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
+import gregtech.common.items.CombType;
+import gregtech.loaders.misc.GTBees;
 import gtPlusPlus.core.material.MaterialsElements;
 
 import gtnhlanth.common.register.WerkstoffMaterialPool;
 import ic2.api.item.IC2Items;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -250,6 +254,19 @@ public class MaterialsRecipePool {
                 .eut(RECIPE_HV)
                 .duration(20 * 45)
                 .addTo(ThTRecipeMap.GeneralChemicalFactory);
+
+        if (Forestry.isModLoaded()) {
+            ItemStack indium_comb = GTBees.combs.getStackForType(CombType.INDIUM, 12);
+            GTValues.RA.stdBuilder()
+                       .fluidInputs(ThTMaterial.Sxcqyry.getFluidOrGas(4000))
+                       .fluidOutputs(ThTMaterial.Dndcq.getFluidOrGas(2500))
+                       .itemInputs(ThTList.IRON_CATALYST.get(0), indium_comb)
+                       .itemOutputs(Materials.Indium.getDust(12))
+                       .eut(RECIPE_HV)
+                       .duration(20 * 45)
+                       .addTo(ThTRecipeMap.GeneralChemicalFactory);
+        }
+
     }
 }
 //        GTValues.RA.stdBuilder()
