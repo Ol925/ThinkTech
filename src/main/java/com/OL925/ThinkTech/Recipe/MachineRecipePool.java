@@ -921,9 +921,9 @@ public class MachineRecipePool {
             .eut(30).duration(300).circuit(2).specialValue(2)
             .addTo(ThTRecipeMap.Crucible);
 
-        // 黑铜+银+钢 → 黑钢
+        // 黑铜+镍+钢 → 黑钢
         GTValues.RA.stdBuilder()
-            .itemInputs(Materials.BlackBronze.getDust(1), Materials.Silver.getDust(1),
+            .itemInputs(Materials.BlackBronze.getDust(1), Materials.Nickel.getDust(1),
                 Materials.Steel.getDust(3))
             .fluidOutputs(Materials.BlackSteel.getMolten(720))
             .eut(30).duration(300).circuit(3).specialValue(2)
