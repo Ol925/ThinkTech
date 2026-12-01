@@ -260,7 +260,7 @@ public class MaterialsRecipePool {
             GTValues.RA.stdBuilder()
                        .fluidInputs(ThTMaterial.Sxcqyry.getFluidOrGas(4000))
                        .fluidOutputs(ThTMaterial.Dndcq.getFluidOrGas(2500))
-                       .itemInputs(ThTList.IRON_CATALYST.get(0), indium_comb)
+                       .itemInputs(indium_comb)
                        .itemOutputs(Materials.Indium.getDust(12))
                        .eut(RECIPE_HV)
                        .duration(20 * 45)
