@@ -172,22 +172,24 @@ GT5U.gui.text.recipe_result.thermal_drill_blocked=Cannot break the target block
 
 mte.50DF=Wartsila 50DF
 mte.50DF.tooltips1=§eLarge multi-fuel piston generator multiblock
-mte.50DF.tooltips2=§bAccepts Diesel, Gas, and Rocket fuels; maintenance-free
+mte.50DF.tooltips2=§bConcurrently burns all Diesel, Gas, and Rocket fuels (highest EU/L first when bottlenecked); maintenance-free
 mte.50DF.tooltips3=§bExponential efficiency: η = η_max * exp(-C / R), R = oxidizer / fuel
 mte.50DF.tooltips4=§bOxidizer: Oxygen (cap §6325%%§b) / Liquid Oxygen (preferred, cap §6925%%§b); Gas/Diesel C=0.20, Rocket C=0.025
 mte.50DF.tooltips5=§bContinuous auxiliaries per fuel volume: §eLubricant 2%% §f/ §eNitrogen 200%% §f/ §eDistilled Water 100%%§b (bottlenecked)
 mte.50DF.tooltips6=§cNo power cap (limited only by dynamo hatches); excess energy is voided
-mte.50DF.tooltips7=§bBuilt-in §6200,000,000 EU§b virtual energy pool: Storage Mode charges pool first then outputs to dynamos; Normal Mode discharges pool when generation is 0
+mte.50DF.tooltips7=§bBuilt-in §62,000,000,000 EU§b virtual energy pool: Storage Mode charges pool first then outputs to dynamos; Normal Mode discharges pool when generation is 0
 mte.50DF.mode.0=Normal Mode
 mte.50DF.mode.1=Energy Storage Mode
 mte.50DF.info.eut=Output: %s EU/t
 mte.50DF.info.eff=Efficiency: %s%%
+mte.50DF.info.fuels=Active Fuel Threads (%s): %s
 mte.50DF.info.oxidizer=Oxidizer: %s
 mte.50DF.info.oxidizer.oxygen=Oxygen
 mte.50DF.info.oxidizer.liquid_oxygen=Liquid Oxygen
 mte.50DF.info.rates=Rates (/s): Fuel %s L | Ox %s L | Lub %s L | N2 %s L | DW %s L
 mte.50DF.info.energy_pool=Internal Energy Pool: %s / %s EU (%s%%)
 mte.50DF.info.discharge=Pool Discharge: %s EU/t
+mte.50DF.ui.fuel_consumption=§eActive Fuel Consumption:
 GT5U.gui.text.recipe_result.tht_50df_no_oxidizer=Missing oxidizer (Oxygen or Liquid Oxygen) in input hatch
 GT5U.gui.text.recipe_result.tht_50df_missing_aux=Missing operating fluids (Lubricant, Nitrogen, or Distilled Water)
 

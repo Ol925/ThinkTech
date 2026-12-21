@@ -17,7 +17,9 @@ import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.annotation.Nonnull;
 
@@ -25,20 +27,15 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Tags;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
-import com.cleanroommc.modularui.api.drawable.IKey;
-import com.cleanroommc.modularui.api.widget.IWidget;
-import com.cleanroommc.modularui.screen.ModularPanel;
-import com.cleanroommc.modularui.utils.Alignment;
-import com.cleanroommc.modularui.utils.Color;
-import com.cleanroommc.modularui.value.sync.LongSyncValue;
-import com.cleanroommc.modularui.value.sync.PanelSyncManager;
-import com.cleanroommc.modularui.widgets.ListWidget;
+import com.OL925.ThinkTech.gui.ThT_50DFGui;
 import com.gtnewhorizon.structurelib.alignment.IAlignmentLimits;
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.alignment.enumerable.Flip;
@@ -54,10 +51,10 @@ import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.IIconContainer;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
+import gregtech.api.interfaces.tileentity.IGregTechDeviceInformation;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
 import gregtech.api.metatileentity.implementations.MTEHatch;
-import gregtech.api.modularui2.GTGuiTextures;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.recipe.check.CheckRecipeResult;
@@ -74,11 +71,6 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.shutdown.ShutDownReason;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
-/**
- * Large multi-fuel piston generator (Wartsila 50DF).
- * Accepts Diesel, Gas, and Rocket fuels with Oxygen (325% cap) / Liquid Oxygen (925% cap)
- * exponential efficiency curves and continuous Lubricant / Nitrogen / Distilled Water consumption.
- */
 public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implements ISurvivalConstructable {
 
     private static final String STRUCTURE_PIECE_MAIN = "main";
@@ -94,7 +86,7 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
 
     private static final int MACHINEMODE_NORMAL = 0;
     private static final int MACHINEMODE_STORAGE = 1;
-    private static final long INTERNAL_ENERGY_CAPACITY = 200_000_000L;
+    public static final long INTERNAL_ENERGY_CAPACITY = 2_000_000_000L;
 
     private static final double POLLUTION_SCALE = 0.2D;
     private static final int MAX_POLLUTION_PER_SECOND = 2000;
@@ -280,6 +272,47 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
     private long internalEnergy = 0L;
     private long lastDischargeRate = 0L;
     private boolean generatedThisTick = false;
+    private int activeFuelThreadCount = 0;
+    private String activeFuelSummary = "";
+    private String activeFuelRatesEncoded = "";
+
+    public String getActiveFuelRatesEncoded() {
+        return activeFuelRatesEncoded == null ? "" : activeFuelRatesEncoded;
+    }
+
+    public void setActiveFuelRatesEncoded(String value) {
+        this.activeFuelRatesEncoded = value == null ? "" : value;
+    }
+
+    private static final class FuelCandidate {
+
+        final FluidStack unitProto;
+        long available;
+        final int fuelValue;
+        final double coeff;
+
+        FuelCandidate(FluidStack unitProto, long available, int fuelValue, double coeff) {
+            this.unitProto = unitProto;
+            this.available = available;
+            this.fuelValue = fuelValue;
+            this.coeff = coeff;
+        }
+    }
+
+    private static final class FuelBurnEntry {
+
+        final FluidStack unitProto;
+        final long burned;
+        final int fuelValue;
+        final double coeff;
+
+        FuelBurnEntry(FluidStack unitProto, long burned, int fuelValue, double coeff) {
+            this.unitProto = unitProto;
+            this.burned = burned;
+            this.fuelValue = fuelValue;
+            this.coeff = coeff;
+        }
+    }
 
     public long getInternalEnergy() {
         return internalEnergy;
@@ -488,36 +521,7 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
     @Nonnull
     @Override
     protected MTEMultiBlockBaseGui<?> getGui() {
-        MTEMultiBlockBaseGui<ThT_50DF> gui = new MTEMultiBlockBaseGui<ThT_50DF>(this) {
-
-            @Override
-            protected ListWidget<IWidget, ?> createTerminalTextWidget(PanelSyncManager syncManager,
-                ModularPanel parent) {
-                LongSyncValue poolSyncer = new LongSyncValue(
-                    ThT_50DF.this::getInternalEnergy,
-                    ThT_50DF.this::setInternalEnergy);
-                syncManager.syncValue("tht50dfInternalEU", poolSyncer);
-
-                return super.createTerminalTextWidget(syncManager, parent).child(
-                    IKey.dynamic(() -> {
-                        long stored = poolSyncer.getValue();
-                        int percent = (int) (stored * 100L / INTERNAL_ENERGY_CAPACITY);
-                        return translateToLocalFormatted(
-                            "mte.50DF.info.energy_pool",
-                            formatNumber(stored),
-                            formatNumber(INTERNAL_ENERGY_CAPACITY),
-                            percent);
-                    })
-                        .color(Color.WHITE.main)
-                        .asWidget()
-                        .textAlign(Alignment.CenterLeft)
-                        .marginBottom(2)
-                        .fullWidth());
-            }
-        };
-        return gui.withMachineModeIcons(
-            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_DEFAULT,
-            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_POLARIZER);
+        return new ThT_50DFGui(this);
     }
 
     @Nonnull
@@ -557,9 +561,7 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
             return SimpleCheckRecipeResult.ofFailure("tht_50df_no_oxidizer");
         }
 
-        FluidStack fuelProto = null;
-        GTRecipe fuelRecipe = null;
-        double coeff = COEFF_DIESEL_GAS;
+        Map<Fluid, FuelCandidate> candidateMap = new LinkedHashMap<>();
 
         for (FluidStack fs : storedFluids) {
             if (fs == null || fs.getFluid() == null || fs.amount <= 0) continue;
@@ -570,40 +572,36 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
                 continue;
             }
 
+            Fluid fluid = fs.getFluid();
+            FuelCandidate existing = candidateMap.get(fluid);
+            if (existing != null) {
+                existing.available += fs.amount;
+                continue;
+            }
+
             GTRecipe recipe = RecipeMaps.dieselFuels.getBackend()
                 .findFuel(fs);
-            if (recipe != null && recipe.mSpecialValue > 0) {
-                fuelProto = copyUnit(fs);
-                fuelRecipe = recipe;
+            double coeff = COEFF_DIESEL_GAS;
+            if (recipe == null || recipe.mSpecialValue <= 0) {
+                recipe = RecipeMaps.gasTurbineFuels.getBackend()
+                    .findFuel(fs);
                 coeff = COEFF_DIESEL_GAS;
-                break;
             }
-
-            recipe = RecipeMaps.gasTurbineFuels.getBackend()
-                .findFuel(fs);
-            if (recipe != null && recipe.mSpecialValue > 0) {
-                fuelProto = copyUnit(fs);
-                fuelRecipe = recipe;
-                coeff = COEFF_DIESEL_GAS;
-                break;
-            }
-
-            recipe = RecipeMaps.rocketFuels.getBackend()
-                .findFuel(fs);
-            if (recipe != null && recipe.mSpecialValue > 0) {
-                fuelProto = copyUnit(fs);
-                fuelRecipe = recipe;
+            if (recipe == null || recipe.mSpecialValue <= 0) {
+                recipe = RecipeMaps.rocketFuels.getBackend()
+                    .findFuel(fs);
                 coeff = COEFF_ROCKET;
-                break;
+            }
+            if (recipe != null && recipe.mSpecialValue > 0) {
+                candidateMap.put(fluid, new FuelCandidate(copyUnit(fs), fs.amount, recipe.mSpecialValue, coeff));
             }
         }
 
-        if (fuelProto == null || fuelRecipe == null) {
+        if (candidateMap.isEmpty()) {
             clearActiveCycleStats();
             return CheckRecipeResultRegistry.NO_FUEL_FOUND;
         }
 
-        long fuelAvail = findFluidAmount(fuelProto, storedFluids);
         long lubAvail = findFluidAmount(lubricantProto, storedFluids);
         long n2Avail = findFluidAmount(nitrogenProto, storedFluids);
         long dwAvail = findFluidAmount(distilledWaterProto, storedFluids);
@@ -616,22 +614,44 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
         long maxByLub = (lubAvail > Long.MAX_VALUE / 50L) ? Long.MAX_VALUE : lubAvail * 50L;
         long maxByN2 = n2Avail / 2L;
         long maxByDw = dwAvail;
-        long fuelBurn = Math.min(Math.min(fuelAvail, maxByLub), Math.min(maxByN2, maxByDw));
-        if (fuelBurn <= 0L) {
+        long fuelBudget = Math.min(maxByLub, Math.min(maxByN2, maxByDw));
+        if (fuelBudget <= 0L) {
             clearActiveCycleStats();
             return SimpleCheckRecipeResult.ofFailure("tht_50df_missing_aux");
         }
 
-        long actualFuel = depleteFluid(fuelProto, fuelBurn);
-        if (actualFuel <= 0L) {
+        List<FuelCandidate> candidates = new ArrayList<>(candidateMap.values());
+        candidates.sort((a, b) -> {
+            int cmp = Integer.compare(b.fuelValue, a.fuelValue);
+            if (cmp != 0) return cmp;
+            return Double.compare(a.coeff, b.coeff);
+        });
+
+        List<FuelBurnEntry> burnedFuels = new ArrayList<>(candidates.size());
+        long remainingBudget = fuelBudget;
+        long totalActualFuel = 0L;
+
+        for (FuelCandidate candidate : candidates) {
+            if (remainingBudget <= 0L) break;
+            long want = Math.min(candidate.available, remainingBudget);
+            if (want <= 0L) continue;
+            long drained = depleteFluid(candidate.unitProto, want);
+            if (drained > 0L) {
+                burnedFuels.add(new FuelBurnEntry(candidate.unitProto, drained, candidate.fuelValue, candidate.coeff));
+                totalActualFuel += drained;
+                remainingBudget -= drained;
+            }
+        }
+
+        if (totalActualFuel <= 0L) {
             clearActiveCycleStats();
             return CheckRecipeResultRegistry.NO_FUEL_FOUND;
         }
 
-        long lubConsume = (actualFuel > Long.MAX_VALUE - 49L) ? Long.MAX_VALUE / 50L + 1L
-            : Math.max(1L, (actualFuel + 49L) / 50L);
-        long n2Consume = (actualFuel > Long.MAX_VALUE / 2L) ? Long.MAX_VALUE : actualFuel * 2L;
-        long dwConsume = actualFuel;
+        long lubConsume = (totalActualFuel > Long.MAX_VALUE - 49L) ? Long.MAX_VALUE / 50L + 1L
+            : Math.max(1L, (totalActualFuel + 49L) / 50L);
+        long n2Consume = (totalActualFuel > Long.MAX_VALUE / 2L) ? Long.MAX_VALUE : totalActualFuel * 2L;
+        long dwConsume = totalActualFuel;
 
         long actualLub = depleteFluid(lubricantProto, lubConsume);
         long actualN2 = depleteFluid(nitrogenProto, n2Consume);
@@ -645,13 +665,32 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
             return SimpleCheckRecipeResult.ofFailure("tht_50df_no_oxidizer");
         }
 
-        double ratio = (double) actualOx / (double) actualFuel;
-        double efficiency = maxEff * Math.exp(-coeff / ratio);
-        long effBp = Math.round(efficiency * 10000.0D);
+        double ratio = (double) actualOx / (double) totalActualFuel;
+        double totalBaseEU = 0.0D;
+        double totalCycleEU = 0.0D;
+        StringBuilder summary = new StringBuilder();
+        StringBuilder ratesEncoded = new StringBuilder();
 
-        double cycleEU = (double) actualFuel * (double) fuelRecipe.mSpecialValue * efficiency;
-        long eut = (cycleEU >= (double) Long.MAX_VALUE * (double) CYCLE_TICKS) ? Long.MAX_VALUE
-            : (long) (cycleEU / (double) CYCLE_TICKS);
+        for (FuelBurnEntry entry : burnedFuels) {
+            double eff = maxEff * Math.exp(-entry.coeff / ratio);
+            double baseEU = (double) entry.burned * (double) entry.fuelValue;
+            totalBaseEU += baseEU;
+            totalCycleEU += baseEU * eff;
+            if (summary.length() > 0) summary.append(", ");
+            summary.append(entry.unitProto.getLocalizedName());
+            String regName = FluidRegistry.getFluidName(entry.unitProto.getFluid());
+            if (regName != null && !regName.isEmpty()) {
+                if (ratesEncoded.length() > 0) ratesEncoded.append(';');
+                ratesEncoded.append(regName)
+                    .append('=')
+                    .append(entry.burned);
+            }
+        }
+
+        double weightedEff = totalBaseEU > 0.0D ? totalCycleEU / totalBaseEU : 0.0D;
+        long effBp = Math.round(weightedEff * 10000.0D);
+        long eut = (totalCycleEU >= (double) Long.MAX_VALUE * (double) CYCLE_TICKS) ? Long.MAX_VALUE
+            : (long) (totalCycleEU / (double) CYCLE_TICKS);
 
         this.lEUt = eut;
         this.mEfficiency = 10000;
@@ -661,7 +700,10 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
 
         this.currentEfficiencyBp = effBp;
         this.usingLiquidOxygen = useLO2;
-        this.lastFuelRate = actualFuel;
+        this.activeFuelThreadCount = burnedFuels.size();
+        this.activeFuelSummary = summary.toString();
+        this.activeFuelRatesEncoded = ratesEncoded.toString();
+        this.lastFuelRate = totalActualFuel;
         this.lastOxRate = actualOx;
         this.lastLubRate = actualLub;
         this.lastN2Rate = actualN2;
@@ -769,6 +811,9 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
     private void clearActiveCycleStats() {
         this.lEUt = 0L;
         this.currentEfficiencyBp = 0L;
+        this.activeFuelThreadCount = 0;
+        this.activeFuelSummary = "";
+        this.activeFuelRatesEncoded = "";
         this.lastFuelRate = 0L;
         this.lastOxRate = 0L;
         this.lastLubRate = 0L;
@@ -788,6 +833,9 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
         super.saveNBTData(aNBT);
         aNBT.setLong("tht50df_effBp", currentEfficiencyBp);
         aNBT.setBoolean("tht50df_useLO2", usingLiquidOxygen);
+        aNBT.setInteger("tht50df_fuelThreads", activeFuelThreadCount);
+        aNBT.setString("tht50df_fuelNames", activeFuelSummary == null ? "" : activeFuelSummary);
+        aNBT.setString("tht50df_fuelRates", activeFuelRatesEncoded == null ? "" : activeFuelRatesEncoded);
         aNBT.setLong("tht50df_fuelRate", lastFuelRate);
         aNBT.setLong("tht50df_oxRate", lastOxRate);
         aNBT.setLong("tht50df_lubRate", lastLubRate);
@@ -801,6 +849,9 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
         super.loadNBTData(aNBT);
         currentEfficiencyBp = aNBT.getLong("tht50df_effBp");
         usingLiquidOxygen = aNBT.getBoolean("tht50df_useLO2");
+        activeFuelThreadCount = aNBT.getInteger("tht50df_fuelThreads");
+        activeFuelSummary = aNBT.getString("tht50df_fuelNames");
+        activeFuelRatesEncoded = aNBT.getString("tht50df_fuelRates");
         lastFuelRate = aNBT.getLong("tht50df_fuelRate");
         lastOxRate = aNBT.getLong("tht50df_oxRate");
         lastLubRate = aNBT.getLong("tht50df_lubRate");
@@ -811,32 +862,46 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
 
     @Override
     public String[] getInfoData() {
-        String[] base = super.getInfoData();
-        String[] extended = Arrays.copyOf(base, base.length + 6);
+        List<String> info = new ArrayList<>(Arrays.asList(super.getInfoData()));
+        boolean replacedEff = false;
+        for (int i = 0; i < info.size(); i++) {
+            String line = info.get(i);
+            if (line != null && line.contains("GT5U.multiblock.scanner.efficiency")) {
+                info.set(
+                    i,
+                    IGregTechDeviceInformation.encode(
+                        "GT5U.multiblock.scanner.efficiency",
+                        formatNumber(this.currentEfficiencyBp / 100.0D)));
+                replacedEff = true;
+                break;
+            }
+        }
         String oxName = translateToLocal(
             usingLiquidOxygen ? "mte.50DF.info.oxidizer.liquid_oxygen" : "mte.50DF.info.oxidizer.oxygen");
+        String fuelText = (activeFuelSummary == null || activeFuelSummary.isEmpty()) ? "-" : activeFuelSummary;
         int poolPercent = (int) (internalEnergy * 100L / INTERNAL_ENERGY_CAPACITY);
-        extended[base.length] = translateToLocalFormatted("mte.50DF.info.eut", formatNumber(this.lEUt));
-        extended[base.length + 1] = translateToLocalFormatted(
-            "mte.50DF.info.eff",
-            formatNumber(this.currentEfficiencyBp / 100.0D));
-        extended[base.length + 2] = translateToLocalFormatted("mte.50DF.info.oxidizer", oxName);
-        extended[base.length + 3] = translateToLocalFormatted(
-            "mte.50DF.info.rates",
-            formatNumber(lastFuelRate),
-            formatNumber(lastOxRate),
-            formatNumber(lastLubRate),
-            formatNumber(lastN2Rate),
-            formatNumber(lastDwRate));
-        extended[base.length + 4] = translateToLocalFormatted(
-            "mte.50DF.info.energy_pool",
-            formatNumber(internalEnergy),
-            formatNumber(INTERNAL_ENERGY_CAPACITY),
-            poolPercent);
-        extended[base.length + 5] = translateToLocalFormatted(
-            "mte.50DF.info.discharge",
-            formatNumber(lastDischargeRate));
-        return extended;
+        info.add(translateToLocalFormatted("mte.50DF.info.eut", formatNumber(this.lEUt)));
+        if (!replacedEff) {
+            info.add(translateToLocalFormatted("mte.50DF.info.eff", formatNumber(this.currentEfficiencyBp / 100.0D)));
+        }
+        info.add(translateToLocalFormatted("mte.50DF.info.fuels", activeFuelThreadCount, fuelText));
+        info.add(translateToLocalFormatted("mte.50DF.info.oxidizer", oxName));
+        info.add(
+            translateToLocalFormatted(
+                "mte.50DF.info.rates",
+                formatNumber(lastFuelRate),
+                formatNumber(lastOxRate),
+                formatNumber(lastLubRate),
+                formatNumber(lastN2Rate),
+                formatNumber(lastDwRate)));
+        info.add(
+            translateToLocalFormatted(
+                "mte.50DF.info.energy_pool",
+                formatNumber(internalEnergy),
+                formatNumber(INTERNAL_ENERGY_CAPACITY),
+                poolPercent));
+        info.add(translateToLocalFormatted("mte.50DF.info.discharge", formatNumber(lastDischargeRate)));
+        return info.toArray(new String[0]);
     }
 
     private long depleteFluid(FluidStack proto, long amount) {
