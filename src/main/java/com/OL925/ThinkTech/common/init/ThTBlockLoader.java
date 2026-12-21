@@ -1,6 +1,7 @@
 package com.OL925.ThinkTech.common.init;
 
 import com.OL925.ThinkTech.common.block.ThTCasings0;
+import com.OL925.ThinkTech.common.block.ThTGlassCasings0;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
@@ -8,6 +9,7 @@ import net.minecraft.item.ItemStack;
 public class ThTBlockLoader {
 
     public static Block thtCasings0 = new ThTCasings0();
+    public static Block thtGlassCasings0 = new ThTGlassCasings0();
 
     public static void init()
     {
@@ -15,6 +17,8 @@ public class ThTBlockLoader {
         ThTList.controllerTier1.set(new ItemStack(thtCasings0, 1, 0));
         ThTList.controllerTier2.set(new ItemStack(thtCasings0, 1, 1));
         ThTList.controllerTier3.set(new ItemStack(thtCasings0, 1, 2));
+        ThTList.tungstenSteelCylinder.set(new ItemStack(thtCasings0, 1, 3));
+        ThTList.tungstenSteelReinforcedGlass.set(new ItemStack(thtGlassCasings0, 1, 0));
 
     }
 }

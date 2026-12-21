@@ -27,6 +27,8 @@ public enum ThTList {
     controllerTier1,
     controllerTier2,
     controllerTier3,
+    tungstenSteelCylinder,
+    tungstenSteelReinforcedGlass,
 
     // Machine
     ExplosiveGenerator,
@@ -42,6 +44,7 @@ public enum ThTList {
     TitaniumCrucible,
     TungstenSteelCrucible,
     ThermalDrill,
+    ThT50DF,
 
     TestItem;
 

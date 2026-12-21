@@ -17,15 +17,17 @@ public class ThTCasings0 extends BlockCasingsAbstract {
 
     // 不要给字段加 @SideOnly，避免服务端裁剪导致 NoSuchFieldError
     private IIcon[] icons = new IIcon[3];
+    private IIcon cylinderTopIcon;
+    private IIcon cylinderSideIcon;
 
     public ThTCasings0() {
         super(ItemCasings.class, "thinktech.thtCasings0", MaterialCasings.INSTANCE, 16);
         setBlockName("thtCasings0");
     }
 
-    private static int clampTier(int meta) {
+    private static int clampMeta(int meta) {
         if (meta < 0) return 0;
-        if (meta > 2) return 2;
+        if (meta > 3) return 3;
         return meta;
     }
 
@@ -35,13 +37,18 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         icons[0] = reg.registerIcon("ThinkTech:CC_1");
         icons[1] = reg.registerIcon("ThinkTech:CC_2");
         icons[2] = reg.registerIcon("ThinkTech:CC_3");
+        cylinderTopIcon = reg.registerIcon("thinktech:cylinder_tungstensteel_top");
+        cylinderSideIcon = reg.registerIcon("thinktech:cylinder_tungstensteel_side");
     }
 
-    // 六面同贴图：不看 side，只看 meta
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return icons[clampTier(meta)];
+        int clamped = clampMeta(meta);
+        if (clamped == 3) {
+            return (side == 0 || side == 1) ? cylinderTopIcon : cylinderSideIcon;
+        }
+        return icons[clamped];
     }
 
     @Override
@@ -49,10 +56,11 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         list.add(new ItemStack(item, 1, 0));
         list.add(new ItemStack(item, 1, 1));
         list.add(new ItemStack(item, 1, 2));
+        list.add(new ItemStack(item, 1, 3));
     }
 
     @Override
     public int getTextureIndex(int meta) {
-        return (16 << 7) | clampTier(meta);
+        return (16 << 7) | clampMeta(meta);
     }
 }

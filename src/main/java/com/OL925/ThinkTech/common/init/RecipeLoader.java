@@ -19,6 +19,10 @@ public class RecipeLoader {
         new ItemRecipePool().loadRecipes();
         new OtherRecipePool().loadRecipes();
         new MachineRecipePool().loadRecipes();
+        GTModHandler.addCraftingRecipe(
+            GTModHandler.getIC2Item("miningPipe", 8L),
+            GTModHandler.RecipeBits.BITS_STD,
+            new Object[] { "PPP", "h w", "PPP", 'P', "plateDoubleIron" });
     }
 
     public static void registerRecipe() {
