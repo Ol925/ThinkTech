@@ -172,10 +172,10 @@ GT5U.gui.text.recipe_result.thermal_drill_blocked=Cannot break the target block
 
 mte.50DF=Wartsila 50DF
 mte.50DF.tooltips1=§eLarge multi-fuel piston generator multiblock
-mte.50DF.tooltips2=§bConcurrently burns all Diesel, Gas, and Rocket fuels (highest EU/L first when bottlenecked); maintenance-free
+mte.50DF.tooltips2=§bConcurrently burns all Diesel, Gas, and Rocket fuels as independent parallel threads (outputs stack additively); maintenance-free
 mte.50DF.tooltips3=§bExponential efficiency: η = η_max * exp(-C / R), R = oxidizer / fuel
 mte.50DF.tooltips4=§bOxidizer: Oxygen (cap §6325%%§b) / Liquid Oxygen (preferred, cap §6925%%§b); Gas/Diesel C=0.20, Rocket C=0.025
-mte.50DF.tooltips5=§bContinuous auxiliaries per fuel volume: §eLubricant 2%% §f/ §eNitrogen 200%% §f/ §eDistilled Water 100%%§b (bottlenecked)
+mte.50DF.tooltips5=§bContinuous auxiliaries per peak single-fuel volume: §eLubricant 2%% §f/ §eNitrogen 200%% §f/ §eDistilled Water 100%%§b (bottlenecked)
 mte.50DF.tooltips6=§cNo power cap (limited only by dynamo hatches); excess energy is voided
 mte.50DF.tooltips7=§bBuilt-in §62,000,000,000 EU§b virtual energy pool: Storage Mode charges pool first then outputs to dynamos; Normal Mode discharges pool when generation is 0
 mte.50DF.mode.0=Normal Mode

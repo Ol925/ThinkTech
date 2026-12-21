@@ -84,7 +84,7 @@ public class ThT_50DFGui extends MTEMultiBlockBaseGui<ThT_50DF> {
                 new DynamicSyncedWidget<>().widthRel(0.95f)
                     .coverChildrenHeight(0)
                     .marginBottom(2)
-                    .initialChild(emptyColumn())
+                    .initialChild(buildFuelListWidget(multiblock.getActiveFuelRatesEncoded()))
                     .syncHandler(fuelListHandler));
     }
 
