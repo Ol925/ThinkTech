@@ -614,8 +614,8 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
         long maxByLub = (lubAvail > Long.MAX_VALUE / 50L) ? Long.MAX_VALUE : lubAvail * 50L;
         long maxByN2 = n2Avail / 2L;
         long maxByDw = dwAvail;
-        long fuelBudget = Math.min(maxByLub, Math.min(maxByN2, maxByDw));
-        if (fuelBudget <= 0L) {
+        long perThreadBudget = Math.min(maxByLub, Math.min(maxByN2, maxByDw));
+        if (perThreadBudget <= 0L) {
             clearActiveCycleStats();
             return SimpleCheckRecipeResult.ofFailure("tht_50df_missing_aux");
         }
@@ -628,30 +628,32 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
         });
 
         List<FuelBurnEntry> burnedFuels = new ArrayList<>(candidates.size());
-        long remainingBudget = fuelBudget;
         long totalActualFuel = 0L;
+        long maxSingleFuel = 0L;
 
         for (FuelCandidate candidate : candidates) {
-            if (remainingBudget <= 0L) break;
-            long want = Math.min(candidate.available, remainingBudget);
+            long want = Math.min(candidate.available, perThreadBudget);
             if (want <= 0L) continue;
             long drained = depleteFluid(candidate.unitProto, want);
             if (drained > 0L) {
                 burnedFuels.add(new FuelBurnEntry(candidate.unitProto, drained, candidate.fuelValue, candidate.coeff));
-                totalActualFuel += drained;
-                remainingBudget -= drained;
+                totalActualFuel = (totalActualFuel > Long.MAX_VALUE - drained) ? Long.MAX_VALUE
+                    : totalActualFuel + drained;
+                if (drained > maxSingleFuel) {
+                    maxSingleFuel = drained;
+                }
             }
         }
 
-        if (totalActualFuel <= 0L) {
+        if (maxSingleFuel <= 0L) {
             clearActiveCycleStats();
             return CheckRecipeResultRegistry.NO_FUEL_FOUND;
         }
 
-        long lubConsume = (totalActualFuel > Long.MAX_VALUE - 49L) ? Long.MAX_VALUE / 50L + 1L
-            : Math.max(1L, (totalActualFuel + 49L) / 50L);
-        long n2Consume = (totalActualFuel > Long.MAX_VALUE / 2L) ? Long.MAX_VALUE : totalActualFuel * 2L;
-        long dwConsume = totalActualFuel;
+        long lubConsume = (maxSingleFuel > Long.MAX_VALUE - 49L) ? Long.MAX_VALUE / 50L + 1L
+            : Math.max(1L, (maxSingleFuel + 49L) / 50L);
+        long n2Consume = (maxSingleFuel > Long.MAX_VALUE / 2L) ? Long.MAX_VALUE : maxSingleFuel * 2L;
+        long dwConsume = maxSingleFuel;
 
         long actualLub = depleteFluid(lubricantProto, lubConsume);
         long actualN2 = depleteFluid(nitrogenProto, n2Consume);
@@ -665,13 +667,13 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
             return SimpleCheckRecipeResult.ofFailure("tht_50df_no_oxidizer");
         }
 
-        double ratio = (double) actualOx / (double) totalActualFuel;
         double totalBaseEU = 0.0D;
         double totalCycleEU = 0.0D;
         StringBuilder summary = new StringBuilder();
         StringBuilder ratesEncoded = new StringBuilder();
 
         for (FuelBurnEntry entry : burnedFuels) {
+            double ratio = (double) actualOx / (double) entry.burned;
             double eff = maxEff * Math.exp(-entry.coeff / ratio);
             double baseEU = (double) entry.burned * (double) entry.fuelValue;
             totalBaseEU += baseEU;
