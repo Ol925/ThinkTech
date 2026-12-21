@@ -1,4 +1,4 @@
-#item
+﻿#item
 item.briquette.name=蜂窝煤
 item.halfBriquette.name=半块蜂窝煤
 item.methaneClathrate.name=可燃冰
@@ -25,6 +25,8 @@ item.pWafer.name=预处理晶圆
 thinktech.thtCasings0.0.name=集成式分离控制核心T1
 thinktech.thtCasings0.1.name=集成式分离控制核心T2
 thinktech.thtCasings0.2.name=集成式分离控制核心T3
+thinktech.thtCasings0.3.name=钨钢气缸方块
+thinktech.thtGlassCasings0.0.name=钨钢防爆玻璃方块
 
 #fluid
 fluid.AlkaneWaterMixture.name=烷烃-水混合物
@@ -41,6 +43,12 @@ fluid.Dndcq=低浓度萃取液
 
 
 #machine
+mte.CSCF.tooltips9=§b支持TecTech多A能源仓
+mte.SAF.tooltips10=§b支持无损超频！
+mte.SAF.tooltips11=§b支持TecTech多A能源仓
+tile.ControllerTier1.name=集成式分离控制核心T1
+tile.ControllerTier2.name=集成式分离控制核心T2
+tile.ControllerTier3.name=集成式分离控制核心T3
 mte.common.tooltips1=使用消声仓可使机器真正消音！
 mte.common.tooltips2=生产机器
 mte.common.tooltips3=发电机
@@ -149,6 +157,45 @@ mte.tungstenSteelCrucible.tooltips3=§e64 并行 | 0.01%%/秒散热 | 0.25秒/�
 mte.tungstenSteelCrucible.tooltips4=§a热量 ≥ 70%% 时加速 30%%
 mte.tungstenSteelCrucible.tooltips5=§c仅配方运行时消耗燃料
 mte.tungstenSteelCrucible.tooltips6=燃料需放入专用燃料输入舱（25槽）
+
+mte.ThermalDrill=热力钻机
+mte.ThermalDrill.tooltips1=§e使用常见的固体燃料，比如煤炭，无需电或蒸汽
+mte.ThermalDrill.tooltips2=§b在 §617x17§b 范围内采掘矿石，每轮采矿耗时 §620 tick§b
+mte.ThermalDrill.tooltips3=§b请在输入总线里放入燃料和采矿管道
+mte.ThermalDrill.tooltips4=§b燃烧时间等同于它的燃烧刻
+mte.ThermalDrill.tooltips5=§c缺少燃料和采矿管道或输出堵塞时自动暂停
+mte.ThermalDrill.ui.fuel_source=燃料：蒸汽输入总线
+mte.ThermalDrill.hatch.steam_input_bus=蒸汽输入总线
+mte.ThermalDrill.hatch.steam_output_bus=蒸汽输出总线
+mte.ThermalDrill.ui.burn=剩余燃烧时间：%s tick
+mte.ThermalDrill.ui.progress=采掘进度：%s%%（%s/%s tick）
+GT5U.gui.text.recipe_result.thermal_drill_no_fuel=输入总线中没有燃料
+GT5U.gui.text.recipe_result.thermal_drill_no_pipe=输入总线中没有采矿管道
+GT5U.gui.text.recipe_result.thermal_drill_output_full=输出总线已满，采掘暂停
+GT5U.gui.text.recipe_result.thermal_drill_blocked=无法破坏目标方块
+
+mte.50DF=瓦兰皙50DF
+mte.50DF.tooltips1=§e基于活塞式内燃机组原型的大型多燃料发电机
+mte.50DF.tooltips2=§b支持柴油/内燃机燃料、燃气及火箭燃料多线程并行燃烧（辅料不足优先高热值）；免维护
+mte.50DF.tooltips3=§b遵循指数效率曲线 η = η_max · exp(-C / R)，R = 助燃剂 / 燃料
+mte.50DF.tooltips4=§b助燃剂：氧气（上限 §6325%%§b） / 液态氧气（优先，上限 §6925%%§b）；燃气/柴油 C=0.20，火箭燃料 C=0.025
+mte.50DF.tooltips5=§b运行期间按燃料体积持续消耗：§e润滑油 2%% §f/ §e氮气 200%% §f/ §e蒸馏水 100%%§b（缺料按短板截断）
+mte.50DF.tooltips6=§c无功率上限，仅受动力仓限制；超出承载能力的多余能量将直接消失
+mte.50DF.tooltips7=§b内置 §62,000,000,000 EU§b 虚拟能量池：储能模式优先向能量池充能，满后输出至动力仓；普通模式发电量为 0 时自动从能量池放电
+mte.50DF.mode.0=普通模式
+mte.50DF.mode.1=储能模式
+mte.50DF.info.eut=当前产出：%s EU/t
+mte.50DF.info.eff=当前效率：%s%%
+mte.50DF.info.fuels=并行燃料线 (%s)：%s
+mte.50DF.info.oxidizer=助燃剂：%s
+mte.50DF.info.oxidizer.oxygen=氧气
+mte.50DF.info.oxidizer.liquid_oxygen=液态氧气
+mte.50DF.info.rates=每秒消耗：燃料 %s L | 助燃剂 %s L | 润滑油 %s L | 氮气 %s L | 蒸馏水 %s L
+mte.50DF.info.energy_pool=内部能量池：%s / %s EU (%s%%)
+mte.50DF.info.discharge=能量池放电：%s EU/t
+mte.50DF.ui.fuel_consumption=§e当前燃料消耗：
+GT5U.gui.text.recipe_result.tht_50df_no_oxidizer=输入仓中缺少助燃剂（氧气或液态氧气）
+GT5U.gui.text.recipe_result.tht_50df_missing_aux=输入仓中缺少持续运维辅料（润滑油、氮气或蒸馏水）
 
 #Recipe
 

@@ -1,4 +1,4 @@
-#item
+﻿#item
 item.briquette.name=Briquette
 item.halfBriquette.name=Half Briquette
 item.methaneClathrate.name=Methane Clathrate
@@ -25,6 +25,8 @@ item.pWafer.name=Pre Wafer
 tile.ControllerTier1.name=Separation control core T1
 tile.ControllerTier2.name=Separation control core T2
 tile.ControllerTier3.name=Separation control core T3
+thinktech.thtCasings0.3.name=Tungstensteel Cylinder Block
+thinktech.thtGlassCasings0.0.name=Tungstensteel Reinforced Glass Block
 
 #fluid
 fluid.AlkaneWaterMixture.name=Alkane Water Mixture
@@ -45,6 +47,7 @@ mte.common.tooltips1=The use of muffler can make the machine really silenced!
 mte.common.tooltips2=Production machine
 mte.common.tooltips3=Generator
 mte.common.tooltips4=§3Support Tec energy hatch
+mte.common.tooltips5=§bNo efficiency loss when overclocking
 
 mte.common.error.1=Pipe casing error
 
@@ -151,8 +154,48 @@ mte.tungstenSteelCrucible.tooltips4=§aHeat ≥ 70%%: 30%% speed bonus
 mte.tungstenSteelCrucible.tooltips5=§cFuel consumed only while running recipes
 mte.tungstenSteelCrucible.tooltips6=Fuel must go in dedicated Fuel Input Bus (25 slots)
 
+mte.ThermalDrill=Thermal Drill
+mte.ThermalDrill.tooltips1=§eUses common solid fuels such as coal; no electricity or steam is required
+mte.ThermalDrill.tooltips2=§bMines ores in a §617x17§b area; each mining cycle takes §620 ticks
+mte.ThermalDrill.tooltips3=§bPut fuel and mining pipes in the input bus
+mte.ThermalDrill.tooltips4=§bBurn time equals the fuel's burn ticks
+mte.ThermalDrill.tooltips5=§cAutomatically pauses when fuel or mining pipes are missing, or output is blocked
+mte.ThermalDrill.ui.fuel_source=Fuel: steam input bus
+mte.ThermalDrill.hatch.steam_input_bus=Steam Input Bus (mining pipes)
+mte.ThermalDrill.hatch.steam_output_bus=Steam Output Bus (products)
+mte.ThermalDrill.ui.burn=Remaining burn time: %s ticks
+mte.ThermalDrill.ui.progress=Mining progress: %s%% (%s/%s ticks)
+GT5U.gui.text.recipe_result.thermal_drill_no_fuel=No fuel in the input bus
+GT5U.gui.text.recipe_result.thermal_drill_no_pipe=No mining pipes in the input bus
+GT5U.gui.text.recipe_result.thermal_drill_output_full=Output bus is full; mining paused
+GT5U.gui.text.recipe_result.thermal_drill_blocked=Cannot break the target block
+
+mte.50DF=Wartsila 50DF
+mte.50DF.tooltips1=§eLarge multi-fuel piston generator multiblock
+mte.50DF.tooltips2=§bConcurrently burns all Diesel, Gas, and Rocket fuels (highest EU/L first when bottlenecked); maintenance-free
+mte.50DF.tooltips3=§bExponential efficiency: η = η_max * exp(-C / R), R = oxidizer / fuel
+mte.50DF.tooltips4=§bOxidizer: Oxygen (cap §6325%%§b) / Liquid Oxygen (preferred, cap §6925%%§b); Gas/Diesel C=0.20, Rocket C=0.025
+mte.50DF.tooltips5=§bContinuous auxiliaries per fuel volume: §eLubricant 2%% §f/ §eNitrogen 200%% §f/ §eDistilled Water 100%%§b (bottlenecked)
+mte.50DF.tooltips6=§cNo power cap (limited only by dynamo hatches); excess energy is voided
+mte.50DF.tooltips7=§bBuilt-in §62,000,000,000 EU§b virtual energy pool: Storage Mode charges pool first then outputs to dynamos; Normal Mode discharges pool when generation is 0
+mte.50DF.mode.0=Normal Mode
+mte.50DF.mode.1=Energy Storage Mode
+mte.50DF.info.eut=Output: %s EU/t
+mte.50DF.info.eff=Efficiency: %s%%
+mte.50DF.info.fuels=Active Fuel Threads (%s): %s
+mte.50DF.info.oxidizer=Oxidizer: %s
+mte.50DF.info.oxidizer.oxygen=Oxygen
+mte.50DF.info.oxidizer.liquid_oxygen=Liquid Oxygen
+mte.50DF.info.rates=Rates (/s): Fuel %s L | Ox %s L | Lub %s L | N2 %s L | DW %s L
+mte.50DF.info.energy_pool=Internal Energy Pool: %s / %s EU (%s%%)
+mte.50DF.info.discharge=Pool Discharge: %s EU/t
+mte.50DF.ui.fuel_consumption=§eActive Fuel Consumption:
+GT5U.gui.text.recipe_result.tht_50df_no_oxidizer=Missing oxidizer (Oxygen or Liquid Oxygen) in input hatch
+GT5U.gui.text.recipe_result.tht_50df_missing_aux=Missing operating fluids (Lubricant, Nitrogen, or Distilled Water)
+
 #Recipe
 tht.recipe.implosion_generator=Implosion Generator
+tht.recipe.kiln=§eKiln
 tht.recipe.CSCF=Czochralski Single Crystal Furnace
 tht.recipe.SAF=General Chemical Factory
 tht.recipe.NGES=Noble Gas Enrichment System

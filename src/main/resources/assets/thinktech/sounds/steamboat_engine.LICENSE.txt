@@ -1,0 +1,13 @@
+steamboat_engine.ogg
+====================
+
+Title:        Steamboat Engine Sound
+Author:       Spring Spring (Julie Damsgaard)
+Source page:  https://opengameart.org/content/steamboat-engine-sound
+Original file: https://opengameart.org/sites/default/files/steamboat_engine.wav
+License:      CC0 1.0 Universal (public domain dedication)
+              https://creativecommons.org/publicdomain/zero/1.0/
+
+Modification: converted from the original 96 kHz stereo WAV to 44.1 kHz mono
+              Ogg Vorbis; no trimming, pitch shifting or other creative edits
+              were applied.

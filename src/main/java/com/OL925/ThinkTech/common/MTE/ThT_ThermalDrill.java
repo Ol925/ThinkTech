@@ -1,0 +1,874 @@
+package com.OL925.ThinkTech.common.MTE;
+
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.*;
+import static gregtech.api.enums.Textures.BlockIcons.*;
+import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
+import static gregtech.api.util.GTStructureUtility.ofFrame;
+import static gregtech.api.util.GTUtility.validMTEList;
+import static net.minecraft.util.StatCollector.translateToLocal;
+import static net.minecraft.util.StatCollector.translateToLocalFormatted;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import javax.annotation.Nonnull;
+
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.ChunkPosition;
+import net.minecraftforge.common.util.ForgeDirection;
+
+import org.jetbrains.annotations.NotNull;
+
+import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.gui.ThT_ThermalDrillGui;
+import com.google.common.collect.ImmutableList;
+import com.gtnewhorizon.structurelib.StructureLibAPI;
+import com.gtnewhorizon.structurelib.alignment.IAlignmentLimits;
+import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
+import com.gtnewhorizon.structurelib.alignment.enumerable.Flip;
+import com.gtnewhorizon.structurelib.alignment.enumerable.Rotation;
+import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
+import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
+import com.gtnewhorizon.structurelib.structure.StructureDefinition;
+import com.gtnewhorizon.structurelib.util.Vec3Impl;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import gregtech.api.GregTechAPI;
+import gregtech.api.casing.Casings;
+import gregtech.api.enums.Materials;
+import gregtech.api.enums.SoundResource;
+import gregtech.api.enums.Textures;
+import gregtech.api.interfaces.IHatchElement;
+import gregtech.api.interfaces.ITexture;
+import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
+import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
+import gregtech.api.metatileentity.implementations.MTEEnhancedMultiBlockBase;
+import gregtech.api.metatileentity.implementations.MTEHatch;
+import gregtech.api.metatileentity.implementations.MTEHatchInputBus;
+import gregtech.api.metatileentity.implementations.MTEHatchOutputBus;
+import gregtech.api.objects.XSTR;
+import gregtech.api.recipe.check.CheckRecipeResult;
+import gregtech.api.recipe.check.CheckRecipeResultRegistry;
+import gregtech.api.recipe.check.SimpleCheckRecipeResult;
+import gregtech.api.render.TextureFactory;
+import gregtech.api.structure.error.StructureError;
+import gregtech.api.structure.error.StructureErrors;
+import gregtech.api.structure.error.TranslatableText;
+import gregtech.api.util.GTItemTransfer;
+import gregtech.api.util.GTModHandler;
+import gregtech.api.util.GTUtility;
+import gregtech.api.util.IGTHatchAdder;
+import gregtech.api.util.MultiblockTooltipBuilder;
+import gregtech.client.GTSoundLoop;
+import gregtech.common.misc.DrillingLogicDelegate;
+import gregtech.common.ores.OreManager;
+import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.MTEHatchSteamBusInput;
+import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.MTEHatchSteamBusOutput;
+import mods.railcraft.common.blocks.hidden.TileHidden;
+
+public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill>
+        implements ISurvivalConstructable {
+
+    private static final int CYCLE_TICKS = 20;
+    private static final int MINING_RADIUS = 8;
+
+    private static final int MACHINE_TIER = 1;
+
+    private static final String STRUCTURE_PIECE_MAIN = "main";
+    private static final int BRONZE_CASING_META = 10;
+
+    private static final ITexture BRONZE_CASING = Textures.BlockIcons
+        .getCasingTextureForId(GTUtility.getCasingTextureIndex(GregTechAPI.sBlockCasings1, BRONZE_CASING_META));
+    private static final int BRONZE_CASING_INDEX = Textures.BlockIcons.getTextureIndex(BRONZE_CASING);
+
+    private static final String[][] Shape = new String[][] {
+        { "~CA", "B B" },
+        { "AAA", "   " },
+        { "A A", "B B" } };
+
+    private static IStructureDefinition<ThT_ThermalDrill> STRUCTURE_DEFINITION = null;
+
+    private final ArrayList<ChunkPosition> oreBlockPositions = new ArrayList<>();
+    private final XSTR rng = new XSTR();
+
+    private int mShaftX;
+    private int mShaftZ;
+
+    private int mTipDepth = 0;
+    private int mBurnTime = 0;
+
+    private ChunkPosition mPendingMiningPosition = null;
+    private boolean mBlocked = false;
+    private long mBlockedUntil = 0L;
+
+    public ThT_ThermalDrill(int aID, String aName, String aNameRegional) {
+        super(aID, aName, aNameRegional);
+    }
+
+    public ThT_ThermalDrill(String aName) {
+        super(aName);
+    }
+
+    @Override
+    public IMetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
+        return new ThT_ThermalDrill(mName);
+    }
+
+    @Override
+    protected IAlignmentLimits getInitialAlignmentLimits() {
+        return (direction, rotation, flip) -> direction.offsetY == 0 && direction != ForgeDirection.UNKNOWN
+            && rotation == Rotation.NORMAL
+            && flip == Flip.NONE;
+    }
+
+    @Override
+    public IStructureDefinition<ThT_ThermalDrill> getStructureDefinition() {
+        if (STRUCTURE_DEFINITION == null) {
+            STRUCTURE_DEFINITION = StructureDefinition.<ThT_ThermalDrill>builder()
+                .addShape(STRUCTURE_PIECE_MAIN, Shape)
+                .addElement(
+                    'A',
+                    buildHatchAdder(ThT_ThermalDrill.class)
+                        .atLeast(DrillHatch.STEAM_INPUT_BUS, DrillHatch.STEAM_OUTPUT_BUS)
+                        .casingIndex(BRONZE_CASING_INDEX)
+                        .hint(1)
+                        .buildAndChain(Casings.BronzePlatedBricks.asElement()))
+                .addElement('B', ofFrame(Materials.Bronze))
+                .addElement(
+                    'C',
+                    ofChain(
+                        ofSpecificTileAdder(
+                            (drill, hidden) -> true,
+                            TileHidden.class,
+                            StructureLibAPI.getBlockHint(),
+                            0),
+                        ofBlock(Blocks.air, 0)))
+                .build();
+        }
+        return STRUCTURE_DEFINITION;
+    }
+
+    @Override
+    public void checkMachine(IGregTechTileEntity aBaseMetaTileEntity, ItemStack aStack, List<StructureError> errors) {
+        boolean structureValid = checkPiece(STRUCTURE_PIECE_MAIN, 0, 0, 0, errors);
+        if (mInputBusses.isEmpty()) {
+            errors.add(StructureErrors.of(
+                "GT5U.gui.text.structure_error.missing_hatch",
+                TranslatableText.lang(DrillHatch.STEAM_INPUT_BUS.getDescriptionLangKey())));
+        }
+        if (mOutputBusses.isEmpty()) {
+            errors.add(StructureErrors.of(
+                "GT5U.gui.text.structure_error.missing_hatch",
+                TranslatableText.lang(DrillHatch.STEAM_OUTPUT_BUS.getDescriptionLangKey())));
+        }
+        if (!structureValid || !errors.isEmpty()) {
+            oreBlockPositions.clear();
+            mPendingMiningPosition = null;
+            mBlocked = false;
+            return;
+        }
+
+        updateShaftPosition(aBaseMetaTileEntity);
+        mTipDepth = scanTipDepth(aBaseMetaTileEntity);
+        fillOreList(aBaseMetaTileEntity);
+        mPendingMiningPosition = null;
+        mBlocked = false;
+    }
+
+    @Override
+    public void construct(ItemStack stackSize, boolean hintsOnly) {
+        buildPiece(STRUCTURE_PIECE_MAIN, stackSize, hintsOnly, 0, 0, 0);
+    }
+
+    @Override
+    public int survivalConstruct(ItemStack stackSize, int elementBudget, ISurvivalBuildEnvironment env) {
+        if (mMachine) return -1;
+        return survivalBuildPiece(STRUCTURE_PIECE_MAIN, stackSize, 0, 0, 0, elementBudget, env, false, true);
+    }
+
+    private enum DrillHatch implements IHatchElement<ThT_ThermalDrill> {
+
+        STEAM_INPUT_BUS(ImmutableList.of(MTEHatchSteamBusInput.class), "mte.ThermalDrill.hatch.steam_input_bus") {
+
+            @Override
+            public long count(ThT_ThermalDrill drill) {
+                return drill.mInputBusses.size();
+            }
+
+            @Override
+            public IGTHatchAdder<? super ThT_ThermalDrill> adder() {
+                return ThT_ThermalDrill::addSteamInputBus;
+            }
+        },
+        STEAM_OUTPUT_BUS(ImmutableList.of(MTEHatchSteamBusOutput.class), "mte.ThermalDrill.hatch.steam_output_bus") {
+
+            @Override
+            public long count(ThT_ThermalDrill drill) {
+                return drill.mOutputBusses.size();
+            }
+
+            @Override
+            public IGTHatchAdder<? super ThT_ThermalDrill> adder() {
+                return ThT_ThermalDrill::addSteamOutputBus;
+            }
+        };
+
+        private final List<Class<? extends IMetaTileEntity>> mteClasses;
+        private final String langKey;
+
+        DrillHatch(List<Class<? extends IMetaTileEntity>> mteClasses, String langKey) {
+            this.mteClasses = mteClasses;
+            this.langKey = langKey;
+        }
+
+        @Override
+        public List<? extends Class<? extends IMetaTileEntity>> mteClasses() {
+            return mteClasses;
+        }
+
+        @Override
+        public String getDescriptionLangKey() {
+            return langKey;
+        }
+
+        @Override
+        public String getDisplayName() {
+            return translateToLocal(langKey);
+        }
+    }
+
+    private boolean addSteamInputBus(IGregTechTileEntity aTileEntity, Short aCasingIndex) {
+        if (aTileEntity == null) return false;
+        IMetaTileEntity metaTileEntity = aTileEntity.getMetaTileEntity();
+        if (!(metaTileEntity instanceof MTEHatchSteamBusInput bus)) return false;
+        int casingIndex = aCasingIndex == null ? BRONZE_CASING_INDEX : aCasingIndex;
+        bus.updateTexture(casingIndex);
+        bus.updateCraftingIcon(getMachineCraftingIcon(), getBaseMetaTileEntity());
+        addIfSmartInput(metaTileEntity);
+        return mInputBusses.add(bus);
+    }
+
+    private boolean addSteamOutputBus(IGregTechTileEntity aTileEntity, Short aCasingIndex) {
+        if (aTileEntity == null) return false;
+        IMetaTileEntity metaTileEntity = aTileEntity.getMetaTileEntity();
+        if (!(metaTileEntity instanceof MTEHatchSteamBusOutput bus)) return false;
+        int casingIndex = aCasingIndex == null ? BRONZE_CASING_INDEX : aCasingIndex;
+        bus.updateTexture(casingIndex);
+        bus.updateCraftingIcon(getMachineCraftingIcon(), getBaseMetaTileEntity());
+        addIfSmartInput(metaTileEntity);
+        return mOutputBusses.add(bus);
+    }
+
+    @Nonnull
+    @Override
+    public CheckRecipeResult checkProcessing() {
+
+        if (mPendingMiningPosition != null && !hasPendingOutputRoom()) {
+            return SimpleCheckRecipeResult.ofFailure("thermal_drill_output_full");
+        }
+        mPendingMiningPosition = null;
+
+        if (mBlocked) {
+            if (mTotalRunTime < mBlockedUntil) {
+                return SimpleCheckRecipeResult.ofFailure("thermal_drill_blocked");
+            }
+            mBlocked = false;
+        }
+
+        if (!hasFuel()) return SimpleCheckRecipeResult.ofFailure("thermal_drill_no_coal");
+        if (!hasAnyOutputRoom()) return SimpleCheckRecipeResult.ofFailure("thermal_drill_output_full");
+        if (needsDescent() && !pullInputs(DrillingLogicDelegate.MINING_PIPE_STACK.getItem(), 1, true)) {
+            return SimpleCheckRecipeResult.ofFailure("thermal_drill_no_pipe");
+        }
+
+        if (mProgresstime >= CYCLE_TICKS) mProgresstime = 0;
+        mEUt = 0;
+        mMaxProgresstime = CYCLE_TICKS;
+        mOutputItems = null;
+        mOutputFluids = null;
+        return CheckRecipeResultRegistry.SUCCESSFUL;
+    }
+
+    @Override
+    public boolean onRunningTick(ItemStack aStack) {
+        if (!getBaseMetaTileEntity().isAllowedToWork()) {
+            mMaxProgresstime = 0;
+            return false;
+        }
+
+        if (!hasFuel()) {
+            mMaxProgresstime = 0;
+            return false;
+        }
+
+        boolean finalTick = mProgresstime >= mMaxProgresstime - 1;
+        if (finalTick && !performCycleWork()) {
+            mMaxProgresstime = 0;
+            return false;
+        }
+
+        if (!consumeBurnTick()) {
+            mMaxProgresstime = 0;
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public void onPostTick(IGregTechTileEntity aBaseMetaTileEntity, long aTick) {
+        super.onPostTick(aBaseMetaTileEntity, aTick);
+        if (!aBaseMetaTileEntity.isServerSide()) return;
+
+        if (!aBaseMetaTileEntity.isAllowedToWork()) {
+            retractPipe(aBaseMetaTileEntity, aTick);
+        } else if (aBaseMetaTileEntity.hasWorkJustBeenEnabled()) {
+            updateShaftPosition(aBaseMetaTileEntity);
+            mTipDepth = scanTipDepth(aBaseMetaTileEntity);
+            fillOreList(aBaseMetaTileEntity);
+        }
+
+        if (mBlocked && mTotalRunTime >= mBlockedUntil) {
+            mBlocked = false;
+            recipeCheckImmediately = true;
+        }
+
+        if (mMachine && mMaxProgresstime == 0 && aTick % 20 == 0) {
+            recipeCheckImmediately = true;
+        }
+
+        if (mPendingMiningPosition != null && aTick % 20 == 0 && hasPendingOutputRoom()) {
+            recipeCheckImmediately = true;
+        }
+
+        if (aTick % 8 == 0) {
+            boolean freedSpace = false;
+            for (MTEHatchOutputBus bus : validMTEList(mOutputBusses)) {
+                if (!(bus instanceof MTEHatchSteamBusOutput)) continue;
+                IGregTechTileEntity busBase = bus.getBaseMetaTileEntity();
+                if (busBase == null) continue;
+                GTItemTransfer transfer = new GTItemTransfer();
+                transfer.push(busBase, busBase.getFrontFacing());
+                transfer.setStacksToTransfer(bus.getSizeInventory());
+                transfer.setMaxItemsPerTransfer(64);
+                if (transfer.transfer() > 0) {
+                    GTUtility.cleanInventory(bus);
+                    freedSpace = true;
+                }
+            }
+            if (freedSpace && mPendingMiningPosition != null) recipeCheckImmediately = true;
+        }
+    }
+
+    private boolean performCycleWork() {
+        IGregTechTileEntity base = getBaseMetaTileEntity();
+        if (mTipDepth == 0 || oreBlockPositions.isEmpty()) {
+            return descendAndMine(base);
+        }
+        return mineCachedOre(base);
+    }
+
+    private boolean mineCachedOre(IGregTechTileEntity base) {
+        while (!oreBlockPositions.isEmpty()) {
+            ChunkPosition oreBlockPos = oreBlockPositions.remove(0);
+            int x = mShaftX + oreBlockPos.chunkPosX;
+            int y = base.getYCoord() + oreBlockPos.chunkPosY;
+            int z = mShaftZ + oreBlockPos.chunkPosZ;
+            Block block = base.getWorld()
+                .getBlock(x, y, z);
+            int meta = base.getWorld()
+                .getBlockMetadata(x, y, z);
+            if (!GTUtility.isOre(block, meta)) continue;
+            if (!tryMineBlock(base, x, y, z)) {
+                oreBlockPositions.add(0, oreBlockPos);
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private boolean descendAndMine(IGregTechTileEntity base) {
+        int x = mShaftX;
+        int z = mShaftZ;
+        int y = base.getYCoord();
+        int targetY = y + mTipDepth - 1;
+
+        if (targetY < 0 || GTUtility.getBlockHardnessAt(base.getWorld(), x, targetY, z) < 0
+            || !canFakePlayerInteract(base, x, targetY, z)) {
+            base.disableWorking();
+            mMaxProgresstime = 0;
+            return false;
+        }
+
+        Block target = base.getWorld().getBlock(x, targetY, z);
+        List<ItemStack> drops = Collections.emptyList();
+        long seed = rng.getSeed();
+        if (!target.isAir(base.getWorld(), x, targetY, z)) {
+            if (!GTUtility.eraseBlockByFakePlayer(GTUtility.getFakePlayer(base), x, targetY, z, true)) {
+                mBlocked = true;
+                mBlockedUntil = mTotalRunTime + 100;
+                return false;
+            }
+            drops = OreManager
+                .mineBlock(rng, base.getWorld(), x, targetY, z, false, MACHINE_TIER, true, true);
+            rng.setSeed(seed);
+            if (!storeItems(drops, true, false)) {
+                mPendingMiningPosition = new ChunkPosition(x, targetY, z);
+                return false;
+            }
+        }
+
+        if (!pullInputs(DrillingLogicDelegate.MINING_PIPE_STACK.getItem(), 1, true)) {
+            return false;
+        }
+
+        if (base.getWorld().getBlock(x, y + mTipDepth, z) == DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK) {
+            base.getWorld()
+                .setBlock(x, y + mTipDepth, z, DrillingLogicDelegate.MINING_PIPE_BLOCK);
+        }
+        pullInputs(DrillingLogicDelegate.MINING_PIPE_STACK.getItem(), 1, false);
+
+        if (!drops.isEmpty()) {
+            storeItems(drops, false, false);
+            rng.setSeed(seed);
+            OreManager.mineBlock(rng, base.getWorld(), x, targetY, z, false, MACHINE_TIER, false, true);
+        }
+
+        base.getWorld()
+            .setBlock(x, targetY, z, DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK);
+        mTipDepth--;
+        mPendingMiningPosition = null;
+        fillOreList(base);
+        return true;
+    }
+
+    private boolean tryMineBlock(IGregTechTileEntity base, int x, int y, int z) {
+        if (!GTUtility.eraseBlockByFakePlayer(GTUtility.getFakePlayer(base), x, y, z, true)) {
+            mBlocked = true;
+            mBlockedUntil = mTotalRunTime + 100;
+            return false;
+        }
+        long seed = rng.getSeed();
+        List<ItemStack> drops = OreManager.mineBlock(rng, base.getWorld(), x, y, z, false, MACHINE_TIER, true, true);
+        rng.setSeed(seed);
+
+        if (!storeItems(drops, true, false)) {
+            mPendingMiningPosition = new ChunkPosition(x, y, z);
+            return false;
+        }
+        storeItems(drops, false, false);
+        OreManager.mineBlock(rng, base.getWorld(), x, y, z, false, MACHINE_TIER, false, true);
+        mPendingMiningPosition = null;
+        return true;
+    }
+
+    private boolean hasPendingOutputRoom() {
+        IGregTechTileEntity base = getBaseMetaTileEntity();
+        int x = mPendingMiningPosition.chunkPosX;
+        int y = mPendingMiningPosition.chunkPosY;
+        int z = mPendingMiningPosition.chunkPosZ;
+        Block block = base.getWorld().getBlock(x, y, z);
+        int meta = base.getWorld().getBlockMetadata(x, y, z);
+        // A removed ore will be skipped by mineCachedOre. Shaft blocks are still mined on descent.
+        if (block.isAir(base.getWorld(), x, y, z) || !needsDescent() && !GTUtility.isOre(block, meta)) {
+            return true;
+        }
+        long seed = rng.getSeed();
+        List<ItemStack> drops = OreManager.mineBlock(rng, base.getWorld(), x, y, z, false, MACHINE_TIER, true, true);
+        rng.setSeed(seed);
+        return storeItems(drops, true, false);
+    }
+
+    private void fillOreList(IGregTechTileEntity base) {
+        oreBlockPositions.clear();
+        if (mTipDepth == 0) return;
+        int y = base.getYCoord() + mTipDepth;
+        for (int z = -MINING_RADIUS; z <= MINING_RADIUS; z++) {
+            for (int x = -MINING_RADIUS; x <= MINING_RADIUS; x++) {
+                Block block = base.getWorld().getBlock(mShaftX + x, y, mShaftZ + z);
+                int meta = base.getWorld().getBlockMetadata(mShaftX + x, y, mShaftZ + z);
+                if (GTUtility.isOre(block, meta)) {
+                    oreBlockPositions.add(new ChunkPosition(x, mTipDepth, z));
+                }
+            }
+        }
+    }
+
+    private int scanTipDepth(IGregTechTileEntity base) {
+        int depth = 0;
+        int y = base.getYCoord();
+        while (true) {
+            Block block = base.getWorld().getBlock(mShaftX, y + depth - 1, mShaftZ);
+            if (block != DrillingLogicDelegate.MINING_PIPE_BLOCK
+                && block != DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK) {
+                return depth;
+            }
+            depth--;
+        }
+    }
+
+    private void updateShaftPosition(IGregTechTileEntity base) {
+        Vec3Impl offset = getExtendedFacing().getWorldOffset(new Vec3Impl(1, 0, 1));
+        mShaftX = base.getXCoord() + offset.get0();
+        mShaftZ = base.getZCoord() + offset.get2();
+    }
+
+    private boolean canFakePlayerInteract(IGregTechTileEntity base, int x, int y, int z) {
+        return GTUtility.setBlockByFakePlayer(
+            GTUtility.getFakePlayer(base),
+            x,
+            y,
+            z,
+            DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK,
+            0,
+            true);
+    }
+
+    private void retractPipe(IGregTechTileEntity base, long tick) {
+        if (mTipDepth >= 0) return;
+        if (tick % (CYCLE_TICKS / 5) != 0) return;
+
+        ItemStack pipeStack = DrillingLogicDelegate.MINING_PIPE_STACK;
+        if (!pushOutputs(pipeStack, 1, true, true)) return;
+
+        int x = mShaftX;
+        int z = mShaftZ;
+        int y = base.getYCoord();
+        int tipY = y + mTipDepth;
+        Block block = base.getWorld().getBlock(x, tipY, z);
+        if (block != DrillingLogicDelegate.MINING_PIPE_BLOCK
+            && block != DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK) {
+            return;
+        }
+
+        Block above = base.getWorld().getBlock(x, tipY + 1, z);
+        if (above == DrillingLogicDelegate.MINING_PIPE_BLOCK
+            || above == DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK
+            || mTipDepth == -1) {
+            pushOutputs(pipeStack, 1, false, true);
+        }
+
+        if (tipY < y - 1) {
+            base.getWorld().setBlock(x, tipY + 1, z, DrillingLogicDelegate.MINING_PIPE_TIP_BLOCK);
+        }
+        base.getWorld().setBlock(x, tipY, z, Blocks.air, 0, 2);
+        mTipDepth++;
+    }
+
+    private boolean needsDescent() {
+        return mTipDepth == 0 || oreBlockPositions.isEmpty();
+    }
+
+    private static int getFuelBurnTime(ItemStack stack) {
+        return stack == null ? 0 : GTModHandler.getFuelValue(stack);
+    }
+
+    public int getBurnTime() {
+        return mBurnTime;
+    }
+
+    public void setBurnTime(int burnTime) {
+        mBurnTime = Math.max(0, burnTime);
+    }
+
+    private boolean hasFuel() {
+        return mBurnTime > 0 || hasFuelInInputBus();
+    }
+
+    private boolean hasFuelInInputBus() {
+        for (MTEHatchInputBus bus : validMTEList(mInputBusses)) {
+            int circuitSlot = bus.getCircuitSlot();
+            for (int i = 0; i < bus.getSizeInventory(); i++) {
+                if (i == circuitSlot) continue;
+                if (getFuelBurnTime(bus.getStackInSlot(i)) > 0) return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean consumeFuelFromInputBus() {
+        for (MTEHatchInputBus bus : validMTEList(mInputBusses)) {
+            int circuitSlot = bus.getCircuitSlot();
+            for (int i = 0; i < bus.getSizeInventory(); i++) {
+                if (i == circuitSlot) continue;
+                ItemStack fuel = bus.getStackInSlot(i);
+                int burnTime = getFuelBurnTime(fuel);
+                if (burnTime <= 0) continue;
+
+                ItemStack container = GTUtility.getContainerItem(fuel, true);
+                bus.decrStackSize(i, 1);
+                bus.updateSlots();
+                mBurnTime = burnTime;
+                if (container != null && !pushOutputs(container, 1, false, true)) {
+                    IGregTechTileEntity base = getBaseMetaTileEntity();
+                    GTUtility.dropItem(
+                        base.getWorld(),
+                        base.getXCoord() + 0.5,
+                        base.getYCoord() + 0.5,
+                        base.getZCoord() + 0.5,
+                        container);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean consumeBurnTick() {
+        if (mBurnTime <= 0) {
+            if (!consumeFuelFromInputBus()) return false;
+        }
+        mBurnTime--;
+        return true;
+    }
+
+    private boolean pullInputs(Item item, int count, boolean simulate) {
+        for (MTEHatchInputBus bus : validMTEList(mInputBusses)) {
+            int circuitSlot = bus.getCircuitSlot();
+            for (int i = 0; i < bus.getSizeInventory(); i++) {
+                if (i == circuitSlot) continue;
+                ItemStack stack = bus.getStackInSlot(i);
+                if (stack != null && stack.getItem() == item && stack.stackSize >= count) {
+                    if (!simulate) {
+                        bus.decrStackSize(i, count);
+                        bus.updateSlots();
+                    }
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean pushOutputs(ItemStack stack, int count, boolean simulate, boolean allowInputSlots) {
+        return storeItems(Collections.singletonList(GTUtility.copyAmount(count, stack)), simulate, allowInputSlots);
+    }
+
+    private boolean storeItems(List<ItemStack> stacks, boolean simulate, boolean includeInputBusses) {
+        List<SlotState> slots = snapshotSlots(includeInputBusses);
+        for (ItemStack stack : stacks) {
+            if (stack == null || stack.stackSize <= 0) continue;
+            int remaining = stack.stackSize;
+
+            for (SlotState slot : slots) {
+                if (remaining <= 0) break;
+                if (slot.stack == null || !GTUtility.areStacksEqual(slot.stack, stack)) continue;
+                int limit = Math.min(slot.inventory.getInventoryStackLimit(), slot.stack.getMaxStackSize());
+                int fit = Math.min(remaining, limit - slot.stack.stackSize);
+                if (fit <= 0) continue;
+                slot.stack.stackSize += fit;
+                slot.changed = true;
+                remaining -= fit;
+            }
+            for (SlotState slot : slots) {
+                if (remaining <= 0) break;
+                if (slot.stack != null) continue;
+                int limit = Math.min(slot.inventory.getInventoryStackLimit(), stack.getMaxStackSize());
+                int fit = Math.min(remaining, limit);
+                if (fit <= 0) continue;
+                slot.stack = GTUtility.copyAmount(fit, stack);
+                slot.changed = true;
+                remaining -= fit;
+            }
+            if (remaining > 0) return false;
+        }
+
+        if (!simulate) {
+            for (SlotState slot : slots) {
+                if (slot.changed) {
+                    slot.inventory.setInventorySlotContents(slot.index, slot.stack);
+                }
+            }
+            updateBusSlots(includeInputBusses);
+        }
+        return true;
+    }
+
+    private List<SlotState> snapshotSlots(boolean includeInputBusses) {
+        List<SlotState> slots = new ArrayList<>();
+        if (includeInputBusses) addSlots(mInputBusses, slots);
+        addSlots(mOutputBusses, slots);
+        return slots;
+    }
+
+    private static void addSlots(List<? extends MTEHatch> hatches, List<SlotState> slots) {
+        for (MTEHatch hatch : validMTEList(hatches)) {
+            int circuitSlot = hatch instanceof MTEHatchInputBus inputBus ? inputBus.getCircuitSlot() : -1;
+            for (int i = 0; i < hatch.getSizeInventory(); i++) {
+                if (i == circuitSlot) continue;
+                slots.add(new SlotState(hatch, i, GTUtility.copy(hatch.getStackInSlot(i))));
+            }
+        }
+    }
+
+    private void updateBusSlots(boolean includeInputBusses) {
+        if (includeInputBusses) {
+            for (MTEHatchInputBus bus : validMTEList(mInputBusses)) bus.updateSlots();
+        }
+        for (MTEHatchOutputBus bus : validMTEList(mOutputBusses)) bus.markDirty();
+    }
+
+    private boolean hasAnyOutputRoom() {
+        for (MTEHatchOutputBus bus : validMTEList(mOutputBusses)) {
+            for (int i = 0; i < bus.getSizeInventory(); i++) {
+                ItemStack stack = bus.getStackInSlot(i);
+                if (stack == null || stack.stackSize < Math.min(bus.getInventoryStackLimit(), stack.getMaxStackSize())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static final class SlotState {
+
+        private final MTEHatch inventory;
+        private final int index;
+        private ItemStack stack;
+        private boolean changed;
+
+        private SlotState(MTEHatch inventory, int index, ItemStack stack) {
+            this.inventory = inventory;
+            this.index = index;
+            this.stack = stack;
+        }
+    }
+
+    @Override
+    public void onFirstTick(IGregTechTileEntity aBaseMetaTileEntity) {
+        super.onFirstTick(aBaseMetaTileEntity);
+        if (!aBaseMetaTileEntity.isServerSide()) return;
+        updateShaftPosition(aBaseMetaTileEntity);
+        mTipDepth = scanTipDepth(aBaseMetaTileEntity);
+        fillOreList(aBaseMetaTileEntity);
+    }
+
+    @Override
+    public void saveNBTData(NBTTagCompound aNBT) {
+        super.saveNBTData(aNBT);
+        aNBT.setInteger("mBurnTime", mBurnTime);
+    }
+
+    @Override
+    public void loadNBTData(NBTTagCompound aNBT) {
+        super.loadNBTData(aNBT);
+        mBurnTime = Math.max(0, aNBT.getInteger("mBurnTime"));
+        mPendingMiningPosition = null;
+        mBlocked = false;
+    }
+
+    @Override
+    public ITexture[] getTexture(IGregTechTileEntity aBaseMetaTileEntity, ForgeDirection side, ForgeDirection facing,
+        int colorIndex, boolean active, boolean redstoneLevel) {
+        if (side == facing) {
+            if (active) {
+                return new ITexture[] { BRONZE_CASING,
+                    TextureFactory.builder()
+                        .addIcon(OVERLAY_FRONT_ORE_DRILL_ACTIVE)
+                        .extFacing()
+                        .build(),
+                    TextureFactory.builder()
+                        .addIcon(OVERLAY_FRONT_ORE_DRILL_ACTIVE_GLOW)
+                        .extFacing()
+                        .glow()
+                        .build() };
+            }
+            return new ITexture[] { BRONZE_CASING,
+                TextureFactory.builder()
+                    .addIcon(OVERLAY_FRONT_ORE_DRILL)
+                    .extFacing()
+                    .build(),
+                TextureFactory.builder()
+                    .addIcon(OVERLAY_FRONT_ORE_DRILL_GLOW)
+                    .extFacing()
+                    .glow()
+                    .build() };
+        }
+        return new ITexture[] { BRONZE_CASING };
+    }
+
+    @Override
+    protected @NotNull ThT_ThermalDrillGui getGui() {
+        return new ThT_ThermalDrillGui(this);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    protected SoundResource getActivitySoundLoop() {
+        // Non-null gate for doActivitySound; the actual sound resource is supplied by createSoundLoop.
+        return SoundResource.GT_MACHINES_OIL_DRILL_LOOP;
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    protected @NotNull GTSoundLoop createSoundLoop(SoundResource activitySound) {
+        return new GTSoundLoop(
+            new ResourceLocation(Tags.MODID, "steamboat_engine"),
+            getBaseMetaTileEntity(),
+            false,
+            true);
+    }
+
+    @Override
+    protected MultiblockTooltipBuilder createTooltip() {
+        MultiblockTooltipBuilder tt = new MultiblockTooltipBuilder();
+        tt.addMachineType(translateToLocalFormatted("mte.ThermalDrill"))
+            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips1"))
+            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips2"))
+            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips3"))
+            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips4"))
+            .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips5"))
+            .addInfo(translateToLocalFormatted("mte.common.tooltips2"))
+            .addInfo("添加者：§4§nOL925")
+            .addInfo("§d§l§o" + Tags.MODNAME)
+            .beginStructureBlock(3, 2, 3, false)
+            .addController("Front top")
+            .addCasingInfoExactly("Bronze Plated Bricks", 6, false)
+            .addCasingInfoExactly("Bronze Frame", 4, false)
+            .addOtherStructurePart("Railcraft Hidden Block (optional)", "Front top, next to the controller")
+            .addInputBus("Any bronze machine casing", 1)
+            .addOutputBus("Any bronze machine casing", 1)
+            .toolTipFinisher();
+        return tt;
+    }
+
+    @Override
+    public boolean showRecipeTextInGUI() {
+        return false;
+    }
+
+    @Override
+    public boolean isCorrectMachinePart(ItemStack aStack) {
+        return true;
+    }
+
+    @Override
+    public int getMaxEfficiency(ItemStack aStack) {
+        return 10000;
+    }
+
+    @Override
+    public int getDamageToComponent(ItemStack aStack) {
+        return 0;
+    }
+
+    @Override
+    public void checkMaintenance() {}
+
+    @Override
+    public boolean getDefaultHasMaintenanceChecks() {
+        return false;
+    }
+
+    @Override
+    public boolean shouldCheckMaintenance() {
+        return false;
+    }
+}

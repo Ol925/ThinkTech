@@ -340,6 +340,54 @@ public class ItemRecipePool {
             .eut(RECIPE_HV)
             .duration(20 * 60 * 5)
             .addTo(RecipeMaps.assemblerRecipes);
+
+        // 钨钢防爆玻璃（EV级）
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.ReinforcedGlass.get(2),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.TungstenSteel, 1),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.TungstenSteel, 4),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.TungstenSteel, 4))
+            .fluidInputs(Materials.Polytetrafluoroethylene.getMolten(288))
+            .itemOutputs(ThTList.tungstenSteelReinforcedGlass.get(2))
+            .circuit(6)
+            .eut(RECIPE_EV)
+            .duration(20 * 10)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        // 钨钢气缸方块（EV级）
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Casing_RobustTungstenSteel.get(1),
+                ItemList.Electric_Piston_EV.get(2),
+                GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.TungstenSteel, 2),
+                GTOreDictUnificator.get(OrePrefixes.ring, Materials.TungstenSteel, 4),
+                GTOreDictUnificator.get(OrePrefixes.gearGtSmall, Materials.TungstenSteel, 2),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.TungstenSteel, 8))
+            .fluidInputs(Materials.Lubricant.getFluid(500))
+            .itemOutputs(ThTList.tungstenSteelCylinder.get(1))
+            .circuit(6)
+            .eut(RECIPE_EV)
+            .duration(20 * 15)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        // 瓦兰皙50DF主机（IV级）
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Hull_IV.get(1),
+                ThTList.tungstenSteelCylinder.get(4),
+                ItemList.Electric_Piston_IV.get(4),
+                ItemList.Electric_Motor_IV.get(4),
+                ItemList.Electric_Pump_IV.get(4),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.IV, 4),
+                GTOreDictUnificator.get(OrePrefixes.gearGt, Materials.TungstenSteel, 4),
+                GTOreDictUnificator.get(OrePrefixes.plateDouble, Materials.TungstenSteel, 8))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(1152))
+            .itemOutputs(ThTList.ThT50DF.get(1))
+            .circuit(14)
+            .eut(RECIPE_IV)
+            .duration(20 * 30)
+            .addTo(RecipeMaps.assemblerRecipes);
     }
 }
 //GTValues.RA.stdBuilder()
