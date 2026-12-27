@@ -39,6 +39,7 @@ public class ThTRecipeMap {
         .of("tht.recipe.SAF")
         .maxIO(12, 12, 9, 9)
         .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiHandlerInfo(builder -> builder.setShiftY(8).setHeight(184))
         .frontend(LargeNEIFrontend::new)
         .build();
 
@@ -69,6 +70,7 @@ public class ThTRecipeMap {
         .maxIO(9, 3, 9, 6)
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.crucible_tier"))
         .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiHandlerInfo(builder -> builder.setShiftY(8).setHeight(166))
         .frontend(LargeNEIFrontend::new)
         .build();
 }
