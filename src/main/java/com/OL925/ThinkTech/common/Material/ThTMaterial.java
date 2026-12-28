@@ -2,12 +2,12 @@ package com.OL925.ThinkTech.common.Material;
 
 import static bartworks.util.BWUtil.subscriptNumbers;
 
-import bartworks.system.material.Werkstoff;
-import gregtech.api.enums.TextureSet;
+import org.apache.commons.lang3.tuple.Pair;
 
-import java.util.Arrays;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import bartworks.system.material.Werkstoff;
+import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.enums.TextureSet;
 
 public class ThTMaterial implements Runnable {
 
@@ -242,6 +242,25 @@ public class ThTMaterial implements Runnable {
                     .addCells(),
             OffsetID + 19,
             TextureSet.SET_FLUID);
+
+    // Keep the default ore and dust families. addGems() would also generate metalworking parts.
+    public static final Werkstoff methaneClathrate = new Werkstoff(
+        new short[] { 154, 220, 255 },
+        "Methane Clathrate",
+        "CH₄·5.75H₂O",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.COMPOUND,
+        new Werkstoff.GenerationFeatures().addPrefix(OrePrefixes.gem)
+            .addPrefix(OrePrefixes.gemChipped)
+            .addPrefix(OrePrefixes.gemFlawed)
+            .addPrefix(OrePrefixes.gemFlawless)
+            .addPrefix(OrePrefixes.gemExquisite)
+            .addPrefix(OrePrefixes.lens)
+            .addPrefix(OrePrefixes.block),
+        OffsetID + 20,
+        TextureSet.SET_DIAMOND,
+        Pair.of(Materials.Methane, 4),
+        Pair.of(Materials.Water, 23));
 
     @Override
     public void run() {}
