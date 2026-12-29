@@ -40,7 +40,10 @@ public class bwLocalization {
             "bw.werkstoff.18116.name","fluid.nutrientsolution",
             "bw.werkstoff.18117.name","fluid.photoresist",
             "bw.werkstoff.18118.name","fluid.sxcqyry",
-            "bw.werkstoff.18119.name","fluid.dndcq"};
+            "bw.werkstoff.18119.name","fluid.dndcq",
+            "bw.werkstoff.18121.name","fluid.chloridebrine",
+            "bw.werkstoff.18122.name","fluid.sulfatebrine",
+            "bw.werkstoff.18123.name","fluid.carbonatebrine"};
         String[] aenglish2 = new String[] {
             "fluid.AlkaneWaterMixture.name", "fluid.AlkaneWaterMixture.name",
             "fluid.Ethanedial.name","fluid.Ethanedial.name",
@@ -52,7 +55,10 @@ public class bwLocalization {
             "fluid.nutrientSolution","fluid.nutrientSolution",
             "fluid.Photoresist","fluid.Photoresist",
             "fluid.Sxcqyry","fluid.Sxcqyry",
-            "fluid.Dndcq","fluid.Dndcq"};
+            "fluid.Dndcq","fluid.Dndcq",
+            "fluid.chlorideBrine","fluid.chlorideBrine",
+            "fluid.sulfateBrine","fluid.sulfateBrine",
+            "fluid.carbonateBrine","fluid.carbonateBrine"};
         for (int i = 0; i < akey2.length; i++) {
             addStringLocalization(akey2[i], translateToLocalFormatted(aenglish2[i]));
         }
@@ -69,6 +75,9 @@ public class bwLocalization {
         addStringLocalization("Material.photoresist", translateToLocalFormatted("fluid.Photoresist"));
         addStringLocalization("Material.sxcqyry", translateToLocalFormatted("fluid.Sxcqyry"));
         addStringLocalization("Material.dndcq", translateToLocalFormatted("fluid.Dndcq"));
+        addStringLocalization("Material.chloridebrine", translateToLocalFormatted("fluid.chlorideBrine"));
+        addStringLocalization("Material.sulfatebrine", translateToLocalFormatted("fluid.sulfateBrine"));
+        addStringLocalization("Material.carbonatebrine", translateToLocalFormatted("fluid.carbonateBrine"));
 
         // MATERIAL 类型材料 Material.* 键
         addStringLocalization("Material.2,4,6-trinitrotoluene", translateToLocalFormatted("item.2,4,6-trinitrotoluene.name"));

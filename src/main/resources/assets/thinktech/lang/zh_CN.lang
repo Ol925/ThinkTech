@@ -26,6 +26,12 @@ thinktech.thtCasings0.0.name=集成式分离控制核心T1
 thinktech.thtCasings0.1.name=集成式分离控制核心T2
 thinktech.thtCasings0.2.name=集成式分离控制核心T3
 thinktech.thtCasings0.3.name=钨钢气缸方块
+thinktech.tubeBundle.0.name=青铜换热管束
+thinktech.tubeBundle.1.name=白铜换热管束
+thinktech.tubeBundle.2.name=强化不锈钢换热管束
+thinktech.tubeBundle.3.name=钛制波纹换热管束
+thinktech.tubeBundle.tooltip=换热等级：%s  换热倍率：%s×
+item.corrugatedTitaniumTube.name=钛制波纹管
 thinktech.thtGlassCasings0.0.name=钨钢防爆玻璃方块
 
 #fluid
@@ -40,6 +46,9 @@ fluid.nutrientSolution=营养液
 fluid.Photoresist=光刻胶
 fluid.Sxcqyry=三相萃取铟溶液
 fluid.Dndcq=低浓度萃取液
+fluid.chlorideBrine=氯化物型卤水
+fluid.sulfateBrine=硫酸盐型卤水
+fluid.carbonateBrine=碳酸盐型卤水
 
 
 #machine

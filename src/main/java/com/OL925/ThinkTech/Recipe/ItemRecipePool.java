@@ -20,7 +20,62 @@ import gregtech.api.util.GTOreDictUnificator;
 
 public class ItemRecipePool {
 
+    private static void registerTubeBundles() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.pipeSmall, Materials.Bronze, 6),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Bronze, 2),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.Bronze, 4))
+            .itemOutputs(bronzeTubeBundle.get(2))
+            .duration(20 * 10)
+            .eut(RECIPE_LV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Cupronickel, 8),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 2),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.Steel, 4))
+            .fluidInputs(Materials.Tin.getMolten(144))
+            .itemOutputs(cupronickelTubeBundle.get(2))
+            .duration(20 * 10)
+            .eut(RECIPE_MV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.pipeTiny, Materials.StainlessSteel, 12),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.StainlessSteel, 2),
+                GTOreDictUnificator.get(OrePrefixes.foil, Materials.StainlessSteel, 4),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.StainlessSteel, 4))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(144))
+            .itemOutputs(stainlessSteelTubeBundle.get(2))
+            .duration(20 * 10)
+            .eut(RECIPE_HV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(GTOreDictUnificator.get(OrePrefixes.pipeSmall, Materials.Titanium, 1))
+            .circuit(4)
+            .itemOutputs(CORRUGATED_TITANIUM_TUBE.get(1))
+            .duration(20 * 2)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.benderRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                CORRUGATED_TITANIUM_TUBE.get(12),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Titanium, 2),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.Titanium, 4),
+                GTOreDictUnificator.get(OrePrefixes.ring, Materials.Polytetrafluoroethylene, 2))
+            .itemOutputs(titaniumTubeBundle.get(2))
+            .duration(20 * 10)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
     public void loadRecipes() {
+        registerTubeBundles();
 
         // Briquette
         GTValues.RA.stdBuilder()

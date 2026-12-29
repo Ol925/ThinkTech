@@ -17,6 +17,7 @@ public enum ThTList {
     IRON_CATALYST,
     PROTEIN_BLOCK,
     PWAFER,
+    CORRUGATED_TITANIUM_TUBE,
 
     CHIPTIER1,
     CHIPTIER2,
@@ -29,6 +30,10 @@ public enum ThTList {
     controllerTier3,
     tungstenSteelCylinder,
     tungstenSteelReinforcedGlass,
+    bronzeTubeBundle,
+    cupronickelTubeBundle,
+    stainlessSteelTubeBundle,
+    titaniumTubeBundle,
 
     // Machine
     ExplosiveGenerator,

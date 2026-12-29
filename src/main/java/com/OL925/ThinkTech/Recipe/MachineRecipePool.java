@@ -523,6 +523,29 @@ public class MachineRecipePool {
                 .specialValue(3)
                 .addTo(ThTRecipeMap.DrillingRig);
 
+        // 盐湖原卤
+        GTValues.RA.stdBuilder()
+            .fluidOutputs(ThTMaterial.chlorideBrine.getFluidOrGas(16000))
+            .eut(RECIPE_EV)
+            .duration(20 * 8)
+            .circuit(15)
+            .specialValue(2)
+            .addTo(ThTRecipeMap.DrillingRig);
+        GTValues.RA.stdBuilder()
+            .fluidOutputs(ThTMaterial.sulfateBrine.getFluidOrGas(12000))
+            .eut(RECIPE_EV)
+            .duration(20 * 8)
+            .circuit(16)
+            .specialValue(2)
+            .addTo(ThTRecipeMap.DrillingRig);
+        GTValues.RA.stdBuilder()
+            .fluidOutputs(ThTMaterial.carbonateBrine.getFluidOrGas(8000))
+            .eut(RECIPE_IV)
+            .duration(20 * 8)
+            .circuit(17)
+            .specialValue(3)
+            .addTo(ThTRecipeMap.DrillingRig);
+
         // ==================== 坩埚配方 ====================
 
         // 朱砂 → 液态汞

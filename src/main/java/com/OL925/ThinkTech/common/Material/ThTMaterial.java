@@ -243,6 +243,22 @@ public class ThTMaterial implements Runnable {
             OffsetID + 19,
             TextureSet.SET_FLUID);
 
+    public static final Werkstoff chlorideBrine = brine(21, "chlorideBrine", 148, 220, 196);
+    public static final Werkstoff sulfateBrine = brine(22, "sulfateBrine", 114, 200, 232);
+    public static final Werkstoff carbonateBrine = brine(23, "carbonateBrine", 234, 165, 172);
+
+    private static Werkstoff brine(int id, String name, int red, int green, int blue) {
+        return new Werkstoff(
+            new short[] { (short) red, (short) green, (short) blue },
+            name,
+            "???",
+            new Werkstoff.Stats(),
+            Werkstoff.Types.MIXTURE,
+            new Werkstoff.GenerationFeatures().disable().addCells(),
+            OffsetID + id,
+            TextureSet.SET_FLUID);
+    }
+
     @Override
     public void run() {}
 }

@@ -5,6 +5,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.OL925.ThinkTech.Config.Config;
 import com.OL925.ThinkTech.common.init.RecipeLoader;
+import com.OL925.ThinkTech.common.init.BrineFields;
 import com.OL925.ThinkTech.common.Material.ThTMaterial;
 import com.OL925.ThinkTech.common.event.ExplosionEventHandler;
 import com.OL925.ThinkTech.common.init.ThTItemLoader;
@@ -35,6 +36,7 @@ public class CommonProxy {
     public void postInit(FMLPostInitializationEvent event) {
 
         new RecipeLoader();
+        BrineFields.register();
 
     }
 

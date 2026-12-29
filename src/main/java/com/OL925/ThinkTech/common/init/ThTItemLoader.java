@@ -17,5 +17,6 @@ public class ThTItemLoader {
         ThTList.IRON_CATALYST.set(new IronCatalyst());
         ThTList.PROTEIN_BLOCK.set(new ProteinBlock());
         ThTList.PWAFER.set(new pWafer());
+        ThTList.CORRUGATED_TITANIUM_TUBE.set(new CorrugatedTitaniumTube());
     }
 }
