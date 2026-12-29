@@ -62,7 +62,8 @@ public class ThTRecipeMap {
 
     public static final RecipeMap<RecipeMapBackend> DrillingRig = RecipeMapBuilder
         .of("tht.recipe.DR")
-        .maxIO(3, 0, 3, 3 )
+        .maxIO(3, 0, 3, 3)
+        .minInputs(1, 1)
         .progressBar(GTUITextures.PROGRESSBAR_FISHING)
         .frontend(LargeNEIFrontend::new)
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.machineLevel"))

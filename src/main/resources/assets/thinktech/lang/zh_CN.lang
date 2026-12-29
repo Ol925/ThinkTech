@@ -128,7 +128,7 @@ mte.NGES.ui.parallel_unknown=§7选定配方(放入芯片)后显示满并行所�
 
 mte.DR=钻井平台
 mte.DR.tooltips1=§e将地壳深处的液体黄金一网打尽，争做新时代铁人!
-mte.DR.tooltips2=§b大型多方块钻井,可直接虚空生产流体,默认提供8的配方并行
+mte.DR.tooltips2=§b默认 8 并行，每轮每并行从输入仓消耗 §e10 L 甲酸铯钻井液
 mte.DR.tooltips3=§b使用更高级的管道方块来提升运行速度,§4§n每级提升15%%
 mte.DR.tooltips4=§b管道等级: §6钢(T1) §f/ §6钛(T2) §f/ §6钨钢(T3) §f/ §6PBI(T4) §f/ §6TT中空机械方块(T5)
 mte.DR.tooltips5=§b在控制器中放入芯片可成倍增加并行: §6T1:16 §f/ §6T2:32 §f/ §6T3:64 §f/ §6T4:128
@@ -253,6 +253,7 @@ Material.caesiumchloride=氯化铯
 Material.rubidiumchloride=氯化铷
 Material.caesiumsorbent=铯选择性吸附剂
 Material.rubidiumsorbent=铷选择性吸附剂
+Material.caesiumformatedrillingfluid=甲酸铯钻井液
 item.potassiumSulfate.name=硫酸钾
 
 mte.MEE=多效蒸发器

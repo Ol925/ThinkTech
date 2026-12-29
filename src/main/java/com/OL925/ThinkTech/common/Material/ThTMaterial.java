@@ -317,6 +317,16 @@ public class ThTMaterial implements Runnable {
         OffsetID + 40,
         TextureSet.SET_DULL);
 
+    public static final Werkstoff caesiumFormateDrillingFluid = new Werkstoff(
+        new short[] { 164, 196, 218 },
+        "caesiumFormateDrillingFluid",
+        "HCOOCs(aq)",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.MIXTURE,
+        new Werkstoff.GenerationFeatures().disable().addCells(),
+        OffsetID + 41,
+        TextureSet.SET_FLUID);
+
     private static Werkstoff alkaliChloride(int id, String name, Materials metal, short[] color) {
         return new Werkstoff(
             color,
