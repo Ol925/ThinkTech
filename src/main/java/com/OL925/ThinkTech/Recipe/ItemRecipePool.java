@@ -211,9 +211,17 @@ public class ItemRecipePool {
         GTValues.RA.stdBuilder()
             .itemInputs(Materials.Ice.getDust(24))
             .fluidInputs(ThTMaterial.alkaneWaterMixture.getFluidOrGas(2000))
-            .itemOutputs(METHANE_CLATHRATE.get(10))
+            .itemOutputs(ThTMaterial.methaneClathrate.get(OrePrefixes.gem, 10))
             .eut(RECIPE_MV)
             .duration(20 * 25)
+            .addTo(RecipeMaps.autoclaveRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.methaneClathrate.get(OrePrefixes.dust))
+            .fluidInputs(GTModHandler.getDistilledWater(200))
+            .itemOutputs(ThTMaterial.methaneClathrate.get(OrePrefixes.gem))
+            .eut(24)
+            .duration(20 * 75)
             .addTo(RecipeMaps.autoclaveRecipes);
 
         // SuperOreo

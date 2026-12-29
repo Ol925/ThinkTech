@@ -20,6 +20,7 @@ import gregtech.api.enums.OrePrefixes;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
+import gregtech.api.util.GTRecipeConstants;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.CombType;
 import gregtech.loaders.misc.GTBees;
@@ -64,6 +65,15 @@ public class MaterialsRecipePool {
             .eut(RECIPE_MV)
             .duration(20 * 4)
             .addTo(RecipeMaps.mixerRecipes);
+
+        // 1000 L of natural gas makes 15 synthetic crystals. Recover one cell per 16, with 5.75 L water per L CH4.
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.methaneClathrate.get(OrePrefixes.gem, 16), IC2Items.getItem("cell"))
+            .itemOutputs(Materials.Methane.getCells(1))
+            .fluidOutputs(Materials.Water.getFluid(5750))
+            .eut(RECIPE_LV)
+            .duration(20 * 10)
+            .addTo(GTRecipeConstants.UniversalChemical);
 
         // trinitrotoluene
         GTValues.RA.stdBuilder()
