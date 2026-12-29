@@ -17,7 +17,12 @@ public class ThTCasings0 extends BlockCasingsAbstract {
 
     // 不要给字段加 @SideOnly，避免服务端裁剪导致 NoSuchFieldError
     public static final int CHEMICAL_CASING = 4;
-    private static final int VARIANT_COUNT = CHEMICAL_CASING + 1;
+    public static final int VACUUM_CASING = 5;
+    public static final int WEB_ROLLER = 6;
+    public static final int COOLING_ROLLER = 7;
+    public static final int EVAPORATION_SOURCE = 8;
+    public static final int VACUUM_PUMP = 9;
+    private static final int VARIANT_COUNT = VACUUM_PUMP + 1;
     private final IIcon[] icons = new IIcon[VARIANT_COUNT];
     private IIcon cylinderTopIcon;
 
@@ -41,6 +46,11 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         cylinderTopIcon = reg.registerIcon("thinktech:cylinder_tungstensteel_top");
         icons[3] = reg.registerIcon("thinktech:cylinder_tungstensteel_side");
         icons[CHEMICAL_CASING] = reg.registerIcon("thinktech:chemical_equipment_casing");
+        icons[VACUUM_CASING] = reg.registerIcon("thinktech:vacuum_equipment_casing");
+        icons[WEB_ROLLER] = reg.registerIcon("thinktech:web_roller");
+        icons[COOLING_ROLLER] = reg.registerIcon("thinktech:copper_cooling_roller");
+        icons[EVAPORATION_SOURCE] = reg.registerIcon("thinktech:resistive_evaporation_source");
+        icons[VACUUM_PUMP] = reg.registerIcon("thinktech:diffusion_pump_assembly");
     }
 
     @Override

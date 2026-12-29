@@ -327,6 +327,69 @@ public class ThTMaterial implements Runnable {
         OffsetID + 41,
         TextureSet.SET_FLUID);
 
+    public static final Werkstoff hexagonalBoronNitride = new Werkstoff(
+        new short[] { 242, 246, 255 },
+        "Hexagonal Boron Nitride",
+        "h-BN",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.COMPOUND,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 42,
+        TextureSet.SET_DULL,
+        Pair.of(Materials.Boron, 1),
+        Pair.of(Materials.Nitrogen, 1));
+
+    public static final Werkstoff titaniumDiboride = new Werkstoff(
+        new short[] { 80, 83, 101 },
+        "Titanium Diboride",
+        subscriptNumbers("TiB2"),
+        new Werkstoff.Stats(),
+        Werkstoff.Types.COMPOUND,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 43,
+        TextureSet.SET_METALLIC,
+        Pair.of(Materials.Titanium, 1),
+        Pair.of(Materials.Boron, 2));
+
+    public static final Werkstoff compositeCeramic = new Werkstoff(
+        new short[] { 151, 158, 181 },
+        "Composite Ceramic",
+        "2BN·" + subscriptNumbers("TiB2"),
+        new Werkstoff.Stats(),
+        Werkstoff.Types.MIXTURE,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 44,
+        TextureSet.SET_DULL,
+        Pair.of(hexagonalBoronNitride, 2),
+        Pair.of(titaniumDiboride, 1));
+
+    public static final Werkstoff polypropylene = createPolypropylene();
+
+    private static Werkstoff createPolypropylene() {
+        Werkstoff.Stats stats = new Werkstoff.Stats().setMeltingPoint(438);
+        stats.setDurMod(0); // 塑料板材不生成工具配方。
+        return new Werkstoff(
+            new short[] { 207, 238, 231 },
+            "Polypropylene",
+            subscriptNumbers("(C3H6)n"),
+            stats,
+            Werkstoff.Types.MATERIAL,
+            // BartWorks 的锭、板加工还会用到粒、块以及长短杆。
+            new Werkstoff.GenerationFeatures().onlyDust()
+                .addMolten()
+                .addPrefix(OrePrefixes.ingot)
+                .addPrefix(OrePrefixes.nugget)
+                .addPrefix(OrePrefixes.block)
+                .addPrefix(OrePrefixes.plate)
+                .addPrefix(OrePrefixes.foil)
+                .addPrefix(OrePrefixes.stick)
+                .addPrefix(OrePrefixes.stickLong),
+            OffsetID + 45,
+            TextureSet.SET_DULL,
+            Pair.of(Materials.Carbon, 3),
+            Pair.of(Materials.Hydrogen, 6));
+    }
+
     private static Werkstoff alkaliChloride(int id, String name, Materials metal, short[] color) {
         return new Werkstoff(
             color,

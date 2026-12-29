@@ -69,6 +69,14 @@ public class ThTRecipeMap {
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.machineLevel"))
         .build();
 
+    public static final RecipeMap<RecipeMapBackend> RollToRollVacuumCoater = RecipeMapBuilder
+        .of("tht.recipe.R2R")
+        .maxIO(3, 1, 0, 0)
+        .minInputs(3, 0)
+        .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.R2R.vacuum"))
+        .build();
+
     public static final RecipeMap<RecipeMapBackend> FixedBedAdsorptionTower = RecipeMapBuilder
         .of("tht.recipe.FBAT")
         .maxIO(2, 2, 3, 3)

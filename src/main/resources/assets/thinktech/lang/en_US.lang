@@ -27,6 +27,11 @@ tile.ControllerTier2.name=Separation control core T2
 tile.ControllerTier3.name=Separation control core T3
 thinktech.thtCasings0.3.name=Tungstensteel Cylinder Block
 thinktech.thtCasings0.4.name=Chemical Equipment Casing
+thinktech.thtCasings0.5.name=Vacuum Equipment Casing
+thinktech.thtCasings0.6.name=Web Roller Assembly
+thinktech.thtCasings0.7.name=Water-Cooled Copper Roller
+thinktech.thtCasings0.8.name=Resistive Evaporation Source Array
+thinktech.thtCasings0.9.name=Mechanical-Diffusion Vacuum Pump Assembly
 thinktech.tubeBundle.0.name=Bronze Tube Bundle
 thinktech.tubeBundle.1.name=Cupronickel Tube Bundle
 thinktech.tubeBundle.2.name=Enhanced Stainless Steel Tube Bundle
@@ -40,6 +45,13 @@ thinktech.liquidDistributor.3.name=Precision Microporous Liquid Distributor
 thinktech.liquidDistributor.tooltip=Distributor tier: %s  Speed: %s×  Parallels: %s×
 item.titaniumSprayNozzle.name=Titanium Spray Nozzle
 item.precisionMicroporePlate.name=Precision Microporous Plate
+item.compositeCeramicBlank.name=Composite Ceramic Blank
+item.ceramicEvaporationBoat.name=Ceramic Evaporation Boat
+item.titaniumPolymerizationCatalyst.name=Titanium Polymerization Catalyst
+item.cppFilmRoll.name=Cast Polypropylene Film Roll (CPP)
+item.boppFilmRoll.name=Biaxially Oriented Polypropylene Film Roll (BOPP)
+item.aluminizedBoppFilmRoll.name=Aluminized Polypropylene Film Roll (BOPP)
+item.filmCapacitorCore.name=Film Capacitor Core Strip
 thinktech.thtGlassCasings0.0.name=Tungstensteel Reinforced Glass Block
 
 #fluid
@@ -217,6 +229,18 @@ tht.recipe.CSCF=Czochralski Single Crystal Furnace
 tht.recipe.SAF=General Chemical Factory
 tht.recipe.NGES=Noble Gas Enrichment System
 tht.recipe.DR=§2§nDrilling Rig
+tht.recipe.R2R=§2§nRoll-to-Roll Vacuum Coater
+value.R2R.vacuum=Minimum vacuum tier: T%s
+mte.R2R=Roll-to-Roll Vacuum Coater
+mte.R2R.process=§bDeposits aluminium on BOPP film. Consumes one ceramic boat per 32 rolls.
+mte.R2R.performance=§bVacuum tier §eT%s§b, up to §e%s §bparallels. IV minimum, standard overclocking.
+mte.R2R.cooling=§bWater-cooled copper rollers run at 1× speed. No external coolant required.
+mte.R2R.controller=Front center of the bottom layer
+mte.R2R.shell=111–115 Vacuum Equipment Casings, 30 Tungstensteel Reinforced Glass, 33 air blocks.
+mte.R2R.rollers=12 Web Roller Assemblies, 9 Water-Cooled Copper Rollers, 3 Mechanical-Diffusion Vacuum Pump Assemblies.
+mte.R2R.sources=9 Nichrome Coil Blocks, each topped by a Resistive Evaporation Source Array.
+mte.R2R.ports=Bottom rear row, four positions on either side of the center casing
+
 tht.recipe.FBAT=§2§nFixed-Bed Adsorption Tower
 
 mte.FBAT=Fixed-Bed Adsorption Tower
@@ -252,6 +276,11 @@ Material.caesiumsorbent=Caesium-Selective Sorbent
 Material.rubidiumsorbent=Rubidium-Selective Sorbent
 Material.caesiumformatedrillingfluid=Caesium Formate Drilling Fluid
 item.potassiumSulfate.name=Potassium Sulfate
+Material.hexagonalboronnitride=Hexagonal Boron Nitride
+Material.titaniumdiboride=Titanium Diboride
+Material.compositeceramic=BN-TiB₂ Composite Ceramic
+Material.polypropylene=Polypropylene
+fluid.molten.polypropylene=Molten Polypropylene
 
 mte.MEE=Multi-Effect Evaporator
 mte.MEE.tooltips1=§eSun-dried to perfection, bursting with flavor!

@@ -17,7 +17,15 @@ public class ThTItemLoader {
         ThTList.PROTEIN_BLOCK.set(new ProteinBlock());
         ThTList.PWAFER.set(new pWafer());
         ThTList.CORRUGATED_TITANIUM_TUBE.set(new CorrugatedTitaniumTube());
-        ThTList.TITANIUM_SPRAY_NOZZLE.set(new DistributorPart("titaniumSprayNozzle", "titanium_spray_nozzle"));
-        ThTList.PRECISION_MICROPORE_PLATE.set(new DistributorPart("precisionMicroporePlate", "precision_micropore_plate"));
+        ThTList.TITANIUM_SPRAY_NOZZLE.set(new MachinePart("titaniumSprayNozzle", "titanium_spray_nozzle"));
+        ThTList.PRECISION_MICROPORE_PLATE.set(new MachinePart("precisionMicroporePlate", "precision_micropore_plate"));
+        ThTList.COMPOSITE_CERAMIC_BLANK.set(new MachinePart("compositeCeramicBlank", "composite_ceramic_blank"));
+        ThTList.CERAMIC_EVAPORATION_BOAT.set(new MachinePart("ceramicEvaporationBoat", "ceramic_evaporation_boat"));
+        ThTList.TITANIUM_POLYMERIZATION_CATALYST
+            .set(new MachinePart("titaniumPolymerizationCatalyst", "titanium_polymerization_catalyst"));
+        ThTList.CPP_FILM_ROLL.set(new MachinePart("cppFilmRoll", "cpp_film_roll"));
+        ThTList.BOPP_FILM_ROLL.set(new MachinePart("boppFilmRoll", "bopp_film_roll"));
+        ThTList.ALUMINIZED_BOPP_FILM_ROLL.set(new MachinePart("aluminizedBoppFilmRoll", "aluminized_bopp_film_roll"));
+        ThTList.FILM_CAPACITOR_CORE.set(new MachinePart("filmCapacitorCore", "film_capacitor_core"));
     }
 }
