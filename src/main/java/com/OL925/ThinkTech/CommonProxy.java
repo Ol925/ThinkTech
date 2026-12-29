@@ -1,12 +1,12 @@
 package com.OL925.ThinkTech;
 
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
-import net.minecraftforge.common.MinecraftForge;
+import com.gtnewhorizons.postea.api.ItemStackReplacementManager;
+import gregtech.api.enums.OrePrefixes;
 
 import com.OL925.ThinkTech.Config.Config;
 import com.OL925.ThinkTech.common.init.RecipeLoader;
 import com.OL925.ThinkTech.common.Material.ThTMaterial;
-import com.OL925.ThinkTech.common.event.ExplosionEventHandler;
 import com.OL925.ThinkTech.common.init.ThTItemLoader;
 import com.OL925.ThinkTech.common.init.ThTMachineLoader;
 
@@ -33,9 +33,10 @@ public class CommonProxy {
     }
 
     public void postInit(FMLPostInitializationEvent event) {
-
+        String legacyItem = ThinkTech.MODID + ":methaneClathrate";
+        ItemStackReplacementManager.addSimpleReplacement(legacyItem, ThTMaterial.methaneClathrate.get(OrePrefixes.gem));
+        ItemStackReplacementManager.ignoreMissingMapping(legacyItem);
         new RecipeLoader();
-
     }
 
     public void serverStarting(FMLServerStartingEvent event) {}

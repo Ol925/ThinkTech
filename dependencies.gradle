@@ -34,6 +34,8 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
+    // GTNH provides UniMixins at runtime. The late mixin targets only unobfuscated GregTech names.
+    compileOnly('io.github.legacymoddingmc:unimixins:0.3.1:dev')
     implementation("com.github.GTNewHorizons:BlockRenderer6343:1.4.25:dev")
     implementation("com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev")
     implementation("com.github.GTNewHorizons:StructureLib:1.4.47:dev")

@@ -57,6 +57,10 @@ public class bwLocalization {
             addStringLocalization(akey2[i], translateToLocalFormatted(aenglish2[i]));
         }
 
+        String methaneClathrate = translateToLocalFormatted("item.methaneClathrate.name");
+        addStringLocalization("bw.werkstoff.18120.name", methaneClathrate);
+        addStringLocalization("Material.methaneclathrate", methaneClathrate);
+
         // MIXTURE 类型流体 Material.* 键（Werkstoff 实际使用的显示名 key）
         addStringLocalization("Material.alkanewatermixture", translateToLocalFormatted("fluid.AlkaneWaterMixture.name"));
         addStringLocalization("Material.ethanedial", translateToLocalFormatted("fluid.Ethanedial.name"));

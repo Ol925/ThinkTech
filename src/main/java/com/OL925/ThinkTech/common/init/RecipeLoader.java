@@ -1,14 +1,17 @@
 package com.OL925.ThinkTech.common.init;
 
-import gregtech.api.enums.ItemList;
-import gregtech.api.util.GTModHandler;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.OL925.ThinkTech.Recipe.*;
+import com.OL925.ThinkTech.common.Material.ThTMaterial;
 
-import cpw.mods.fml.common.IFuelHandler;
+import bartworks.system.material.WerkstoffLoader;
 import cpw.mods.fml.common.registry.GameRegistry;
+import gregtech.api.enums.ItemList;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.util.GTModHandler;
 
 
 public class RecipeLoader {
@@ -39,18 +42,20 @@ public class RecipeLoader {
     }
 
     public static void registerFuel() {
-        GameRegistry.registerFuelHandler(new IFuelHandler() {
-            @Override
-            public int getBurnTime(ItemStack fuel) {
-                return ThTList.BRIQUETTE.getItem() == fuel.getItem() ? 12800 : 0;
-            }
-        });
+        GameRegistry.registerFuelHandler(fuel -> {
+            Item item = fuel.getItem();
+            if (item == ThTList.BRIQUETTE.getItem()) return 12_800;
 
-        GameRegistry.registerFuelHandler(new IFuelHandler() {
-            @Override
-            public int getBurnTime(ItemStack fuel) {
-                return ThTList.METHANE_CLATHRATE.getItem() == fuel.getItem() ? 100000 : 0;
-            }
+            // BartWorks shares each prefix's item across materials. Damage selects the material.
+            if (fuel.getItemDamage() != ThTMaterial.methaneClathrate.getmID()) return 0;
+            final int crystal = 25_600;
+            if (item == WerkstoffLoader.items.get(OrePrefixes.gem) || item == WerkstoffLoader.items.get(OrePrefixes.dust))
+                return crystal;
+            if (item == WerkstoffLoader.items.get(OrePrefixes.crushed)) return crystal / 2;
+            if (item == WerkstoffLoader.items.get(OrePrefixes.dustSmall)) return crystal / 4;
+            if (item == WerkstoffLoader.items.get(OrePrefixes.dustTiny)) return crystal / 9;
+            if (item == Item.getItemFromBlock(WerkstoffLoader.BWBlocks)) return crystal * 10;
+            return 0;
         });
     }
 }
