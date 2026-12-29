@@ -77,6 +77,19 @@ public class ItemRecipePool {
     public void loadRecipes() {
         registerTubeBundles();
 
+        // 化工设备外壳
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 4),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Cupronickel, 2),
+                ItemList.Circuit_Parts_GlassFiber.get(2),
+                GTOreDictUnificator.get(OrePrefixes.screw, Materials.Steel, 4))
+            .fluidInputs(Materials.Tin.getMolten(144))
+            .itemOutputs(chemicalEquipmentCasing.get(4))
+            .duration(20 * 10)
+            .eut(RECIPE_MV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
         // Briquette
         GTValues.RA.stdBuilder()
             .itemInputs(

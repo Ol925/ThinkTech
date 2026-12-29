@@ -16,18 +16,19 @@ import net.minecraft.creativetab.CreativeTabs;
 public class ThTCasings0 extends BlockCasingsAbstract {
 
     // 不要给字段加 @SideOnly，避免服务端裁剪导致 NoSuchFieldError
-    private IIcon[] icons = new IIcon[3];
+    public static final int CHEMICAL_CASING = 4;
+    private static final int VARIANT_COUNT = CHEMICAL_CASING + 1;
+    private final IIcon[] icons = new IIcon[VARIANT_COUNT];
     private IIcon cylinderTopIcon;
-    private IIcon cylinderSideIcon;
 
     public ThTCasings0() {
-        super(ItemCasings.class, "thinktech.thtCasings0", MaterialCasings.INSTANCE, 16);
+        super(ItemCasings.class, "thinktech.thtCasings0", MaterialCasings.INSTANCE, VARIANT_COUNT);
         setBlockName("thtCasings0");
     }
 
     private static int clampMeta(int meta) {
         if (meta < 0) return 0;
-        if (meta > 3) return 3;
+        if (meta >= VARIANT_COUNT) return 3;
         return meta;
     }
 
@@ -38,25 +39,23 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         icons[1] = reg.registerIcon("ThinkTech:CC_2");
         icons[2] = reg.registerIcon("ThinkTech:CC_3");
         cylinderTopIcon = reg.registerIcon("thinktech:cylinder_tungstensteel_top");
-        cylinderSideIcon = reg.registerIcon("thinktech:cylinder_tungstensteel_side");
+        icons[3] = reg.registerIcon("thinktech:cylinder_tungstensteel_side");
+        icons[CHEMICAL_CASING] = reg.registerIcon("thinktech:chemical_equipment_casing");
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
         int clamped = clampMeta(meta);
-        if (clamped == 3) {
-            return (side == 0 || side == 1) ? cylinderTopIcon : cylinderSideIcon;
-        }
+        if (clamped == 3 && (side == 0 || side == 1)) return cylinderTopIcon;
         return icons[clamped];
     }
 
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
-        list.add(new ItemStack(item, 1, 0));
-        list.add(new ItemStack(item, 1, 1));
-        list.add(new ItemStack(item, 1, 2));
-        list.add(new ItemStack(item, 1, 3));
+        for (int meta = 0; meta < VARIANT_COUNT; meta++) {
+            list.add(new ItemStack(item, 1, meta));
+        }
     }
 
     @Override

@@ -29,6 +29,7 @@ public enum ThTList {
     controllerTier2,
     controllerTier3,
     tungstenSteelCylinder,
+    chemicalEquipmentCasing,
     tungstenSteelReinforcedGlass,
     bronzeTubeBundle,
     cupronickelTubeBundle,

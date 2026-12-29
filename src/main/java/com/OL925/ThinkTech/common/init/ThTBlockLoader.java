@@ -20,6 +20,7 @@ public class ThTBlockLoader {
         ThTList.controllerTier2.set(new ItemStack(thtCasings0, 1, 1));
         ThTList.controllerTier3.set(new ItemStack(thtCasings0, 1, 2));
         ThTList.tungstenSteelCylinder.set(new ItemStack(thtCasings0, 1, 3));
+        ThTList.chemicalEquipmentCasing.set(new ItemStack(thtCasings0, 1, ThTCasings0.CHEMICAL_CASING));
         ThTList.tungstenSteelReinforcedGlass.set(new ItemStack(thtGlassCasings0, 1, 0));
         for (HeatExchangerTier tier : HeatExchangerTier.values()) {
             tier.casing.set(new ItemStack(tubeBundle, 1, tier.meta));
