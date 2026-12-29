@@ -378,6 +378,7 @@ public class ThT_GeneralChemicalFactory extends MTEExtendedPowerMultiBlockBase<T
             @Override
             public CheckRecipeResult process() {
                 setSpeedBonus(getSpeedBonus());
+                setOverclock(4, 4);
                 return super.process();
             }
 
@@ -389,7 +390,7 @@ public class ThT_GeneralChemicalFactory extends MTEExtendedPowerMultiBlockBase<T
                 // GT5 matches zero-count catalyst ingredients without consuming them.
                 return ArrayUtils.addAll(inputs, getCatalystInputs().toArray(new ItemStack[0]));
             }
-        }.setMaxParallelSupplier(this::getMaxParallelRecipes);
+        }.setMaxParallelSupplier(this::getTrueParallel);
     }
 
     public ArrayList<ItemStack> getCatalystInputs() {

@@ -262,6 +262,87 @@ public class ThTMaterial implements Runnable {
         Pair.of(Materials.Methane, 4),
         Pair.of(Materials.Water, 23));
 
+    public static final Werkstoff chlorideBrine = brine(21, "chlorideBrine", 148, 220, 196);
+    public static final Werkstoff sulfateBrine = brine(22, "sulfateBrine", 114, 200, 232);
+    public static final Werkstoff carbonateBrine = brine(23, "carbonateBrine", 234, 165, 172);
+    public static final Werkstoff concentratedChlorideBrine = brine(24, "concentratedChlorideBrine", 73, 176, 142);
+    public static final Werkstoff concentratedSulfateBrine = brine(25, "concentratedSulfateBrine", 51, 144, 196);
+    public static final Werkstoff concentratedCarbonateBrine = brine(26, "concentratedCarbonateBrine", 199, 98, 115);
+    public static final Werkstoff chlorideBittern = brine(27, "chlorideBittern", 39, 124, 94);
+    public static final Werkstoff sulfateBittern = brine(28, "sulfateBittern", 32, 90, 151);
+    public static final Werkstoff carbonateBittern = brine(29, "carbonateBittern", 152, 55, 87);
+
+    public static final Werkstoff potassiumSulfate = new Werkstoff(
+        new short[] { 238, 230, 244 },
+        "Potassium Sulfate",
+        subscriptNumbers("K2SO4"),
+        new Werkstoff.Stats().setElektrolysis(true),
+        Werkstoff.Types.COMPOUND,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 30,
+        TextureSet.SET_DULL,
+        Pair.of(Materials.Potassium, 2),
+        Pair.of(Materials.Sulfur, 1),
+        Pair.of(Materials.Oxygen, 4));
+
+    public static final Werkstoff debrominatedChlorideBittern = brine(31, "debrominatedChlorideBittern", 83, 152, 126);
+    public static final Werkstoff debrominatedSulfateBittern = brine(32, "debrominatedSulfateBittern", 78, 123, 177);
+    public static final Werkstoff rareAlkaliMetalConcentrate = brine(33, "rareAlkaliMetalConcentrate", 184, 160, 216);
+    public static final Werkstoff enrichedCaesiumSolution = brine(34, "enrichedCaesiumSolution", 140, 171, 224);
+    public static final Werkstoff rubidiumMotherLiquor = brine(35, "rubidiumMotherLiquor", 162, 85, 128);
+    public static final Werkstoff enrichedRubidiumSolution = brine(36, "enrichedRubidiumSolution", 231, 103, 113);
+
+    public static final Werkstoff caesiumChloride = alkaliChloride(37, "Caesium Chloride", Materials.Caesium,
+        new short[] { 221, 234, 252 });
+    public static final Werkstoff rubidiumChloride = alkaliChloride(38, "Rubidium Chloride", Materials.Rubidium,
+        new short[] { 255, 222, 225 });
+
+    public static final Werkstoff caesiumSorbent = new Werkstoff(
+        new short[] { 47, 74, 128 },
+        "Caesium Sorbent",
+        "Fe/C",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.MATERIAL,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 39,
+        TextureSet.SET_DULL);
+
+    public static final Werkstoff rubidiumSorbent = new Werkstoff(
+        new short[] { 141, 63, 76 },
+        "Rubidium Sorbent",
+        "Ni/C",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.MATERIAL,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 40,
+        TextureSet.SET_DULL);
+
+    private static Werkstoff alkaliChloride(int id, String name, Materials metal, short[] color) {
+        return new Werkstoff(
+            color,
+            name,
+            "",
+            new Werkstoff.Stats().setElektrolysis(true),
+            Werkstoff.Types.COMPOUND,
+            new Werkstoff.GenerationFeatures().disable().onlyDust(),
+            OffsetID + id,
+            TextureSet.SET_DULL,
+            Pair.of(metal, 1),
+            Pair.of(Materials.Chlorine, 1));
+    }
+
+    private static Werkstoff brine(int id, String name, int red, int green, int blue) {
+        return new Werkstoff(
+            new short[] { (short) red, (short) green, (short) blue },
+            name,
+            "???",
+            new Werkstoff.Stats(),
+            Werkstoff.Types.MIXTURE,
+            new Werkstoff.GenerationFeatures().disable().addCells(),
+            OffsetID + id,
+            TextureSet.SET_FLUID);
+    }
+
     @Override
     public void run() {}
 }

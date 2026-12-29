@@ -10,19 +10,16 @@ import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 import com.OL925.ThinkTech.Tags;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.common.init.ThTList;
+import com.OL925.ThinkTech.gui.ThT_DrillingRigGui;
 import com.google.common.collect.ImmutableList;
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
-import com.gtnewhorizons.modularui.api.math.Alignment;
-import com.gtnewhorizons.modularui.common.widget.DynamicPositionedColumn;
-import com.gtnewhorizons.modularui.common.widget.FakeSyncWidget;
-import com.gtnewhorizons.modularui.common.widget.SlotWidget;
-import com.gtnewhorizons.modularui.common.widget.TextWidget;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -50,6 +47,7 @@ import gregtech.api.structure.error.StructureErrorRegistry;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
+import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -78,10 +76,6 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
     private static final double CHIP_EU_DISCOUNT_PER_TIER = 0.5;
     /** 最近一次启动的配方耗电(EU/t)；-1 = 还没跑过配方 */
     private long mLastRecipeEUt = -1L;
-    /** 机器 GUI 显示用（服务端计算，FakeSyncWidget 同步到客户端） */
-    private long mSyncedFullParallelEUt = -1L;
-    private long mSyncedPowerBudget = -1L;
-    private int mSyncedParallelCap = 0;
 
     private static IStructureDefinition<ThT_DrillingRig> STRUCTURE_DEFINITION = null;
 
@@ -204,13 +198,14 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
 
     // ==================== 等级判定 ====================
 
-    public static int getPipeTier(Block block, int meta) {
+    @Nullable
+    public static Integer getPipeTier(Block block, int meta) {
         if (block == GregTechAPI.sBlockCasings2 && meta == 13) return 1;
         if (block == GregTechAPI.sBlockCasings2 && meta == 14) return 2;
         if (block == GregTechAPI.sBlockCasings2 && meta == 15) return 3;
         if (block == GregTechAPI.sBlockCasings9 && meta == 0) return 4;
         if (block == TTCasingsContainer.sBlockCasingsTT && meta == 8) return 5;
-        return 0;
+        return null; // ofBlocksTiered 用 0 表示尚未确定等级，只有 null 才拒绝无效方块。
     }
 
     // ==================== 结构定义 ====================
@@ -255,7 +250,10 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
     @Override
     public void checkMachine(IGregTechTileEntity aBaseMetaTileEntity, ItemStack aStack, List<StructureError> errors) {
         mMachineLevel = 0;
-        if (!checkPiece(STRUCTURE_PIECE_MAIN, 4, 10, 1, errors)) return;
+        if (!checkPiece(STRUCTURE_PIECE_MAIN, 4, 10, 1, errors)) {
+            mMachineLevel = 0;
+            return;
+        }
         if (mMachineLevel == 0) {
             errors.add(StructureErrorRegistry.UNKNOWN_STRUCTURE_ERROR);
         }
@@ -277,17 +275,20 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
 
             @NotNull
             @Override
-            protected CheckRecipeResult onRecipeStart(@Nonnull GTRecipe recipe) {
-
-                mLastRecipeEUt = recipe.mEUt; // 供 UI 提示满并行所需电力
-
+            protected CheckRecipeResult validateRecipe(@Nonnull GTRecipe recipe) {
                 if (mMachineLevel < recipe.mSpecialValue) {
-                    return CheckRecipeResultRegistry.NONE;
+                    return CheckRecipeResultRegistry.insufficientMachineTier(recipe.mSpecialValue);
                 }
-
-                return CheckRecipeResultRegistry.SUCCESSFUL;
+                return super.validateRecipe(recipe);
             }
-        }.setMaxParallelSupplier(this::getMaxParallelRecipes);
+
+            @NotNull
+            @Override
+            protected CheckRecipeResult onRecipeStart(@Nonnull GTRecipe recipe) {
+                mLastRecipeEUt = recipe.mEUt; // 供 UI 提示满并行所需电力
+                return super.onRecipeStart(recipe);
+            }
+        }.setMaxParallelSupplier(this::getTrueParallel);
     }
 
     /**
@@ -322,10 +323,10 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
         return (long) Math.ceil(aRecipeEUt * Math.pow(CHIP_EU_DISCOUNT_PER_TIER, aChipTier));
     }
 
-    /** 跑满并行(8 * 2^芯片等级)所需的可用电力(EU/t)；未选定配方时返回 -1 */
+    /** 跑满面板允许的并行数所需的可用电力(EU/t)；未选定配方时返回 -1 */
     public long getFullParallelEnergy() {
         if (mLastRecipeEUt <= 0) return -1L;
-        return (8L << mChipTier) * perParallelEnergy(mLastRecipeEUt, mChipTier);
+        return getTrueParallel() * perParallelEnergy(mLastRecipeEUt, mChipTier);
     }
 
     /** 能源仓当前能提供的电力(EU/t)，口径与 ProcessingLogic.setAvailableVoltage/Amperage 相同（单仓只算 1A） */
@@ -337,12 +338,12 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
     /** 当前电力下实际能跑的并行数（电力不足时小于满并行） */
     public int getPowerLimitedParallel() {
         long per = perParallelEnergy(mLastRecipeEUt, mChipTier);
-        if (per <= 0) return getMaxParallelRecipes();
-        return (int) Math.min(getMaxParallelRecipes(), getPowerBudget() / per);
+        if (per <= 0) return getTrueParallel();
+        return (int) Math.min(getTrueParallel(), getPowerBudget() / per);
     }
 
     /** 满并行电力提示文本（数值由调用方提供，便于客户端使用同步值） */
-    private static String parallelHint(long aRequiredEUt, long aBudget, int aCap) {
+    public static String parallelHint(long aRequiredEUt, long aBudget, int aCap) {
         if (aRequiredEUt <= 0) return translateToLocal("mte.DR.ui.parallel_unknown");
         if (aBudget >= aRequiredEUt) return translateToLocalFormatted("mte.DR.ui.parallel_ok", aRequiredEUt, aBudget);
         return translateToLocalFormatted("mte.DR.ui.parallel_short", aRequiredEUt, aBudget, aCap);
@@ -375,24 +376,9 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
                         tag.getInteger(WAILA_PARALLEL_CAP)));
     }
 
-    /** 在机器主机 UI 的信息栏显示满并行所需电力 */
     @Override
-    protected void drawTexts(DynamicPositionedColumn screenElements, SlotWidget inventorySlot) {
-        super.drawTexts(screenElements, inventorySlot);
-
-        screenElements
-                .widget(new FakeSyncWidget.LongSyncer(this::getFullParallelEnergy, v -> mSyncedFullParallelEUt = v))
-                .widget(new FakeSyncWidget.LongSyncer(this::getPowerBudget, v -> mSyncedPowerBudget = v))
-                .widget(new FakeSyncWidget.IntegerSyncer(this::getPowerLimitedParallel, v -> mSyncedParallelCap = v))
-                .widget(
-                        TextWidget
-                                .dynamicString(
-                                        () -> parallelHint(
-                                                mSyncedFullParallelEUt,
-                                                mSyncedPowerBudget,
-                                                mSyncedParallelCap))
-                                .setTextAlignment(Alignment.CenterLeft)
-                                .setEnabled(widget -> mMachine));
+    protected @NotNull MTEMultiBlockBaseGui<?> getGui() {
+        return new ThT_DrillingRigGui(this);
     }
 
     /**

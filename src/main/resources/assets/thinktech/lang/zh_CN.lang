@@ -26,6 +26,20 @@ thinktech.thtCasings0.0.name=集成式分离控制核心T1
 thinktech.thtCasings0.1.name=集成式分离控制核心T2
 thinktech.thtCasings0.2.name=集成式分离控制核心T3
 thinktech.thtCasings0.3.name=钨钢气缸方块
+thinktech.thtCasings0.4.name=化工设备外壳
+thinktech.tubeBundle.0.name=青铜换热管束
+thinktech.tubeBundle.1.name=白铜换热管束
+thinktech.tubeBundle.2.name=强化不锈钢换热管束
+thinktech.tubeBundle.3.name=钛制波纹换热管束
+thinktech.tubeBundle.tooltip=换热等级：%s  换热倍率：%s×
+item.corrugatedTitaniumTube.name=钛制波纹管
+thinktech.liquidDistributor.0.name=钢制筛孔液体分布器
+thinktech.liquidDistributor.1.name=不锈钢槽式液体分布器
+thinktech.liquidDistributor.2.name=钛制喷淋液体分布器
+thinktech.liquidDistributor.3.name=精密微孔液体分布器
+thinktech.liquidDistributor.tooltip=布液等级：%s  速度倍率：%s×  并行倍率：%s×
+item.titaniumSprayNozzle.name=钛制喷嘴
+item.precisionMicroporePlate.name=精密微孔板
 thinktech.thtGlassCasings0.0.name=钨钢防爆玻璃方块
 
 #fluid
@@ -40,6 +54,9 @@ fluid.nutrientSolution=营养液
 fluid.Photoresist=光刻胶
 fluid.Sxcqyry=三相萃取铟溶液
 fluid.Dndcq=低浓度萃取液
+fluid.chlorideBrine=氯化物型原卤
+fluid.sulfateBrine=硫酸盐型原卤
+fluid.carbonateBrine=碳酸盐型原卤
 
 
 #machine
@@ -53,7 +70,7 @@ mte.common.tooltips1=使用消声仓可使机器真正消音！
 mte.common.tooltips2=生产机器
 mte.common.tooltips3=发电机
 mte.common.tooltips4=§3支持TecTech多A能源仓
-mte.common.tooltips5=§e超频时不会损失效率
+mte.common.tooltips5=§b超频时不会损失效率
 
 mte.common.error.1=管道方块放置错误
 
@@ -119,7 +136,6 @@ mte.DR.tooltips6=§b每级芯片同时使配方耗电减半(T1→50%% / T2→25%
 mte.DR.ui.parallel_ok=§b满并行电力: 需 %s EU/t §a(可用 %s)
 mte.DR.ui.parallel_short=§c满并行电力: 需 %s EU/t §7(可用 %s,当前并行上限 %s)
 mte.DR.ui.parallel_unknown=§7选定配方(放入电路板)后显示满并行所需电力
-mte.common.tooltips5=§b超频时不会损失效率
 
 mte.crucibleType=坩埚
 mte.steelCrucible=钢坩埚
@@ -198,14 +214,63 @@ GT5U.gui.text.recipe_result.tht_50df_no_oxidizer=输入仓中缺少助燃剂（�
 GT5U.gui.text.recipe_result.tht_50df_missing_aux=输入仓中缺少持续运维辅料（润滑油、氮气或蒸馏水）
 
 #Recipe
-
-#Recipe
 tht.recipe.implosion_generator=聚爆发电机
 tht.recipe.CSCF=柴式单晶炉
 tht.recipe.SAF=通用化工厂
 tht.recipe.kiln=§e窑
 tht.recipe.NGES=§e稀有气体富集
 tht.recipe.DR=§2§n钻井平台
+tht.recipe.FBAT=§2§n固定床吸附塔
+
+mte.FBAT=固定床吸附塔
+mte.FBAT.tooltips1=§e或许比我家的吸尘器给力...
+mte.FBAT.tooltips3=§b每段提供 §e%s §b基础并行，首段之后每段节省 §e%s%% §b基础功率，最多节省 35%%
+mte.FBAT.tooltips4=§bI～IV 级液体分布器提供 §e1 / 2 / 4 / 8 §b倍并行
+mte.FBAT.tooltips5=§b分布器同时提供 §e1 / 1.5 / 2 / 3 §b倍加工速度
+mte.FBAT.author=添加者：§4§nOL925
+mte.FBAT.controller=底座正面中央，从下往上第二格
+mte.FBAT.build=投影堆叠数选择 1～8 段，distributor 频道选择分布器等级（1～4）
+mte.FBAT.casing=底座与塔顶合计至少 110 个化工设备外壳，不含填料段
+mte.FBAT.bed=每段 24 个格栅机械方块和 12 个液体分布器，全塔分布器必须同级
+mte.FBAT.ends=（底座或塔顶的通用仓位）
+mte.FBAT.optional=可选
+mte.FBAT.status=%s 段填料床｜基础耗电倍率 %s%%
+tht.recipe.MEE=§2§n多效蒸发器
+value.MEE.steam=一效基础蒸汽消耗量：%s L
+fluid.concentratedChlorideBrine=浓缩氯化物型卤水
+fluid.concentratedSulfateBrine=浓缩硫酸盐型卤水
+fluid.concentratedCarbonateBrine=浓缩碳酸盐型卤水
+Material.chloridebittern=氯化物型卤水
+Material.sulfatebittern=硫酸盐型卤水
+Material.carbonatebittern=碳酸盐型卤水
+Material.debrominatedchloridebittern=脱溴氯化物型卤水
+Material.debrominatedsulfatebittern=脱溴硫酸盐型卤水
+Material.rarealkalimetalconcentrate=稀有碱金属富集液
+Material.enrichedcaesiumsolution=铯富集液
+Material.rubidiummotherliquor=含铷母液
+Material.enrichedrubidiumsolution=铷富集液
+Material.caesiumchloride=氯化铯
+Material.rubidiumchloride=氯化铷
+Material.caesiumsorbent=铯选择性吸附剂
+Material.rubidiumsorbent=铷选择性吸附剂
+item.potassiumSulfate.name=硫酸钾
+
+mte.MEE=多效蒸发器
+mte.MEE.tooltips1=§e晒出美味晒出鲜！
+mte.MEE.tooltips2=§b通过输入仓供给蒸汽，每 %s 刻扣取一次，§4§n无需电力！
+mte.MEE.tooltips4=§b一至五效的耗汽量分别为基础值的 §e100%% / 52%% / 35%% / 27%% / 22%%
+mte.MEE.tooltips5=§b每效提供 §e64 §b并行，I～IV 级管束将并行提升至 §e1 / 2 / 4 / 8 §b倍
+mte.MEE.tooltips6=§b换热管束同时提供 §e1 / 1.5 / 2 / 3 §b倍加工速度，不增加单次耗汽量
+mte.MEE.tooltips7=§3断汽暂停，供汽恢复后继续加工
+mte.MEE.author=添加者：§4§nOL925
+mte.MEE.controller=正面中央，从下往上第三格
+mte.MEE.build=投影堆叠数选择 1～5 效，tube 频道选择管束等级（1～4）
+mte.MEE.casing=化工设备外壳：首尾合计至少 160 个，每效另需 115 个
+mte.MEE.tubes=换热管束：每效 18 个，冷凝端 9 个，全机必须同级
+mte.MEE.ends=（首尾模块外露的可替换外壳处）
+mte.MEE.optional=可选
+mte.MEE.status=%s 效｜耗汽比例 %s%%｜约 %s L/t
+GT5U.gui.text.recipe_result.mee_no_steam=蒸汽不足
 tht.recipe.crucible=坩埚
 
 #NEI Info

@@ -16,6 +16,9 @@ public enum ThTList {
     IRON_CATALYST,
     PROTEIN_BLOCK,
     PWAFER,
+    CORRUGATED_TITANIUM_TUBE,
+    TITANIUM_SPRAY_NOZZLE,
+    PRECISION_MICROPORE_PLATE,
 
     CHIPTIER1,
     CHIPTIER2,
@@ -27,7 +30,16 @@ public enum ThTList {
     controllerTier2,
     controllerTier3,
     tungstenSteelCylinder,
+    chemicalEquipmentCasing,
     tungstenSteelReinforcedGlass,
+    bronzeTubeBundle,
+    cupronickelTubeBundle,
+    stainlessSteelTubeBundle,
+    titaniumTubeBundle,
+    steelSieveDistributor,
+    stainlessSteelTroughDistributor,
+    titaniumSprayDistributor,
+    precisionMicroporeDistributor,
 
     // Machine
     ExplosiveGenerator,
@@ -44,6 +56,8 @@ public enum ThTList {
     TungstenSteelCrucible,
     ThermalDrill,
     ThT50DF,
+    MultiEffectEvaporator,
+    FixedBedAdsorptionTower,
 
     TestItem;
 

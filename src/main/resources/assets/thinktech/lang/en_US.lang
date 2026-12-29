@@ -26,6 +26,20 @@ tile.ControllerTier1.name=Separation control core T1
 tile.ControllerTier2.name=Separation control core T2
 tile.ControllerTier3.name=Separation control core T3
 thinktech.thtCasings0.3.name=Tungstensteel Cylinder Block
+thinktech.thtCasings0.4.name=Chemical Equipment Casing
+thinktech.tubeBundle.0.name=Bronze Tube Bundle
+thinktech.tubeBundle.1.name=Cupronickel Tube Bundle
+thinktech.tubeBundle.2.name=Enhanced Stainless Steel Tube Bundle
+thinktech.tubeBundle.3.name=Corrugated Titanium Tube Bundle
+thinktech.tubeBundle.tooltip=Heat transfer tier: %s  Multiplier: %s×
+item.corrugatedTitaniumTube.name=Corrugated Titanium Tube
+thinktech.liquidDistributor.0.name=Steel Sieve Liquid Distributor
+thinktech.liquidDistributor.1.name=Stainless Steel Trough Liquid Distributor
+thinktech.liquidDistributor.2.name=Titanium Spray Liquid Distributor
+thinktech.liquidDistributor.3.name=Precision Microporous Liquid Distributor
+thinktech.liquidDistributor.tooltip=Distributor tier: %s  Speed: %s×  Parallels: %s×
+item.titaniumSprayNozzle.name=Titanium Spray Nozzle
+item.precisionMicroporePlate.name=Precision Microporous Plate
 thinktech.thtGlassCasings0.0.name=Tungstensteel Reinforced Glass Block
 
 #fluid
@@ -40,6 +54,9 @@ fluid.nutrientSolution=Nutrient Solution
 fluid.Photoresist=Photoresist
 fluid.Sxcqyry=Three-phase Indium Extraction Solution
 fluid.Dndcq=Low-Concentration Extract Solution
+fluid.chlorideBrine=Chloride-type Brine
+fluid.sulfateBrine=Sulfate-type Brine
+fluid.carbonateBrine=Carbonate-type Brine
 
 
 #machine
@@ -200,6 +217,57 @@ tht.recipe.CSCF=Czochralski Single Crystal Furnace
 tht.recipe.SAF=General Chemical Factory
 tht.recipe.NGES=Noble Gas Enrichment System
 tht.recipe.DR=§2§nDrilling Rig
+tht.recipe.FBAT=§2§nFixed-Bed Adsorption Tower
+
+mte.FBAT=Fixed-Bed Adsorption Tower
+mte.FBAT.tooltips1=§eMight just beat my vacuum cleaner at home...
+mte.FBAT.tooltips3=§bEach bed adds §e%s §bparallels. Each extra bed saves §e%s%% §bof base power, up to 35%%.
+mte.FBAT.tooltips4=§bTier I–IV liquid distributors multiply parallels by §e1 / 2 / 4 / 8§b.
+mte.FBAT.tooltips5=§bDistributors also give §e1 / 1.5 / 2 / 3§b× processing speed.
+mte.FBAT.author=Added by: §4§nOL925
+mte.FBAT.controller=Front center of the base, second layer from bottom
+mte.FBAT.build=Stack size selects 1–8 beds. Channel distributor selects tier 1–4.
+mte.FBAT.casing=At least 110 Chemical Equipment Casings across the base and cap, excluding beds.
+mte.FBAT.bed=24 Grate Machine Casings and 12 distributors per bed. All distributors must match tiers.
+mte.FBAT.ends=(hatch positions on the base or cap)
+mte.FBAT.optional=Optional
+mte.FBAT.status=%s beds | Base power: %s%%
+tht.recipe.MEE=§2§nMulti-Effect Evaporator
+value.MEE.steam=Base steam consumption (one effect): %s L
+fluid.concentratedChlorideBrine=Concentrated Chloride-type Brine
+fluid.concentratedSulfateBrine=Concentrated Sulfate-type Brine
+fluid.concentratedCarbonateBrine=Concentrated Carbonate-type Brine
+Material.chloridebittern=Chloride Bittern
+Material.sulfatebittern=Sulfate Bittern
+Material.carbonatebittern=Carbonate Bittern
+Material.debrominatedchloridebittern=Debrominated Chloride Bittern
+Material.debrominatedsulfatebittern=Debrominated Sulfate Bittern
+Material.rarealkalimetalconcentrate=Rare Alkali Metal Concentrate
+Material.enrichedcaesiumsolution=Caesium-Enriched Solution
+Material.rubidiummotherliquor=Rubidium Mother Liquor
+Material.enrichedrubidiumsolution=Rubidium-Enriched Solution
+Material.caesiumchloride=Caesium Chloride
+Material.rubidiumchloride=Rubidium Chloride
+Material.caesiumsorbent=Caesium-Selective Sorbent
+Material.rubidiumsorbent=Rubidium-Selective Sorbent
+item.potassiumSulfate.name=Potassium Sulfate
+
+mte.MEE=Multi-Effect Evaporator
+mte.MEE.tooltips1=§eSun-dried to perfection, bursting with flavor!
+mte.MEE.tooltips2=§bDraws steam from input hatches every %s ticks. §4§nNo EU required!
+mte.MEE.tooltips4=§bSteam use at 1–5 effects: §e100%% / 52%% / 35%% / 27%% / 22%% §bof base cost.
+mte.MEE.tooltips5=§bEach effect adds §e64 §bparallels. Tube tiers I–IV multiply this by §e1 / 2 / 4 / 8§b.
+mte.MEE.tooltips6=§bTubes also give §e1 / 1.5 / 2 / 3§b× speed without raising steam cost per recipe.
+mte.MEE.tooltips7=§3Pauses when steam runs out and resumes when the supply returns.
+mte.MEE.author=Added by: §4§nOL925
+mte.MEE.controller=Front center, third layer from bottom
+mte.MEE.build=Stack size selects 1–5 effects. Channel tube selects tier 1–4.
+mte.MEE.casing=Chemical Equipment Casings: at least 160 across both ends, plus 115 per effect.
+mte.MEE.tubes=Tube bundles: 18 per effect, 9 in the condenser. All must match tiers.
+mte.MEE.ends=(replaceable outer casings at either end)
+mte.MEE.optional=Optional
+mte.MEE.status=Effects: %s | Steam: %s%% (~%s L/t)
+GT5U.gui.text.recipe_result.mee_no_steam=Not enough steam
 tht.recipe.crucible=Crucible
 
 #NEI Info
