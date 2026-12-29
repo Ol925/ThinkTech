@@ -4,6 +4,8 @@ import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.block.ThTGlassCasings0;
 import com.OL925.ThinkTech.common.block.HeatExchangerTier;
 import com.OL925.ThinkTech.common.block.ThTHeatExchangerCasings;
+import com.OL925.ThinkTech.common.block.LiquidDistributorTier;
+import com.OL925.ThinkTech.common.block.ThTLiquidDistributorCasings;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
@@ -12,6 +14,7 @@ public class ThTBlockLoader {
     public static Block thtCasings0 = new ThTCasings0();
     public static Block thtGlassCasings0 = new ThTGlassCasings0();
     public static final Block tubeBundle = new ThTHeatExchangerCasings();
+    public static final Block liquidDistributor = new ThTLiquidDistributorCasings();
 
     public static void init()
     {
@@ -24,6 +27,9 @@ public class ThTBlockLoader {
         ThTList.tungstenSteelReinforcedGlass.set(new ItemStack(thtGlassCasings0, 1, 0));
         for (HeatExchangerTier tier : HeatExchangerTier.values()) {
             tier.casing.set(new ItemStack(tubeBundle, 1, tier.meta));
+        }
+        for (LiquidDistributorTier tier : LiquidDistributorTier.values()) {
+            tier.casing.set(new ItemStack(liquidDistributor, 1, tier.meta));
         }
 
     }

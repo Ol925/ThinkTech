@@ -68,6 +68,13 @@ public class ThTRecipeMap {
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.machineLevel"))
         .build();
 
+    public static final RecipeMap<RecipeMapBackend> FixedBedAdsorptionTower = RecipeMapBuilder
+        .of("tht.recipe.FBAT")
+        .maxIO(2, 2, 3, 3)
+        .minInputs(1, 1)
+        .progressBar(GTUITextures.PROGRESSBAR_BATH)
+        .build();
+
     public static final RecipeMap<RecipeMapBackend> MultiEffectEvaporator = RecipeMapBuilder
         .<RecipeMapBackend>of("tht.recipe.MEE", properties -> new RecipeMapBackend(properties) {
             // 普通输入仓按配方表过滤流体，蒸汽由控制器单独扣除。

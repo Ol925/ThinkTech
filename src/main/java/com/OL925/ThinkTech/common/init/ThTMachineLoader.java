@@ -23,6 +23,7 @@ public class ThTMachineLoader {
     public static ItemStack ThermalDrill;
     public static ItemStack ThT50DF;
     public static ItemStack MultiEffectEvaporator;
+    public static ItemStack FixedBedAdsorptionTower;
 
     public static void loadMachine() {
         ExplosiveGenerator = new ThT_ImplosionGenerator(
@@ -114,5 +115,11 @@ public class ThTMachineLoader {
             "NameMultiEffectEvaporator",
             translateToLocalFormatted("mte.MEE")).getStackForm(1);
         ThTList.MultiEffectEvaporator.set(MultiEffectEvaporator);
+
+        FixedBedAdsorptionTower = new ThT_FixedBedAdsorptionTower(
+            27015,
+            "NameFixedBedAdsorptionTower",
+            translateToLocalFormatted("mte.FBAT")).getStackForm(1);
+        ThTList.FixedBedAdsorptionTower.set(FixedBedAdsorptionTower);
     }
 }

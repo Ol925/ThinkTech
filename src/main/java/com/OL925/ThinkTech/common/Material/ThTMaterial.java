@@ -271,6 +271,48 @@ public class ThTMaterial implements Runnable {
     public static final Werkstoff debrominatedChlorideBittern = brine(31, "debrominatedChlorideBittern", 83, 152, 126);
     public static final Werkstoff debrominatedSulfateBittern = brine(32, "debrominatedSulfateBittern", 78, 123, 177);
     public static final Werkstoff rareAlkaliMetalConcentrate = brine(33, "rareAlkaliMetalConcentrate", 184, 160, 216);
+    public static final Werkstoff enrichedCaesiumSolution = brine(34, "enrichedCaesiumSolution", 140, 171, 224);
+    public static final Werkstoff rubidiumMotherLiquor = brine(35, "rubidiumMotherLiquor", 162, 85, 128);
+    public static final Werkstoff enrichedRubidiumSolution = brine(36, "enrichedRubidiumSolution", 231, 103, 113);
+
+    public static final Werkstoff caesiumChloride = alkaliChloride(37, "Caesium Chloride", Materials.Caesium,
+        new short[] { 221, 234, 252 });
+    public static final Werkstoff rubidiumChloride = alkaliChloride(38, "Rubidium Chloride", Materials.Rubidium,
+        new short[] { 255, 222, 225 });
+
+    public static final Werkstoff caesiumSorbent = new Werkstoff(
+        new short[] { 47, 74, 128 },
+        "Caesium Sorbent",
+        "Fe/C",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.MATERIAL,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 39,
+        TextureSet.SET_DULL);
+
+    public static final Werkstoff rubidiumSorbent = new Werkstoff(
+        new short[] { 141, 63, 76 },
+        "Rubidium Sorbent",
+        "Ni/C",
+        new Werkstoff.Stats(),
+        Werkstoff.Types.MATERIAL,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 40,
+        TextureSet.SET_DULL);
+
+    private static Werkstoff alkaliChloride(int id, String name, Materials metal, short[] color) {
+        return new Werkstoff(
+            color,
+            name,
+            "",
+            new Werkstoff.Stats().setElektrolysis(true),
+            Werkstoff.Types.COMPOUND,
+            new Werkstoff.GenerationFeatures().disable().onlyDust(),
+            OffsetID + id,
+            TextureSet.SET_DULL,
+            Pair.of(metal, 1),
+            Pair.of(Materials.Chlorine, 1));
+    }
 
     private static Werkstoff brine(int id, String name, int red, int green, int blue) {
         return new Werkstoff(

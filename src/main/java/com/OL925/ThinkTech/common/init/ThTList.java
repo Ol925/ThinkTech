@@ -18,6 +18,8 @@ public enum ThTList {
     PROTEIN_BLOCK,
     PWAFER,
     CORRUGATED_TITANIUM_TUBE,
+    TITANIUM_SPRAY_NOZZLE,
+    PRECISION_MICROPORE_PLATE,
 
     CHIPTIER1,
     CHIPTIER2,
@@ -35,6 +37,10 @@ public enum ThTList {
     cupronickelTubeBundle,
     stainlessSteelTubeBundle,
     titaniumTubeBundle,
+    steelSieveDistributor,
+    stainlessSteelTroughDistributor,
+    titaniumSprayDistributor,
+    precisionMicroporeDistributor,
 
     // Machine
     ExplosiveGenerator,
@@ -52,6 +58,7 @@ public enum ThTList {
     ThermalDrill,
     ThT50DF,
     MultiEffectEvaporator,
+    FixedBedAdsorptionTower,
 
     TestItem;
 

@@ -18,5 +18,7 @@ public class ThTItemLoader {
         ThTList.PROTEIN_BLOCK.set(new ProteinBlock());
         ThTList.PWAFER.set(new pWafer());
         ThTList.CORRUGATED_TITANIUM_TUBE.set(new CorrugatedTitaniumTube());
+        ThTList.TITANIUM_SPRAY_NOZZLE.set(new DistributorPart("titaniumSprayNozzle", "titanium_spray_nozzle"));
+        ThTList.PRECISION_MICROPORE_PLATE.set(new DistributorPart("precisionMicroporePlate", "precision_micropore_plate"));
     }
 }

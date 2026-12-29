@@ -13,6 +13,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
+import com.OL925.ThinkTech.Tags;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
 import com.gtnewhorizons.modularui.common.widget.DynamicPositionedColumn;
@@ -193,19 +194,30 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
 
     @Override
     protected MultiblockTooltipBuilder createTooltip() {
-        String ends = translateToLocal("mte.MEE.ends");
-        return new MultiblockTooltipBuilder().addMachineType(translateToLocal("mte.MEE"))
-            .addInfo(translateToLocal("mte.MEE.steam"))
-            .addInfo(translateToLocal("mte.MEE.parallel"))
-            .addInfo(translateToLocalFormatted("mte.MEE.economy"))
-            .addInfo(translateToLocal("mte.MEE.pause"))
+        final String ends = translateToLocal("mte.MEE.ends");
+        final MultiblockTooltipBuilder tt = new MultiblockTooltipBuilder();
+        tt.addMachineType(translateToLocal("mte.MEE"))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips1"))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips2", INTERVAL))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips3"))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips4"))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips5"))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips6"))
+            .addInfo(translateToLocalFormatted("mte.MEE.tooltips7"))
+            .addInfo(translateToLocalFormatted("mte.MEE.author"))
+            .addInfo("§d§l§o" + Tags.MODNAME)
             .beginVariableStructureBlock(7, 7, 9, 9, 13, 41, false)
             .addController(translateToLocal("mte.MEE.controller"))
             .addStructureInfo(translateToLocal("mte.MEE.build"))
             .addStructureInfo(translateToLocal("mte.MEE.casing"))
-            .addStructureInfo(translateToLocal("mte.MEE.hatches"))
-            .addInputHatch(ends).addInputBus(ends).addOutputHatch(ends).addOutputBus(ends).addMaintenanceHatch(ends)
+            .addStructureInfo(translateToLocal("mte.MEE.tubes"))
+            .addInputHatch("2+ " + ends)
+            .addInputBus(translateToLocal("mte.MEE.optional") + " " + ends)
+            .addOutputHatch("2+ " + ends)
+            .addOutputBus("1+ " + ends)
+            .addMaintenanceHatch("1 " + ends)
             .toolTipFinisher();
+        return tt;
     }
 
     @Override

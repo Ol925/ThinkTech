@@ -76,6 +76,28 @@ public class MachineRecipePool {
         }
     }
 
+    private static void registerSorbent(Materials metal, Werkstoff sorbent) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.Zeolite.getDust(4), Materials.Carbon.getDust(2), metal.getDust(2))
+            .fluidInputs(GTModHandler.getDistilledWater(1_000))
+            .itemOutputs(sorbent.get(OrePrefixes.dust))
+            .duration(400)
+            .eut(RECIPE_HV)
+            .addTo(RecipeMaps.mixerRecipes);
+    }
+
+    // 每 1000 L 富集液结晶出 2 份氯化物，电解后得到 1 份金属和 1000 L 氯气。
+    private static void registerAlkaliCrystallization(Werkstoff solution, Werkstoff chloride) {
+        GTValues.RA.stdBuilder()
+            .fluidInputs(solution.getFluidOrGas(1_000))
+            .fluidOutputs(GTModHandler.getDistilledWater(1_000))
+            .itemOutputs(chloride.get(OrePrefixes.dust, 2))
+            .duration(80)
+            .specialValue(4_000)
+            .eut(0)
+            .addTo(ThTRecipeMap.MultiEffectEvaporator);
+    }
+
     public void loadRecipes(){
         registerBrineConcentration(ThTMaterial.chlorideBrine, ThTMaterial.concentratedChlorideBrine);
         registerBrineConcentration(ThTMaterial.sulfateBrine, ThTMaterial.concentratedSulfateBrine);
@@ -106,6 +128,29 @@ public class MachineRecipePool {
             .specialValue(6_000)
             .eut(0)
             .addTo(ThTRecipeMap.MultiEffectEvaporator);
+
+        registerSorbent(Materials.Iron, ThTMaterial.caesiumSorbent);
+        registerSorbent(Materials.Nickel, ThTMaterial.rubidiumSorbent);
+
+        // 普通输入总线中的吸附剂不消耗；提铯后的母液直接供下一段提铷。
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.caesiumSorbent.getPart(OrePrefixes.dust, 0))
+            .fluidInputs(ThTMaterial.rareAlkaliMetalConcentrate.getFluidOrGas(4_000), Materials.HydrochloricAcid.getFluid(1_000))
+            .fluidOutputs(ThTMaterial.enrichedCaesiumSolution.getFluidOrGas(1_000), ThTMaterial.rubidiumMotherLiquor.getFluidOrGas(4_000))
+            .duration(240)
+            .eut(RECIPE_HV)
+            .addTo(ThTRecipeMap.FixedBedAdsorptionTower);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.rubidiumSorbent.getPart(OrePrefixes.dust, 0))
+            .fluidInputs(ThTMaterial.rubidiumMotherLiquor.getFluidOrGas(4_000), Materials.HydrochloricAcid.getFluid(4_000))
+            .fluidOutputs(ThTMaterial.enrichedRubidiumSolution.getFluidOrGas(4_000))
+            .duration(240)
+            .eut(RECIPE_HV)
+            .addTo(ThTRecipeMap.FixedBedAdsorptionTower);
+
+        registerAlkaliCrystallization(ThTMaterial.enrichedCaesiumSolution, ThTMaterial.caesiumChloride);
+        registerAlkaliCrystallization(ThTMaterial.enrichedRubidiumSolution, ThTMaterial.rubidiumChloride);
 
         // 与 GT 搅拌机和蒸馏室一致：每 1000 L 盐水对应 2 份盐粉。
         GTValues.RA.stdBuilder()
