@@ -4,6 +4,9 @@ import static com.OL925.ThinkTech.Recipe.implosionGeneratorFlueRecipe.IMPLOSION_
 import static com.OL925.ThinkTech.gui.ThTUITexture.PICTURE_Implosion_Generator;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
+import net.minecraftforge.fluids.Fluid;
+
+import gregtech.api.enums.Materials;
 import gregtech.api.gui.modularui.GTUITextures;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMapBackend;
@@ -63,6 +66,20 @@ public class ThTRecipeMap {
         .progressBar(GTUITextures.PROGRESSBAR_FISHING)
         .frontend(LargeNEIFrontend::new)
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.machineLevel"))
+        .build();
+
+    public static final RecipeMap<RecipeMapBackend> MultiEffectEvaporator = RecipeMapBuilder
+        .<RecipeMapBackend>of("tht.recipe.MEE", properties -> new RecipeMapBackend(properties) {
+            // 普通输入仓按配方表过滤流体，蒸汽由控制器单独扣除。
+            @Override
+            public boolean containsInput(Fluid fluid) {
+                return fluid == Materials.Steam.mGas || super.containsInput(fluid);
+            }
+        })
+        .maxIO(0, 3, 1, 2)
+        .minInputs(0, 1)
+        .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.MEE.steam"))
         .build();
 
     public static final RecipeMap<RecipeMapBackend> Crucible = RecipeMapBuilder

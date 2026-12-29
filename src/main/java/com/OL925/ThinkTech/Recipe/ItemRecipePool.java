@@ -90,6 +90,20 @@ public class ItemRecipePool {
             .eut(RECIPE_MV)
             .addTo(RecipeMaps.assemblerRecipes);
 
+        // 多效蒸发器
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Hull_MV.get(1),
+                ItemList.Electric_Pump_MV.get(2),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.MV, 2),
+                chemicalEquipmentCasing.get(2),
+                bronzeTubeBundle.get(2))
+            .fluidInputs(Materials.Tin.getMolten(288))
+            .itemOutputs(MultiEffectEvaporator.get(1))
+            .duration(20 * 30)
+            .eut(RECIPE_MV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
         // Briquette
         GTValues.RA.stdBuilder()
             .itemInputs(

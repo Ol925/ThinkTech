@@ -22,6 +22,7 @@ public class ThTMachineLoader {
     public static ItemStack TungstenSteelCrucible;
     public static ItemStack ThermalDrill;
     public static ItemStack ThT50DF;
+    public static ItemStack MultiEffectEvaporator;
 
     public static void loadMachine() {
         ExplosiveGenerator = new ThT_ImplosionGenerator(
@@ -107,5 +108,11 @@ public class ThTMachineLoader {
             "NameThT50DF",
             translateToLocalFormatted("mte.50DF")).getStackForm(1);
         ThTList.ThT50DF.set(ThT50DF);
+
+        MultiEffectEvaporator = new ThT_MultiEffectEvaporator(
+            27014,
+            "NameMultiEffectEvaporator",
+            translateToLocalFormatted("mte.MEE")).getStackForm(1);
+        ThTList.MultiEffectEvaporator.set(MultiEffectEvaporator);
     }
 }

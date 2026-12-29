@@ -1,8 +1,10 @@
 package com.OL925.ThinkTech.Recipe;
 
+import bartworks.system.material.Werkstoff;
 import bartworks.system.material.WerkstoffLoader;
 import com.OL925.ThinkTech.common.Material.ThTMaterial;
 import com.OL925.ThinkTech.common.init.ThTList;
+import goodgenerator.items.GGMaterial;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
@@ -17,6 +19,7 @@ import gtPlusPlus.core.material.MaterialsAlloy;
 import gtPlusPlus.core.material.MaterialsElements;
 import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 import gtnhlanth.common.register.WerkstoffMaterialPool;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -27,7 +30,92 @@ import static gregtech.api.enums.TierEU.*;
 import static net.minecraftforge.fluids.FluidRegistry.getFluidStack;
 
 public class MachineRecipePool {
+    private static void registerBrineConcentration(Werkstoff brine, Werkstoff concentrate) {
+        GTValues.RA.stdBuilder()
+            .fluidInputs(brine.getFluidOrGas(16_000))
+            .fluidOutputs(GTModHandler.getDistilledWater(12_000), concentrate.getFluidOrGas(4_000))
+            .itemOutputs(Materials.Salt.getDust(32))
+            .duration(480)
+            .specialValue(48_000)
+            .eut(0)
+            .addTo(ThTRecipeMap.MultiEffectEvaporator);
+    }
+
+    private static void registerBrineCrystallization(Werkstoff concentrate, Werkstoff bittern, ItemStack... salts) {
+        GTValues.RA.stdBuilder()
+            .fluidInputs(concentrate.getFluidOrGas(4_000))
+            .fluidOutputs(GTModHandler.getDistilledWater(3_000), bittern.getFluidOrGas(1_000))
+            .itemOutputs(salts)
+            .duration(240)
+            .specialValue(12_000)
+            .eut(0)
+            .addTo(ThTRecipeMap.MultiEffectEvaporator);
+    }
+
+    private static void registerBromineExtraction(Werkstoff bittern, Werkstoff debrominated, int bromineLiters) {
+        GTValues.RA.stdBuilder()
+            .fluidInputs(bittern.getFluidOrGas(10_000), Materials.Chlorine.getGas(bromineLiters),
+                Materials.Steam.getGas(16_000))
+            .fluidOutputs(debrominated.getFluidOrGas(10_000), MaterialsElements.getInstance().BROMINE.getFluidStack(bromineLiters))
+            .duration(20 * 8)
+            .eut(RECIPE_EV)
+            .addTo(ThTRecipeMap.GeneralChemicalFactory);
+    }
+
+    // 提溴是可选工序，同类卤水在提溴前后使用相同的提硼配比。
+    private static void registerBoraxExtraction(int soda, int kerosene, int borax, int concentrate, Werkstoff... bitterns) {
+        for (Werkstoff bittern : bitterns) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(Materials.SodiumCarbonate.getDust(soda))
+                .fluidInputs(bittern.getFluidOrGas(2_500), new FluidStack(GTPPFluids.Kerosene, kerosene))
+                .itemOutputs(GTUtility.copyAmountUnsafe(borax, Materials.Borax.getDust(1)))
+                .fluidOutputs(ThTMaterial.rareAlkaliMetalConcentrate.getFluidOrGas(concentrate))
+                .duration(20 * 4)
+                .eut(RECIPE_EV)
+                .addTo(ThTRecipeMap.GeneralChemicalFactory);
+        }
+    }
+
     public void loadRecipes(){
+        registerBrineConcentration(ThTMaterial.chlorideBrine, ThTMaterial.concentratedChlorideBrine);
+        registerBrineConcentration(ThTMaterial.sulfateBrine, ThTMaterial.concentratedSulfateBrine);
+        registerBrineConcentration(ThTMaterial.carbonateBrine, ThTMaterial.concentratedCarbonateBrine);
+
+        registerBrineCrystallization(ThTMaterial.concentratedChlorideBrine, ThTMaterial.chlorideBittern,
+            Materials.RockSalt.getDust(16), Materials.Magnesiumchloride.getDust(48));
+        registerBrineCrystallization(ThTMaterial.concentratedSulfateBrine, ThTMaterial.sulfateBittern,
+            WerkstoffLoader.Sodiumsulfate.get(OrePrefixes.dust, 56),
+            GGMaterial.magnesiumSulphate.get(OrePrefixes.dust, 48),
+            ThTMaterial.potassiumSulfate.get(OrePrefixes.dust, 21));
+        registerBrineCrystallization(ThTMaterial.concentratedCarbonateBrine, ThTMaterial.carbonateBittern,
+            Materials.SodiumCarbonate.getDust(64), Materials.SodiumCarbonate.getDust(8),
+            GregtechItemList.LithiumCarbonateDust.get(24));
+
+        registerBromineExtraction(ThTMaterial.chlorideBittern, ThTMaterial.debrominatedChlorideBittern, 1_000);
+        registerBromineExtraction(ThTMaterial.sulfateBittern, ThTMaterial.debrominatedSulfateBittern, 200);
+
+        registerBoraxExtraction(12, 100, 256, 250, ThTMaterial.chlorideBittern, ThTMaterial.debrominatedChlorideBittern);
+        registerBoraxExtraction(48, 400, 1_024, 500, ThTMaterial.sulfateBittern, ThTMaterial.debrominatedSulfateBittern);
+
+        // 碳酸盐型卤水直接蒸发结晶，不需额外的碳酸钠或煤油。
+        GTValues.RA.stdBuilder()
+            .fluidInputs(ThTMaterial.carbonateBittern.getFluidOrGas(2_500))
+            .fluidOutputs(GTModHandler.getDistilledWater(1_500), ThTMaterial.rareAlkaliMetalConcentrate.getFluidOrGas(1_000))
+            .itemOutputs(GTUtility.copyAmountUnsafe(2_048, Materials.Borax.getDust(1)))
+            .duration(20 * 12)
+            .specialValue(6_000)
+            .eut(0)
+            .addTo(ThTRecipeMap.MultiEffectEvaporator);
+
+        // 与 GT 搅拌机和蒸馏室一致：每 1000 L 盐水对应 2 份盐粉。
+        GTValues.RA.stdBuilder()
+            .fluidInputs(Materials.SaltWater.getFluid(12_000))
+            .fluidOutputs(GTModHandler.getDistilledWater(12_000))
+            .itemOutputs(Materials.Salt.getDust(24))
+            .duration(480)
+            .specialValue(48_000)
+            .eut(0)
+            .addTo(ThTRecipeMap.MultiEffectEvaporator);
 
         //单晶硅
         GTValues.RA.stdBuilder()

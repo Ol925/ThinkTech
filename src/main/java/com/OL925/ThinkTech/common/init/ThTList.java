@@ -51,6 +51,7 @@ public enum ThTList {
     TungstenSteelCrucible,
     ThermalDrill,
     ThT50DF,
+    MultiEffectEvaporator,
 
     TestItem;
 

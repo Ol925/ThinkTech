@@ -3,6 +3,8 @@ package com.OL925.ThinkTech.common.Material;
 import static bartworks.util.BWUtil.subscriptNumbers;
 
 import bartworks.system.material.Werkstoff;
+import gregtech.api.enums.Materials;
+import org.apache.commons.lang3.tuple.Pair;
 import gregtech.api.enums.TextureSet;
 
 import java.util.Arrays;
@@ -246,6 +248,29 @@ public class ThTMaterial implements Runnable {
     public static final Werkstoff chlorideBrine = brine(21, "chlorideBrine", 148, 220, 196);
     public static final Werkstoff sulfateBrine = brine(22, "sulfateBrine", 114, 200, 232);
     public static final Werkstoff carbonateBrine = brine(23, "carbonateBrine", 234, 165, 172);
+    public static final Werkstoff concentratedChlorideBrine = brine(24, "concentratedChlorideBrine", 73, 176, 142);
+    public static final Werkstoff concentratedSulfateBrine = brine(25, "concentratedSulfateBrine", 51, 144, 196);
+    public static final Werkstoff concentratedCarbonateBrine = brine(26, "concentratedCarbonateBrine", 199, 98, 115);
+    public static final Werkstoff chlorideBittern = brine(27, "chlorideBittern", 39, 124, 94);
+    public static final Werkstoff sulfateBittern = brine(28, "sulfateBittern", 32, 90, 151);
+    public static final Werkstoff carbonateBittern = brine(29, "carbonateBittern", 152, 55, 87);
+
+    public static final Werkstoff potassiumSulfate = new Werkstoff(
+        new short[] { 238, 230, 244 },
+        "Potassium Sulfate",
+        subscriptNumbers("K2SO4"),
+        new Werkstoff.Stats().setElektrolysis(true),
+        Werkstoff.Types.COMPOUND,
+        new Werkstoff.GenerationFeatures().disable().onlyDust(),
+        OffsetID + 30,
+        TextureSet.SET_DULL,
+        Pair.of(Materials.Potassium, 2),
+        Pair.of(Materials.Sulfur, 1),
+        Pair.of(Materials.Oxygen, 4));
+
+    public static final Werkstoff debrominatedChlorideBittern = brine(31, "debrominatedChlorideBittern", 83, 152, 126);
+    public static final Werkstoff debrominatedSulfateBittern = brine(32, "debrominatedSulfateBittern", 78, 123, 177);
+    public static final Werkstoff rareAlkaliMetalConcentrate = brine(33, "rareAlkaliMetalConcentrate", 184, 160, 216);
 
     private static Werkstoff brine(int id, String name, int red, int green, int blue) {
         return new Werkstoff(
