@@ -4,7 +4,6 @@ import static gregtech.api.enums.Textures.BlockIcons.*;
 import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
-import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.item.ItemStack;
@@ -12,14 +11,13 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
-import com.gtnewhorizons.modularui.common.widget.DynamicPositionedColumn;
-import com.gtnewhorizons.modularui.common.widget.FakeSyncWidget;
-import com.gtnewhorizons.modularui.common.widget.SlotWidget;
-import com.gtnewhorizons.modularui.common.widget.TextWidget;
+import com.OL925.ThinkTech.gui.ThT_MultiEffectEvaporatorGui;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.interfaces.ITexture;
@@ -34,6 +32,7 @@ import gregtech.api.render.TextureFactory;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.OverclockCalculator;
+import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
     private static final int[] STEAM_PERCENT = { 0, 100, 52, 35, 27, 22 };
@@ -51,8 +50,6 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
     // GT persists progress and pending outputs. Keep the original batch cost across reloads and structure checks.
     private long batchSteam;
     private boolean waitingForSteam;
-    private int displayedEffects;
-    private int displayedRate;
 
     public ThT_MultiEffectEvaporator(int id, String name, String regional) {
         super(id, name, regional);
@@ -113,7 +110,7 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
             @Override
             protected CheckRecipeResult validateRecipe(GTRecipe recipe) {
                 ticks = Math.max(1, (int) Math.ceil(recipe.mDuration / tubeTier.speedMultiplier));
-                long steam = availableSteam(Arrays.asList(inputFluids));
+                long steam = availableSteam(getStoredFluids());
                 int low = 0;
                 int high = getTrueParallel();
                 // Match the exact rounded batch and first interval, not a rounded per-parallel rate.
@@ -122,8 +119,9 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
                     if (intervalCost(steamCost(recipe, mid), ticks, 0) <= steam) low = mid;
                     else high = mid - 1;
                 }
+                if (low == 0) return NO_STEAM;
                 setMaxParallel(low);
-                return low == 0 ? NO_STEAM : CheckRecipeResultRegistry.SUCCESSFUL;
+                return CheckRecipeResultRegistry.SUCCESSFUL;
             }
 
             @Override
@@ -134,7 +132,7 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
             @Override
             protected CheckRecipeResult onRecipeStart(GTRecipe recipe) {
                 batchSteam = steamCost(recipe, getCurrentParallels());
-                consumeSteam(Arrays.asList(inputFluids), intervalCost(batchSteam, ticks, 0));
+                consumeSteam(getStoredFluids(), intervalCost(batchSteam, ticks, 0));
                 waitingForSteam = false;
                 return CheckRecipeResultRegistry.SUCCESSFUL;
             }
@@ -172,18 +170,25 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
         batchSteam = tag.getLong("meeBatchSteam");
     }
 
+    public int getEffectCount() {
+        return mMachine ? effectCount : 0;
+    }
+
+    public static int getSteamPercent(int effects) {
+        return effects >= 0 && effects < STEAM_PERCENT.length ? STEAM_PERCENT[effects] : 0;
+    }
+
+    public int getAverageSteamRate() {
+        return mMaxProgresstime > 0 ? (int) ((batchSteam + mMaxProgresstime - 1) / mMaxProgresstime) : 0;
+    }
+
+    public boolean isWaitingForSteam() {
+        return mMachine && waitingForSteam && mMaxProgresstime > 0;
+    }
+
     @Override
-    protected void drawTexts(DynamicPositionedColumn column, SlotWidget slot) {
-        super.drawTexts(column, slot);
-        column.widget(new FakeSyncWidget.IntegerSyncer(() -> effectCount, v -> displayedEffects = v))
-            .widget(new FakeSyncWidget.IntegerSyncer(
-                () -> mMaxProgresstime > 0 ? (int) ((batchSteam + mMaxProgresstime - 1) / mMaxProgresstime) : 0,
-                v -> displayedRate = v))
-            .widget(new FakeSyncWidget.BooleanSyncer(() -> waitingForSteam && mMaxProgresstime > 0, v -> waitingForSteam = v))
-            .widget(TextWidget.dynamicString(() -> translateToLocalFormatted("mte.MEE.status", displayedEffects,
-                STEAM_PERCENT[displayedEffects], displayedRate)).setEnabled(w -> displayedEffects > 0))
-            .widget(TextWidget.dynamicString(() -> translateToLocal("GT5U.gui.text.recipe_result.mee_no_steam"))
-                .setEnabled(w -> waitingForSteam));
+    protected @NotNull MTEMultiBlockBaseGui<?> getGui() {
+        return new ThT_MultiEffectEvaporatorGui(this);
     }
 
     @Override

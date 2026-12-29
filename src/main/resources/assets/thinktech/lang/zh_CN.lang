@@ -70,7 +70,7 @@ mte.common.tooltips1=使用消声仓可使机器真正消音！
 mte.common.tooltips2=生产机器
 mte.common.tooltips3=发电机
 mte.common.tooltips4=§3支持TecTech多A能源仓
-mte.common.tooltips5=§e超频时不会损失效率
+mte.common.tooltips5=§b超频时不会损失效率
 
 mte.common.error.1=管道方块放置错误
 
@@ -136,7 +136,6 @@ mte.DR.tooltips6=§b每级芯片同时使配方耗电减半(T1→50%% / T2→25%
 mte.DR.ui.parallel_ok=§b满并行电力: 需 %s EU/t §a(可用 %s)
 mte.DR.ui.parallel_short=§c满并行电力: 需 %s EU/t §7(可用 %s,当前并行上限 %s)
 mte.DR.ui.parallel_unknown=§7选定配方(放入电路板)后显示满并行所需电力
-mte.common.tooltips5=§b超频时不会损失效率
 
 mte.crucibleType=坩埚
 mte.steelCrucible=钢坩埚
@@ -213,8 +212,6 @@ mte.50DF.info.discharge=能量池放电：%s EU/t
 mte.50DF.ui.fuel_consumption=§e当前燃料消耗：
 GT5U.gui.text.recipe_result.tht_50df_no_oxidizer=输入仓中缺少助燃剂（氧气或液态氧气）
 GT5U.gui.text.recipe_result.tht_50df_missing_aux=输入仓中缺少持续运维辅料（润滑油、氮气或蒸馏水）
-
-#Recipe
 
 #Recipe
 tht.recipe.implosion_generator=聚爆发电机

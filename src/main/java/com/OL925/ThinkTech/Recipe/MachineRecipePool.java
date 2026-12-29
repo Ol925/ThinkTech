@@ -27,6 +27,7 @@ import static com.OL925.ThinkTech.common.init.ThTList.*;
 import static goodgenerator.items.GGMaterial.naquadahine;
 import static gregtech.api.enums.Mods.*;
 import static gregtech.api.enums.TierEU.*;
+import static gregtech.api.util.GTRecipeConstants.UniversalChemical;
 import static net.minecraftforge.fluids.FluidRegistry.getFluidStack;
 
 public class MachineRecipePool {
@@ -151,6 +152,25 @@ public class MachineRecipePool {
 
         registerAlkaliCrystallization(ThTMaterial.enrichedCaesiumSolution, ThTMaterial.caesiumChloride);
         registerAlkaliCrystallization(ThTMaterial.enrichedRubidiumSolution, ThTMaterial.rubidiumChloride);
+
+        // 碳酸锂 -> 氯化锂 -> 熔盐电解制通用锂粉
+        GTValues.RA.stdBuilder()
+            // 单方块化反只有一个流体输出；UniversalChemical 在大型化反中自动将单元转为流体。
+            .itemInputs(GregtechItemList.LithiumCarbonateDust.get(6), ItemList.Cell_Empty.get(1))
+            .fluidInputs(Materials.HydrochloricAcid.getFluid(2_000))
+            .itemOutputs(GGMaterial.lithiumChloride.get(OrePrefixes.dust, 4), Materials.CarbonDioxide.getCells(1))
+            .fluidOutputs(Materials.Water.getFluid(1_000))
+            .duration(20 * 4)
+            .eut(RECIPE_HV)
+            .addTo(UniversalChemical);
+
+        GTValues.RA.stdBuilder()
+            .fluidInputs(GGMaterial.lithiumChloride.getMolten(288))
+            .itemOutputs(Materials.Lithium.getDust(1))
+            .fluidOutputs(Materials.Chlorine.getGas(1_000))
+            .duration(20 * 5)
+            .eut(RECIPE_MV)
+            .addTo(RecipeMaps.electrolyzerRecipes);
 
         // 与 GT 搅拌机和蒸馏室一致：每 1000 L 盐水对应 2 份盐粉。
         GTValues.RA.stdBuilder()
@@ -482,7 +502,7 @@ public class MachineRecipePool {
                 .itemInputs(Materials.SodiumHydroxide.getDust(64),Materials.SodiumHydroxide.getDust(64),Materials.SodiumHydroxide.getDust(64),
                         Materials.SodiumCarbonate.getDust(64),Materials.SodiumCarbonate.getDust(32))
                 .itemOutputs(GTUtility.copyAmountUnsafe(24,Materials.Salt.getDust(1)),
-                        GTUtility.copyAmountUnsafe(736,Materials.Borax.getDust(64)))
+                        GTUtility.copyAmountUnsafe(736,Materials.Borax.getDust(1)))
                 .fluidInputs(Materials.SaltWater.getFluid(128000), new FluidStack(GTPPFluids.Kerosene, 6000))
                 .eut(RECIPE_IV)
                 .duration(20 * 64)

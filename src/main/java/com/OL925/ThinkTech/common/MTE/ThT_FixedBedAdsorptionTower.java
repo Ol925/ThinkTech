@@ -7,14 +7,13 @@ import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
-import com.gtnewhorizons.modularui.common.widget.DynamicPositionedColumn;
-import com.gtnewhorizons.modularui.common.widget.FakeSyncWidget;
-import com.gtnewhorizons.modularui.common.widget.SlotWidget;
-import com.gtnewhorizons.modularui.common.widget.TextWidget;
+import com.OL925.ThinkTech.gui.ThT_FixedBedAdsorptionTowerGui;
 
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
@@ -23,6 +22,7 @@ import gregtech.api.logic.ProcessingLogic;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.util.MultiblockTooltipBuilder;
+import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
     private static final int PARALLELS_PER_BED = 128;
@@ -35,8 +35,6 @@ public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
     private static final ITexture[] ACTIVE = { CASING,
         TextureFactory.builder().addIcon(OVERLAY_FRONT_LARGE_CHEMICAL_REACTOR_ACTIVE).extFacing().build(),
         TextureFactory.builder().addIcon(OVERLAY_FRONT_LARGE_CHEMICAL_REACTOR_ACTIVE_GLOW).extFacing().glow().build() };
-
-    private int displayedBeds;
 
     public ThT_FixedBedAdsorptionTower(int id, String name, String regional) {
         super(id, name, regional);
@@ -61,7 +59,7 @@ public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
         return distributorTier == null ? 0 : PARALLELS_PER_BED * bedCount * distributorTier.parallelMultiplier;
     }
 
-    private static int powerPercent(int beds) {
+    public static int getPowerPercent(int beds) {
         return 100 - (beds - 1) * DISCOUNT_PER_EXTRA_BED;
     }
 
@@ -70,15 +68,16 @@ public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
         return new ProcessingLogic().setOverclock(4, 4)
             .setMaxParallelSupplier(this::getTrueParallel)
             .setSpeedBonusSupplier(() -> 1.0 / distributorTier.speedMultiplier)
-            .setEuModifierSupplier(() -> powerPercent(bedCount) / 100.0);
+            .setEuModifierSupplier(() -> getPowerPercent(bedCount) / 100.0);
+    }
+
+    public int getDisplayedBedCount() {
+        return mMachine ? bedCount : 0;
     }
 
     @Override
-    protected void drawTexts(DynamicPositionedColumn column, SlotWidget slot) {
-        super.drawTexts(column, slot);
-        column.widget(new FakeSyncWidget.IntegerSyncer(() -> mMachine ? bedCount : 0, v -> displayedBeds = v))
-            .widget(TextWidget.dynamicString(() -> translateToLocalFormatted("mte.FBAT.status", displayedBeds,
-                powerPercent(displayedBeds))).setEnabled(w -> displayedBeds > 0));
+    protected @NotNull MTEMultiBlockBaseGui<?> getGui() {
+        return new ThT_FixedBedAdsorptionTowerGui(this);
     }
 
     @Override
