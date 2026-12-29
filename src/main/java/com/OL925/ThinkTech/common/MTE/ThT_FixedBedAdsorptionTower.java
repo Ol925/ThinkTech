@@ -92,7 +92,6 @@ public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
         final String ends = translateToLocal("mte.FBAT.ends");
         return new MultiblockTooltipBuilder().addMachineType(translateToLocal("mte.FBAT"))
             .addInfo(translateToLocal("mte.FBAT.tooltips1"))
-            .addInfo(translateToLocal("mte.FBAT.tooltips2"))
             .addInfo(translateToLocalFormatted("mte.FBAT.tooltips3", PARALLELS_PER_BED, DISCOUNT_PER_EXTRA_BED))
             .addInfo(translateToLocal("mte.FBAT.tooltips4"))
             .addInfo(translateToLocal("mte.FBAT.tooltips5"))

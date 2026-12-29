@@ -199,7 +199,6 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
         tt.addMachineType(translateToLocal("mte.MEE"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips1"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips2", INTERVAL))
-            .addInfo(translateToLocalFormatted("mte.MEE.tooltips3"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips6"))

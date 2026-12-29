@@ -218,9 +218,9 @@ tht.recipe.SAF=General Chemical Factory
 tht.recipe.NGES=Noble Gas Enrichment System
 tht.recipe.DR=§2§nDrilling Rig
 tht.recipe.FBAT=§2§nFixed-Bed Adsorption Tower
+
 mte.FBAT=Fixed-Bed Adsorption Tower
-mte.FBAT.tooltips1=§eThe bed stays put. The adsorbent decides who else stays.
-mte.FBAT.tooltips2=§bPlace one adsorbent in an input bus. §4§nReusable at any parallel count!
+mte.FBAT.tooltips1=§eMight just beat my vacuum cleaner at home...
 mte.FBAT.tooltips3=§bEach bed adds §e%s §bparallels. Each extra bed saves §e%s%% §bof base power, up to 35%%.
 mte.FBAT.tooltips4=§bTier I–IV liquid distributors multiply parallels by §e1 / 2 / 4 / 8§b.
 mte.FBAT.tooltips5=§bDistributors also give §e1 / 1.5 / 2 / 3§b× processing speed.
@@ -233,7 +233,7 @@ mte.FBAT.ends=(hatch positions on the base or cap)
 mte.FBAT.optional=Optional
 mte.FBAT.status=%s beds | Base power: %s%%
 tht.recipe.MEE=§2§nMulti-Effect Evaporator
-value.MEE.steam=Base steam use (one effect): %s L per recipe
+value.MEE.steam=Base steam consumption (one effect): %s L
 fluid.concentratedChlorideBrine=Concentrated Chloride-type Brine
 fluid.concentratedSulfateBrine=Concentrated Sulfate-type Brine
 fluid.concentratedCarbonateBrine=Concentrated Carbonate-type Brine
@@ -251,14 +251,14 @@ Material.rubidiumchloride=Rubidium Chloride
 Material.caesiumsorbent=Caesium-Selective Sorbent
 Material.rubidiumsorbent=Rubidium-Selective Sorbent
 item.potassiumSulfate.name=Potassium Sulfate
+
 mte.MEE=Multi-Effect Evaporator
-mte.MEE.tooltips1=§eThe boiler crew boiled it once. How did you boil it five times?
+mte.MEE.tooltips1=§eSun-dried to perfection, bursting with flavor!
 mte.MEE.tooltips2=§bDraws steam from input hatches every %s ticks. §4§nNo EU required!
-mte.MEE.tooltips3=§bEach new effect reuses vapor from the previous one...
 mte.MEE.tooltips4=§bSteam use at 1–5 effects: §e100%% / 52%% / 35%% / 27%% / 22%% §bof base cost.
 mte.MEE.tooltips5=§bEach effect adds §e64 §bparallels. Tube tiers I–IV multiply this by §e1 / 2 / 4 / 8§b.
 mte.MEE.tooltips6=§bTubes also give §e1 / 1.5 / 2 / 3§b× speed without raising steam cost per recipe.
-mte.MEE.tooltips7=§3Resumes when steam returns. Set a parallel limit in the power panel.
+mte.MEE.tooltips7=§3Pauses when steam runs out and resumes when the supply returns.
 mte.MEE.author=Added by: §4§nOL925
 mte.MEE.controller=Front center, third layer from bottom
 mte.MEE.build=Stack size selects 1–5 effects. Channel tube selects tier 1–4.
@@ -267,7 +267,7 @@ mte.MEE.tubes=Tube bundles: 18 per effect, 9 in the condenser. All must match ti
 mte.MEE.ends=(replaceable outer casings at either end)
 mte.MEE.optional=Optional
 mte.MEE.status=Effects: %s | Steam: %s%% (~%s L/t)
-GT5U.gui.text.recipe_result.mee_no_steam=Waiting for steam
+GT5U.gui.text.recipe_result.mee_no_steam=Not enough steam
 tht.recipe.crucible=Crucible
 
 #NEI Info
