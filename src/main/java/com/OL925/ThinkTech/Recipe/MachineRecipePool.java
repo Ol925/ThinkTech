@@ -178,42 +178,83 @@ public class MachineRecipePool {
             .addTo(RecipeMaps.benderRecipes);
     }
 
-    private static void registerFilmCapacitors() {
+    private static void registerCoating(int vacuumTier, long eut, ThTList film, ItemStack metal, int boats,
+        ThTList coatedFilm) {
         GTValues.RA.stdBuilder()
-            .itemInputs(
-                BOPP_FILM_ROLL.get(32),
-                GTOreDictUnificator.get(OrePrefixes.wireGt01, Materials.Aluminium, 4),
-                CERAMIC_EVAPORATION_BOAT.get(1))
-            .itemOutputs(ALUMINIZED_BOPP_FILM_ROLL.get(32))
-            .specialValue(1)
+            .itemInputs(film.get(32), metal, CERAMIC_EVAPORATION_BOAT.get(boats))
+            .itemOutputs(coatedFilm.get(32))
+            .specialValue(vacuumTier)
             .duration(20 * 32)
-            .eut(RECIPE_IV)
+            .eut(eut)
             .addTo(ThTRecipeMap.RollToRollVacuumCoater);
+    }
 
+    private static void registerWinding(ThTList coatedFilm, ItemStack strips, long eut) {
         GTValues.RA.stdBuilder()
-            .itemInputs(ALUMINIZED_BOPP_FILM_ROLL.get(2))
+            .itemInputs(coatedFilm.get(2))
             .circuit(2)
-            .itemOutputs(FILM_CAPACITOR_CORE.get(64))
+            .itemOutputs(strips)
             .duration(20 * 8)
-            .eut(RECIPE_HV)
+            .eut(eut)
+            .addTo(RecipeMaps.benderRecipes);
+    }
+
+    // 每批封装将 16 条芯条分切成 64 个电容芯，各级产量差异来自卷绕工序。
+    private static void registerCapacitorAssembly(ItemList capacitor, long eut, FluidStack encapsulant,
+        ItemStack... inputs) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(inputs)
+            .fluidInputs(encapsulant)
+            .itemOutputs(capacitor.get(64))
+            .duration(20 * 6)
+            .eut(eut)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
+    private static void registerFilmCapacitors() {
+        registerCoating(1, RECIPE_IV, BOPP_FILM_ROLL, GTOreDictUnificator.get(OrePrefixes.wireGt01, Materials.Aluminium, 4),
+            1, ALUMINIZED_BOPP_FILM_ROLL);
+        registerWinding(ALUMINIZED_BOPP_FILM_ROLL, FILM_CAPACITOR_CORE.get(64), RECIPE_HV);
+
+        registerCapacitorAssembly(ItemList.Circuit_Parts_Capacitor, RECIPE_HV, Materials.Polyethylene.getMolten(108),
+            FILM_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.Copper, 4));
+        registerCapacitorAssembly(ItemList.Circuit_Parts_CapacitorSMD, RECIPE_EV, Materials.Epoxid.getMolten(108),
+            FILM_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.foil, Materials.Tin, 1));
+    }
+
+    private static void registerAdvancedFilmCapacitors() {
+        // 直接压延 PBI 箔，避免与板模固化 PBI 板的配方冲突。
+        GTValues.RA.stdBuilder()
+            .itemInputs(GTOreDictUnificator.get(OrePrefixes.foil, Materials.Polybenzimidazole, 16))
+            .circuit(4)
+            .itemOutputs(PBI_FILM_ROLL.get(8))
+            .duration(20 * 8)
+            .eut(RECIPE_IV)
             .addTo(RecipeMaps.benderRecipes);
 
-        // 每条卷绕芯条在封装时分切为 4 个电容芯。
-        GTValues.RA.stdBuilder()
-            .itemInputs(FILM_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.Copper, 4))
-            .fluidInputs(Materials.Polyethylene.getMolten(108))
-            .itemOutputs(ItemList.Circuit_Parts_Capacitor.get(64))
-            .duration(20 * 6)
-            .eut(RECIPE_HV)
-            .addTo(RecipeMaps.assemblerRecipes);
+        registerCoating(2, RECIPE_LuV, PBI_FILM_ROLL, GTOreDictUnificator.get(OrePrefixes.foil, Materials.HSSS, 8),
+            1, METALLIZED_PBI_FILM_ROLL);
+        registerWinding(METALLIZED_PBI_FILM_ROLL, ADVANCED_CAPACITOR_CORE.get(32), RECIPE_EV);
+        registerCapacitorAssembly(ItemList.Circuit_Parts_CapacitorASMD, RECIPE_EV, Materials.Polybenzimidazole.getMolten(144),
+            ADVANCED_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.bolt, Materials.TungstenSteel, 1));
+    }
 
+    private static void registerOpticalFilmCapacitors() {
         GTValues.RA.stdBuilder()
-            .itemInputs(FILM_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.foil, Materials.Tin, 1))
-            .fluidInputs(Materials.Epoxid.getMolten(108))
-            .itemOutputs(ItemList.Circuit_Parts_CapacitorSMD.get(64))
-            .duration(20 * 6)
-            .eut(RECIPE_EV)
-            .addTo(RecipeMaps.assemblerRecipes);
+            .itemInputs(ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 4))
+            .fluidInputs(Materials.Polybenzimidazole.getMolten(288))
+            .itemOutputs(BORON_NITRIDE_FILM_ROLL.get(8))
+            .duration(20 * 8)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.mixerRecipes);
+
+        registerCoating(3, RECIPE_ZPM, BORON_NITRIDE_FILM_ROLL,
+            GTOreDictUnificator.get(OrePrefixes.foil, Materials.Draconium, 16), 2, DRACONIUM_FILM_ROLL);
+        registerWinding(DRACONIUM_FILM_ROLL, OPTICAL_CAPACITOR_CORE.get(16), RECIPE_IV);
+        registerCapacitorAssembly(ItemList.Circuit_Parts_CapacitorXSMD, RECIPE_ZPM, Materials.Xenoxene.getFluid(108),
+            OPTICAL_CAPACITOR_CORE.get(16), MaterialsAlloy.CINOBITE.getFoil(1),
+            GTOreDictUnificator.get(OrePrefixes.foil, Materials.SuperconductorZPMBase, 1),
+            GTOreDictUnificator.get(OrePrefixes.wireGt01, Materials.SuperconductorLuV, 1));
     }
 
     private static void registerSorbent(Materials metal, Werkstoff sorbent) {
@@ -285,6 +326,8 @@ public class MachineRecipePool {
         registerBoronCeramics();
         registerPolypropyleneFilm();
         registerFilmCapacitors();
+        registerAdvancedFilmCapacitors();
+        registerOpticalFilmCapacitors();
 
         registerSorbent(Materials.Iron, ThTMaterial.caesiumSorbent);
         registerSorbent(Materials.Nickel, ThTMaterial.rubidiumSorbent);

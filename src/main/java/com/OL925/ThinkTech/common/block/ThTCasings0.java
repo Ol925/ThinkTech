@@ -6,6 +6,7 @@ import gregtech.common.blocks.BlockCasingsAbstract;
 import gregtech.common.blocks.ItemCasings;
 import gregtech.common.blocks.MaterialCasings;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -66,6 +67,12 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         for (int meta = 0; meta < VARIANT_COUNT; meta++) {
             list.add(new ItemStack(item, 1, meta));
         }
+    }
+
+    @Override
+    public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
+        CoaterComponent part = CoaterComponent.fromMeta(true, stack.getItemDamage());
+        if (part != null) tooltip.add(part.description());
     }
 
     @Override

@@ -1,14 +1,17 @@
 package com.OL925.ThinkTech.common.MTE;
 
-import static com.OL925.ThinkTech.common.block.ThTCasings0.COOLING_ROLLER;
-import static com.OL925.ThinkTech.common.block.ThTCasings0.EVAPORATION_SOURCE;
+import static com.OL925.ThinkTech.common.block.CoaterComponent.Kind.COOLING;
+import static com.OL925.ThinkTech.common.block.CoaterComponent.Kind.PUMP;
+import static com.OL925.ThinkTech.common.block.CoaterComponent.Kind.SOURCE;
 import static com.OL925.ThinkTech.common.block.ThTCasings0.VACUUM_CASING;
-import static com.OL925.ThinkTech.common.block.ThTCasings0.VACUUM_PUMP;
 import static com.OL925.ThinkTech.common.block.ThTCasings0.WEB_ROLLER;
+import static com.OL925.ThinkTech.common.init.ThTBlockLoader.coaterCasings;
 import static com.OL925.ThinkTech.common.init.ThTBlockLoader.thtCasings0;
 import static com.OL925.ThinkTech.common.init.ThTBlockLoader.thtGlassCasings0;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlocksTiered;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.withChannel;
 import static gregtech.api.enums.HatchElement.Energy;
 import static gregtech.api.enums.HatchElement.ExoticEnergy;
 import static gregtech.api.enums.HatchElement.InputBus;
@@ -16,21 +19,30 @@ import static gregtech.api.enums.HatchElement.Maintenance;
 import static gregtech.api.enums.HatchElement.OutputBus;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static net.minecraft.util.StatCollector.translateToLocal;
-import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import org.apache.commons.lang3.tuple.Pair;
+import org.jetbrains.annotations.NotNull;
+
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.common.block.CoaterComponent;
+import com.OL925.ThinkTech.common.block.CoaterComponent.Kind;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
+import com.OL925.ThinkTech.gui.ThT_RollToRollVacuumCoaterGui;
 import com.gtnewhorizon.structurelib.alignment.IAlignmentLimits;
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 import com.gtnewhorizon.structurelib.alignment.enumerable.Flip;
 import com.gtnewhorizon.structurelib.alignment.enumerable.Rotation;
 import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
+import com.gtnewhorizon.structurelib.structure.IStructureElement;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
@@ -50,13 +62,13 @@ import gregtech.api.structure.error.StructureError;
 import gregtech.api.structure.error.StructureErrors;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.MultiblockTooltipBuilder;
+import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<ThT_RollToRollVacuumCoater>
     implements ISurvivalConstructable {
 
     private static final String MAIN = "main";
-    private static final int PUMP_TIER = 1;
-    private static final int SOURCE_PARALLELS = 4;
+    private final EnumMap<Kind, CoaterComponent> components = new EnumMap<>(Kind.class);
     private static final ITexture CASING = TextureFactory.of(thtCasings0, VACUUM_CASING);
     private static final ITexture[] WALL = { CASING };
     private static final ITexture[] FRONT = { CASING, TextureFactory.builder()
@@ -84,6 +96,18 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
     }
 
     private static final class Definition {
+        private static IStructureElement<ThT_RollToRollVacuumCoater> component(Kind kind) {
+            List<Pair<Block, Integer>> tiers = new ArrayList<>();
+            for (CoaterComponent part : CoaterComponent.values()) {
+                if (part.kind == kind) tiers.add(Pair.of(part.tier == 1 ? thtCasings0 : coaterCasings, part.meta));
+            }
+            return withChannel(kind.channel, ofBlocksTiered((block, meta) -> {
+                if (block != thtCasings0 && block != coaterCasings) return null;
+                CoaterComponent part = CoaterComponent.fromMeta(block == thtCasings0, meta);
+                return part != null && part.kind == kind ? part : null;
+            }, tiers, null, (machine, part) -> machine.components.put(kind, part), machine -> machine.components.get(kind)));
+        }
+
         // Top to bottom, front row first. The web path must be clear, not skipped by the checker.
         static final IStructureDefinition<ThT_RollToRollVacuumCoater> INSTANCE = StructureDefinition
             .<ThT_RollToRollVacuumCoater>builder()
@@ -98,9 +122,9 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
             .addElement('G', ofBlock(thtGlassCasings0, 0))
             .addElement('B', Casings.NichromeCoilBlock.asElement())
             .addElement('R', ofBlock(thtCasings0, WEB_ROLLER))
-            .addElement('K', ofBlock(thtCasings0, COOLING_ROLLER))
-            .addElement('S', ofBlock(thtCasings0, EVAPORATION_SOURCE))
-            .addElement('P', ofBlock(thtCasings0, VACUUM_PUMP))
+            .addElement('K', component(COOLING))
+            .addElement('S', component(SOURCE))
+            .addElement('P', component(PUMP))
             .addElement('H', buildHatchAdder(ThT_RollToRollVacuumCoater.class)
                 .atLeast(InputBus, OutputBus, Maintenance, Energy.or(ExoticEnergy))
                 .casingIndex(((ThTCasings0) thtCasings0).getTextureIndex(VACUUM_CASING))
@@ -127,7 +151,11 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
 
     @Override
     public void checkMachine(IGregTechTileEntity tile, ItemStack stack, List<StructureError> errors) {
-        if (!checkPiece(MAIN, 4, 4, 0, errors)) return;
+        components.clear();
+        if (!checkPiece(MAIN, 4, 4, 0, errors)) {
+            components.clear();
+            return;
+        }
         if (mInputBusses.isEmpty()) errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, InputBus, 0, 1));
         if (mOutputBusses.isEmpty()) errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, OutputBus, 0, 1));
         if (mMaintenanceHatches.size() != 1) {
@@ -136,6 +164,7 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
         if (mEnergyHatches.isEmpty() && mExoticEnergyHatches.isEmpty()) {
             errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, Energy, 0, 1));
         }
+        if (!errors.isEmpty()) components.clear();
     }
 
     @Override
@@ -145,7 +174,18 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
 
     @Override
     public int getMaxParallelRecipes() {
-        return SOURCE_PARALLELS;
+        CoaterComponent source = components.get(SOURCE);
+        return source == null ? 0 : (int) source.rating;
+    }
+
+    public int getDisplayedComponent(Kind kind) {
+        CoaterComponent part = components.get(kind);
+        return mMachine && part != null ? part.ordinal() : -1;
+    }
+
+    @Override
+    protected @NotNull MTEMultiBlockBaseGui<?> getGui() {
+        return new ThT_RollToRollVacuumCoaterGui(this);
     }
 
     @Override
@@ -153,12 +193,15 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
         return new ProcessingLogic() {
             @Override
             protected CheckRecipeResult validateRecipe(GTRecipe recipe) {
-                if (recipe.mSpecialValue > PUMP_TIER) {
+                if (recipe.mSpecialValue > components.get(PUMP).tier) {
                     return CheckRecipeResultRegistry.insufficientMachineTier(recipe.mSpecialValue);
                 }
                 return super.validateRecipe(recipe);
             }
-        }.setMaxTierSkips(0).setMaxParallelSupplier(this::getTrueParallel);
+        }.setMaxTierSkips(0)
+            .setMaxParallelSupplier(this::getTrueParallel)
+            .setEuModifierSupplier(() -> components.get(PUMP).rating / 100.0)
+            .setSpeedBonusSupplier(() -> 1.0 / components.get(COOLING).rating);
     }
 
     @Override
@@ -172,7 +215,8 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
         String ports = translateToLocal("mte.R2R.ports");
         return new MultiblockTooltipBuilder().addMachineType(translateToLocal("mte.R2R"))
             .addInfo(translateToLocal("mte.R2R.process"))
-            .addInfo(translateToLocalFormatted("mte.R2R.performance", PUMP_TIER, SOURCE_PARALLELS))
+            .addInfo(translateToLocal("mte.R2R.performance"))
+            .addInfo(translateToLocal("mte.R2R.parallel"))
             .addInfo(translateToLocal("mte.R2R.cooling"))
             .addInfo(translateToLocal("mte.common.tooltips4"))
             .addInfo("§d§l§o" + Tags.MODNAME)
@@ -181,6 +225,8 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
             .addStructureInfo(translateToLocal("mte.R2R.shell"))
             .addStructureInfo(translateToLocal("mte.R2R.rollers"))
             .addStructureInfo(translateToLocal("mte.R2R.sources"))
+            .addStructureInfo(translateToLocal("mte.R2R.tiers"))
+            .addStructureInfo(translateToLocal("mte.R2R.channels"))
             .addInputBus("1+ " + ports)
             .addOutputBus("1+ " + ports)
             .addEnergyHatch("1+ " + ports)

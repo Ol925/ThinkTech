@@ -26,6 +26,12 @@ public enum ThTList {
     BOPP_FILM_ROLL,
     ALUMINIZED_BOPP_FILM_ROLL,
     FILM_CAPACITOR_CORE,
+    PBI_FILM_ROLL,
+    METALLIZED_PBI_FILM_ROLL,
+    ADVANCED_CAPACITOR_CORE,
+    BORON_NITRIDE_FILM_ROLL,
+    DRACONIUM_FILM_ROLL,
+    OPTICAL_CAPACITOR_CORE,
 
     CHIPTIER1,
     CHIPTIER2,
@@ -52,6 +58,15 @@ public enum ThTList {
     copperCoolingRoller,
     resistiveEvaporationSource,
     diffusionPumpAssembly,
+    turbomolecularPumpAssembly,
+    inductionEvaporationSource,
+    silverCoolingRoller,
+    cryogenicPumpAssembly,
+    electronBeamEvaporationSource,
+    diamondCoolingRoller,
+    ionGetterPumpAssembly,
+    multiBeamEvaporationSource,
+    microchannelCoolingRoller,
 
     // Machine
     ExplosiveGenerator,

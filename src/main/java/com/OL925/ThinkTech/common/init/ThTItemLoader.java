@@ -27,5 +27,11 @@ public class ThTItemLoader {
         ThTList.BOPP_FILM_ROLL.set(new MachinePart("boppFilmRoll", "bopp_film_roll"));
         ThTList.ALUMINIZED_BOPP_FILM_ROLL.set(new MachinePart("aluminizedBoppFilmRoll", "aluminized_bopp_film_roll"));
         ThTList.FILM_CAPACITOR_CORE.set(new MachinePart("filmCapacitorCore", "film_capacitor_core"));
+        ThTList.PBI_FILM_ROLL.set(new MachinePart("pbiFilmRoll", "pbi_film_roll"));
+        ThTList.METALLIZED_PBI_FILM_ROLL.set(new MachinePart("metallizedPbiFilmRoll", "metallized_pbi_film_roll"));
+        ThTList.ADVANCED_CAPACITOR_CORE.set(new MachinePart("advancedCapacitorCore", "advanced_capacitor_core"));
+        ThTList.BORON_NITRIDE_FILM_ROLL.set(new MachinePart("boronNitrideFilmRoll", "boron_nitride_film_roll"));
+        ThTList.DRACONIUM_FILM_ROLL.set(new MachinePart("draconiumFilmRoll", "draconium_film_roll"));
+        ThTList.OPTICAL_CAPACITOR_CORE.set(new MachinePart("opticalCapacitorCore", "optical_capacitor_core"));
     }
 }
