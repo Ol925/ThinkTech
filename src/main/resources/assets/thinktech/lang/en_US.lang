@@ -260,6 +260,7 @@ mte.R2R.rollers=12 Web Roller Assemblies, 9 Cooling Rollers, 3 Vacuum Pump Assem
 mte.R2R.sources=9 Nichrome Coil Blocks, each topped by an Evaporation Source Array.
 mte.R2R.tiers=Use one tier per component type. Each type can be upgraded independently.
 mte.R2R.channels=Hologram channels (1–4): pump, source, cooling.
+mte.R2R.energy=1–2 standard or 1 exotic. No mixing.
 mte.R2R.ports=Bottom rear row, four positions on either side of the center casing
 
 tht.recipe.FBAT=§2§nFixed-Bed Adsorption Tower

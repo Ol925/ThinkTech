@@ -57,9 +57,7 @@ import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.render.TextureFactory;
-import gregtech.api.structure.error.ErrorType;
 import gregtech.api.structure.error.StructureError;
-import gregtech.api.structure.error.StructureErrors;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
@@ -156,14 +154,10 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
             components.clear();
             return;
         }
-        if (mInputBusses.isEmpty()) errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, InputBus, 0, 1));
-        if (mOutputBusses.isEmpty()) errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, OutputBus, 0, 1));
-        if (mMaintenanceHatches.size() != 1) {
-            errors.add(StructureErrors.hatchCount(ErrorType.NOT_MATCH, Maintenance, mMaintenanceHatches.size(), 1));
-        }
-        if (mEnergyHatches.isEmpty() && mExoticEnergyHatches.isEmpty()) {
-            errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, Energy, 0, 1));
-        }
+        checkHasInputBus(errors);
+        checkHasOutputBus(errors);
+        checkOneMaintenanceHatch(errors);
+        checkExoticAndNormalEnergyHatches(errors);
         if (!errors.isEmpty()) components.clear();
     }
 
@@ -229,7 +223,7 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
             .addStructureInfo(translateToLocal("mte.R2R.channels"))
             .addInputBus("1+ " + ports)
             .addOutputBus("1+ " + ports)
-            .addEnergyHatch("1+ " + ports)
+            .addEnergyHatch(translateToLocal("mte.R2R.energy") + " " + ports)
             .addMaintenanceHatch("1 " + ports)
             .toolTipFinisher();
     }

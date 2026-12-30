@@ -263,6 +263,7 @@ mte.R2R.rollers=12 个卷绕辊组件、9 个冷却辊、3 个真空泵组。
 mte.R2R.sources=9 个镍铬合金线圈方块，上方放置 9 个蒸发源阵列。
 mte.R2R.tiers=同类部件必须同级，泵组、蒸发源和冷却辊可独立升级。
 mte.R2R.channels=全息通道（1～4）：泵组 pump、蒸发源 source、冷却辊 cooling。
+mte.R2R.energy=1～2 个普通能源仓或 1 个特殊能源仓，不能混装。
 mte.R2R.ports=底层背面，中央外壳左右各 4 格
 
 tht.recipe.FBAT=§2§n固定床吸附塔
