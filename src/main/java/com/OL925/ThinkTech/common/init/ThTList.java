@@ -19,6 +19,19 @@ public enum ThTList {
     CORRUGATED_TITANIUM_TUBE,
     TITANIUM_SPRAY_NOZZLE,
     PRECISION_MICROPORE_PLATE,
+    COMPOSITE_CERAMIC_BLANK,
+    CERAMIC_EVAPORATION_BOAT,
+    TITANIUM_POLYMERIZATION_CATALYST,
+    CPP_FILM_ROLL,
+    BOPP_FILM_ROLL,
+    ALUMINIZED_BOPP_FILM_ROLL,
+    FILM_CAPACITOR_CORE,
+    PBI_FILM_ROLL,
+    METALLIZED_PBI_FILM_ROLL,
+    ADVANCED_CAPACITOR_CORE,
+    BORON_NITRIDE_FILM_ROLL,
+    DRACONIUM_FILM_ROLL,
+    OPTICAL_CAPACITOR_CORE,
 
     CHIPTIER1,
     CHIPTIER2,
@@ -40,6 +53,20 @@ public enum ThTList {
     stainlessSteelTroughDistributor,
     titaniumSprayDistributor,
     precisionMicroporeDistributor,
+    vacuumEquipmentCasing,
+    webRoller,
+    copperCoolingRoller,
+    resistiveEvaporationSource,
+    diffusionPumpAssembly,
+    turbomolecularPumpAssembly,
+    inductionEvaporationSource,
+    silverCoolingRoller,
+    cryogenicPumpAssembly,
+    electronBeamEvaporationSource,
+    diamondCoolingRoller,
+    ionGetterPumpAssembly,
+    multiBeamEvaporationSource,
+    microchannelCoolingRoller,
 
     // Machine
     ExplosiveGenerator,
@@ -58,6 +85,7 @@ public enum ThTList {
     ThT50DF,
     MultiEffectEvaporator,
     FixedBedAdsorptionTower,
+    RollToRollVacuumCoater,
 
     TestItem;
 

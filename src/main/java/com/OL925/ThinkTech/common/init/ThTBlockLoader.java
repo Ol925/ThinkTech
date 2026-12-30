@@ -1,5 +1,7 @@
 package com.OL925.ThinkTech.common.init;
 
+import com.OL925.ThinkTech.common.block.CoaterComponent;
+import com.OL925.ThinkTech.common.block.ThTCoaterCasings;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.block.ThTGlassCasings0;
 import com.OL925.ThinkTech.common.block.HeatExchangerTier;
@@ -15,6 +17,7 @@ public class ThTBlockLoader {
     public static Block thtGlassCasings0 = new ThTGlassCasings0();
     public static final Block tubeBundle = new ThTHeatExchangerCasings();
     public static final Block liquidDistributor = new ThTLiquidDistributorCasings();
+    public static final Block coaterCasings = new ThTCoaterCasings();
 
     public static void init()
     {
@@ -24,6 +27,11 @@ public class ThTBlockLoader {
         ThTList.controllerTier3.set(new ItemStack(thtCasings0, 1, 2));
         ThTList.tungstenSteelCylinder.set(new ItemStack(thtCasings0, 1, 3));
         ThTList.chemicalEquipmentCasing.set(new ItemStack(thtCasings0, 1, ThTCasings0.CHEMICAL_CASING));
+        ThTList.vacuumEquipmentCasing.set(new ItemStack(thtCasings0, 1, ThTCasings0.VACUUM_CASING));
+        ThTList.webRoller.set(new ItemStack(thtCasings0, 1, ThTCasings0.WEB_ROLLER));
+        for (CoaterComponent part : CoaterComponent.values()) {
+            part.casing.set(new ItemStack(part.tier == 1 ? thtCasings0 : coaterCasings, 1, part.meta));
+        }
         ThTList.tungstenSteelReinforcedGlass.set(new ItemStack(thtGlassCasings0, 1, 0));
         for (HeatExchangerTier tier : HeatExchangerTier.values()) {
             tier.casing.set(new ItemStack(tubeBundle, 1, tier.meta));

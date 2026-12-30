@@ -15,6 +15,7 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
+import gregtech.api.objects.OreDictItemStack;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTOreDictUnificator;
 
@@ -141,9 +142,139 @@ public class ItemRecipePool {
             .addTo(RecipeMaps.assemblerRecipes);
     }
 
+    private static void registerVacuumCoater() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.StainlessSteel, 6),
+                GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Titanium, 1),
+                new OreDictItemStack("ringAnySyntheticRubber", 4))
+            .fluidInputs(Materials.Polytetrafluoroethylene.getMolten(144))
+            .itemOutputs(vacuumEquipmentCasing.get(2))
+            .duration(20 * 10)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.Titanium, 2),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Titanium, 4),
+                GTOreDictUnificator.get(OrePrefixes.ring, Materials.Titanium, 4),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.RubberSilicone, 2),
+                ItemList.Electric_Motor_EV.get(1),
+                ItemList.Conveyor_Module_EV.get(1))
+            .fluidInputs(Materials.Lubricant.getFluid(250))
+            .itemOutputs(webRoller.get(1))
+            .duration(20 * 10)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Copper, 8),
+                GTOreDictUnificator.get(OrePrefixes.stickLong, Materials.StainlessSteel, 2),
+                GTOreDictUnificator.get(OrePrefixes.pipeSmall, Materials.Copper, 4),
+                GTOreDictUnificator.get(OrePrefixes.ring, Materials.StainlessSteel, 4),
+                ItemList.Electric_Pump_EV.get(1))
+            .fluidInputs(Materials.Tin.getMolten(144))
+            .itemOutputs(copperCoolingRoller.get(1))
+            .duration(20 * 10)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.stick, Materials.Tungsten, 4),
+                GTOreDictUnificator.get(OrePrefixes.plate, Materials.Copper, 4),
+                ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 8),
+                CERAMIC_EVAPORATION_BOAT.get(2),
+                ItemList.Conveyor_Module_EV.get(1),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.EV, 1))
+            .itemOutputs(resistiveEvaporationSource.get(1))
+            .duration(20 * 20)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GTOreDictUnificator.get(OrePrefixes.pipeMedium, Materials.Titanium, 4),
+                GTOreDictUnificator.get(OrePrefixes.rotor, Materials.Titanium, 2),
+                ItemList.Electric_Pump_EV.get(2),
+                ItemList.Electric_Motor_EV.get(2),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.EV, 2),
+                vacuumEquipmentCasing.get(1))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(288))
+            .itemOutputs(diffusionPumpAssembly.get(1))
+            .duration(20 * 20)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.Hull_IV.get(1),
+                ItemList.Sensor_IV.get(2),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.IV, 4),
+                vacuumEquipmentCasing.get(2),
+                webRoller.get(2),
+                resistiveEvaporationSource.get(1))
+            .fluidInputs(Materials.SolderingAlloy.getMolten(576))
+            .itemOutputs(RollToRollVacuumCoater.get(1))
+            .duration(20 * 30)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
+    private static void registerCoaterUpgrades() {
+        upgradeCoaterPart(diffusionPumpAssembly, turbomolecularPumpAssembly, RECIPE_LuV,
+            ItemList.Electric_Pump_LuV.get(1), ItemList.Electric_Motor_LuV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.rotor, Materials.TungstenSteel, 2),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LuV, 2));
+        upgradeCoaterPart(turbomolecularPumpAssembly, cryogenicPumpAssembly, RECIPE_ZPM,
+            ItemList.Electric_Pump_ZPM.get(1), ItemList.Sensor_ZPM.get(1),
+            GTOreDictUnificator.get(OrePrefixes.plate, Materials.Iridium, 8),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.ZPM, 2));
+        upgradeCoaterPart(cryogenicPumpAssembly, ionGetterPumpAssembly, RECIPE_UV,
+            ItemList.Electric_Pump_UV.get(1), ItemList.Emitter_UV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.plate, Materials.Titanium, 16),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.UV, 2));
+
+        upgradeCoaterPart(resistiveEvaporationSource, inductionEvaporationSource, RECIPE_LuV,
+            ItemList.Emitter_LuV.get(1), GTOreDictUnificator.get(OrePrefixes.wireGt04, Materials.Copper, 8),
+            ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 16), CERAMIC_EVAPORATION_BOAT.get(2));
+        upgradeCoaterPart(inductionEvaporationSource, electronBeamEvaporationSource, RECIPE_ZPM,
+            ItemList.Emitter_ZPM.get(1), ItemList.Sensor_ZPM.get(1),
+            GTOreDictUnificator.get(OrePrefixes.plate, Materials.Tungsten, 8), CERAMIC_EVAPORATION_BOAT.get(4));
+        upgradeCoaterPart(electronBeamEvaporationSource, multiBeamEvaporationSource, RECIPE_UV,
+            ItemList.Emitter_UV.get(2), ItemList.Sensor_UV.get(2),
+            GTOreDictUnificator.get(OrePrefixes.plate, Materials.Osmium, 8), CERAMIC_EVAPORATION_BOAT.get(8));
+
+        upgradeCoaterPart(copperCoolingRoller, silverCoolingRoller, RECIPE_LuV,
+            ItemList.Electric_Pump_LuV.get(1), GTOreDictUnificator.get(OrePrefixes.plate, Materials.Silver, 8),
+            GTOreDictUnificator.get(OrePrefixes.pipeSmall, Materials.Titanium, 4),
+            GTOreDictUnificator.get(OrePrefixes.ring, Materials.Titanium, 4));
+        upgradeCoaterPart(silverCoolingRoller, diamondCoolingRoller, RECIPE_ZPM,
+            ItemList.Electric_Pump_ZPM.get(1), GTOreDictUnificator.get(OrePrefixes.plate, Materials.Diamond, 8),
+            CORRUGATED_TITANIUM_TUBE.get(8), ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 16));
+        upgradeCoaterPart(diamondCoolingRoller, microchannelCoolingRoller, RECIPE_UV,
+            ItemList.Electric_Pump_UV.get(1), GTOreDictUnificator.get(OrePrefixes.plate, Materials.Osmium, 8),
+            PRECISION_MICROPORE_PLATE.get(8), CORRUGATED_TITANIUM_TUBE.get(16));
+    }
+
+    private static void upgradeCoaterPart(ThTList previous, ThTList next, long eut,
+        ItemStack a, ItemStack b, ItemStack c, ItemStack d) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(previous.get(1), a, b, c, d)
+            .fluidInputs(Materials.SolderingAlloy.getMolten(576))
+            .itemOutputs(next.get(1))
+            .duration(20 * 30)
+            .eut(eut)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
     public void loadRecipes() {
         registerTubeBundles();
         registerLiquidDistributors();
+        registerVacuumCoater();
+        registerCoaterUpgrades();
 
         // 化工设备外壳
         GTValues.RA.stdBuilder()

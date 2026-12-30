@@ -27,6 +27,7 @@ import static com.OL925.ThinkTech.common.init.ThTList.*;
 import static goodgenerator.items.GGMaterial.naquadahine;
 import static gregtech.api.enums.Mods.*;
 import static gregtech.api.enums.TierEU.*;
+import static gregtech.api.util.GTRecipeConstants.COIL_HEAT;
 import static gregtech.api.util.GTRecipeConstants.UniversalChemical;
 import static net.minecraftforge.fluids.FluidRegistry.getFluidStack;
 
@@ -75,6 +76,185 @@ public class MachineRecipePool {
                 .eut(RECIPE_EV)
                 .addTo(ThTRecipeMap.GeneralChemicalFactory);
         }
+    }
+
+    private static void registerBoronCeramics() {
+        // 184 份硼砂制得 16 份兰系 B₂O₃，两条高炉配方各用一半。
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.Borax.getDust(64), Materials.Borax.getDust(64), Materials.Borax.getDust(56))
+            .fluidInputs(Materials.SulfuricAcid.getFluid(8_000))
+            .itemOutputs(WerkstoffLoader.Sodiumsulfate.get(OrePrefixes.dust, 56))
+            .fluidOutputs(new FluidStack(GTPPFluids.BoricAcid, 32_000), Materials.Water.getFluid(40_000))
+            .duration(20 * 20)
+            .eut(RECIPE_EV)
+            .addTo(ThTRecipeMap.GeneralChemicalFactory);
+
+        GTValues.RA.stdBuilder()
+            .fluidInputs(new FluidStack(GTPPFluids.BoricAcid, 32_000))
+            .itemOutputs(WerkstoffMaterialPool.BoronTrioxide.get(OrePrefixes.dust, 16))
+            .fluidOutputs(Materials.Water.getFluid(48_000))
+            .duration(20 * 30)
+            .eut(RECIPE_EV)
+            .addTo(ThTRecipeMap.GeneralChemicalFactory);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(WerkstoffMaterialPool.BoronTrioxide.get(OrePrefixes.dust, 8))
+            .fluidInputs(Materials.Ammonia.getGas(16_000))
+            .itemOutputs(ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 32))
+            .fluidOutputs(Materials.Water.getFluid(24_000))
+            .metadata(COIL_HEAT, 1_800)
+            .duration(20 * 30)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.blastFurnaceRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(WerkstoffMaterialPool.BoronTrioxide.get(OrePrefixes.dust, 8),
+                Materials.Titanium.getDust(8), Materials.Carbon.getDust(24))
+            .itemOutputs(ThTMaterial.titaniumDiboride.get(OrePrefixes.dust, 24))
+            .fluidOutputs(Materials.CarbonMonoxide.getGas(24_000))
+            .metadata(COIL_HEAT, 2_700)
+            .duration(20 * 45)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.blastFurnaceRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 32),
+                ThTMaterial.titaniumDiboride.get(OrePrefixes.dust, 24))
+            .itemOutputs(ThTMaterial.compositeCeramic.get(OrePrefixes.dust, 56))
+            .duration(20 * 10)
+            .eut(RECIPE_HV)
+            .addTo(RecipeMaps.mixerRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.compositeCeramic.get(OrePrefixes.dust, 56))
+            .fluidInputs(Materials.Argon.getGas(1_000))
+            .itemOutputs(COMPOSITE_CERAMIC_BLANK.get(8))
+            .metadata(COIL_HEAT, 2_700)
+            .duration(20 * 60)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.vacuumFurnaceRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(COMPOSITE_CERAMIC_BLANK.get(1))
+            .fluidInputs(Materials.Lubricant.getFluid(250))
+            .itemOutputs(CERAMIC_EVAPORATION_BOAT.get(1))
+            .duration(20 * 10)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.cutterRecipes);
+    }
+
+    private static void registerPolypropyleneFilm() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(Materials.Magnesiumchloride.getDust(6), Materials.Aluminium.getDust(1))
+            .fluidInputs(Materials.Titaniumtetrachloride.getFluid(1_000))
+            .itemOutputs(TITANIUM_POLYMERIZATION_CATALYST.get(1))
+            .duration(20 * 10)
+            .eut(RECIPE_HV)
+            .addTo(RecipeMaps.multiblockChemicalReactorRecipes);
+
+        // 普通输入总线中的催化剂不消耗；一批熔体可流延两卷 CPP。
+        GTValues.RA.stdBuilder()
+            .itemInputs(TITANIUM_POLYMERIZATION_CATALYST.get(0))
+            .fluidInputs(Materials.Propene.getGas(8_000))
+            .fluidOutputs(ThTMaterial.polypropylene.getMolten(1_152))
+            .duration(20 * 20)
+            .eut(RECIPE_HV)
+            .addTo(ThTRecipeMap.GeneralChemicalFactory);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(ItemList.Shape_Mold_Plate.get(0))
+            .fluidInputs(ThTMaterial.polypropylene.getMolten(576))
+            .itemOutputs(CPP_FILM_ROLL.get(1))
+            .duration(20 * 8)
+            .eut(RECIPE_HV)
+            .addTo(RecipeMaps.fluidSolidifierRecipes);
+
+        GTValues.RA.stdBuilder()
+            .itemInputs(CPP_FILM_ROLL.get(1))
+            .circuit(4)
+            .itemOutputs(BOPP_FILM_ROLL.get(4))
+            .duration(20 * 10)
+            .eut(RECIPE_EV)
+            .addTo(RecipeMaps.benderRecipes);
+    }
+
+    private static void registerCoating(int vacuumTier, long eut, ThTList film, ItemStack metal, int boats,
+        ThTList coatedFilm) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(film.get(32), metal, CERAMIC_EVAPORATION_BOAT.get(boats))
+            .itemOutputs(coatedFilm.get(32))
+            .specialValue(vacuumTier)
+            .duration(20 * 32)
+            .eut(eut)
+            .addTo(ThTRecipeMap.RollToRollVacuumCoater);
+    }
+
+    private static void registerWinding(ThTList coatedFilm, ItemStack strips, long eut) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(coatedFilm.get(2))
+            .circuit(2)
+            .itemOutputs(strips)
+            .duration(20 * 8)
+            .eut(eut)
+            .addTo(RecipeMaps.benderRecipes);
+    }
+
+    // 每批封装将 16 条芯条分切成 64 个电容芯，各级产量差异来自卷绕工序。
+    private static void registerCapacitorAssembly(ItemList capacitor, long eut, FluidStack encapsulant,
+        ItemStack... inputs) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(inputs)
+            .fluidInputs(encapsulant)
+            .itemOutputs(capacitor.get(64))
+            .duration(20 * 6)
+            .eut(eut)
+            .addTo(RecipeMaps.assemblerRecipes);
+    }
+
+    private static void registerFilmCapacitors() {
+        registerCoating(1, RECIPE_IV, BOPP_FILM_ROLL, GTOreDictUnificator.get(OrePrefixes.wireGt01, Materials.Aluminium, 4),
+            1, ALUMINIZED_BOPP_FILM_ROLL);
+        registerWinding(ALUMINIZED_BOPP_FILM_ROLL, FILM_CAPACITOR_CORE.get(64), RECIPE_HV);
+
+        registerCapacitorAssembly(ItemList.Circuit_Parts_Capacitor, RECIPE_HV, Materials.Polyethylene.getMolten(108),
+            FILM_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.wireFine, Materials.Copper, 4));
+        registerCapacitorAssembly(ItemList.Circuit_Parts_CapacitorSMD, RECIPE_EV, Materials.Epoxid.getMolten(108),
+            FILM_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.foil, Materials.Tin, 1));
+    }
+
+    private static void registerAdvancedFilmCapacitors() {
+        // 直接压延 PBI 箔，避免与板模固化 PBI 板的配方冲突。
+        GTValues.RA.stdBuilder()
+            .itemInputs(GTOreDictUnificator.get(OrePrefixes.foil, Materials.Polybenzimidazole, 16))
+            .circuit(4)
+            .itemOutputs(PBI_FILM_ROLL.get(8))
+            .duration(20 * 8)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.benderRecipes);
+
+        registerCoating(2, RECIPE_LuV, PBI_FILM_ROLL, GTOreDictUnificator.get(OrePrefixes.foil, Materials.HSSS, 8),
+            1, METALLIZED_PBI_FILM_ROLL);
+        registerWinding(METALLIZED_PBI_FILM_ROLL, ADVANCED_CAPACITOR_CORE.get(32), RECIPE_EV);
+        registerCapacitorAssembly(ItemList.Circuit_Parts_CapacitorASMD, RECIPE_EV, Materials.Polybenzimidazole.getMolten(144),
+            ADVANCED_CAPACITOR_CORE.get(16), GTOreDictUnificator.get(OrePrefixes.bolt, Materials.TungstenSteel, 1));
+    }
+
+    private static void registerOpticalFilmCapacitors() {
+        GTValues.RA.stdBuilder()
+            .itemInputs(ThTMaterial.hexagonalBoronNitride.get(OrePrefixes.dust, 4))
+            .fluidInputs(Materials.Polybenzimidazole.getMolten(288))
+            .itemOutputs(BORON_NITRIDE_FILM_ROLL.get(8))
+            .duration(20 * 8)
+            .eut(RECIPE_IV)
+            .addTo(RecipeMaps.mixerRecipes);
+
+        registerCoating(3, RECIPE_ZPM, BORON_NITRIDE_FILM_ROLL,
+            GTOreDictUnificator.get(OrePrefixes.foil, Materials.Draconium, 16), 2, DRACONIUM_FILM_ROLL);
+        registerWinding(DRACONIUM_FILM_ROLL, OPTICAL_CAPACITOR_CORE.get(16), RECIPE_IV);
+        registerCapacitorAssembly(ItemList.Circuit_Parts_CapacitorXSMD, RECIPE_ZPM, Materials.Xenoxene.getFluid(108),
+            OPTICAL_CAPACITOR_CORE.get(16), MaterialsAlloy.CINOBITE.getFoil(1),
+            GTOreDictUnificator.get(OrePrefixes.foil, Materials.SuperconductorZPMBase, 1),
+            GTOreDictUnificator.get(OrePrefixes.wireGt01, Materials.SuperconductorLuV, 1));
     }
 
     private static void registerSorbent(Materials metal, Werkstoff sorbent) {
@@ -142,6 +322,12 @@ public class MachineRecipePool {
             .specialValue(6_000)
             .eut(0)
             .addTo(ThTRecipeMap.MultiEffectEvaporator);
+
+        registerBoronCeramics();
+        registerPolypropyleneFilm();
+        registerFilmCapacitors();
+        registerAdvancedFilmCapacitors();
+        registerOpticalFilmCapacitors();
 
         registerSorbent(Materials.Iron, ThTMaterial.caesiumSorbent);
         registerSorbent(Materials.Nickel, ThTMaterial.rubidiumSorbent);

@@ -24,6 +24,7 @@ public class ThTMachineLoader {
     public static ItemStack ThT50DF;
     public static ItemStack MultiEffectEvaporator;
     public static ItemStack FixedBedAdsorptionTower;
+    public static ItemStack RollToRollVacuumCoater;
 
     public static void loadMachine() {
         ExplosiveGenerator = new ThT_ImplosionGenerator(
@@ -121,5 +122,11 @@ public class ThTMachineLoader {
             "NameFixedBedAdsorptionTower",
             translateToLocalFormatted("mte.FBAT")).getStackForm(1);
         ThTList.FixedBedAdsorptionTower.set(FixedBedAdsorptionTower);
+
+        RollToRollVacuumCoater = new ThT_RollToRollVacuumCoater(
+            27016,
+            "NameRollToRollVacuumCoater",
+            translateToLocalFormatted("mte.R2R")).getStackForm(1);
+        ThTList.RollToRollVacuumCoater.set(RollToRollVacuumCoater);
     }
 }
