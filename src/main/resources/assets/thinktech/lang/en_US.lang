@@ -125,7 +125,7 @@ mte.NGES.ui.parallel_unknown=§7Select a recipe (insert chip) to see the EU/t ne
 
 mte.DR=Drilling Rig
 mte.DR.tooltips1=§eDrain every drop of liquid gold from deep within the crust, be the iron man of the new era!
-mte.DR.tooltips2=§bLarge multiblock drilling rig, produces fluids from the void, provides 8 parallel recipes by default
+mte.DR.tooltips2=§b8 parallels by default. Each parallel draws §e10 L of Caesium Formate Drilling Fluid §bper cycle from an input hatch.
 mte.DR.tooltips3=§bUse higher tier pipe casings to increase operation speed, §4§n15%% boost per tier
 mte.DR.tooltips4=§bPipe tier: §6Steel(T1) §f/ §6Titanium(T2) §f/ §6Tungstensteel(T3) §f/ §6PBI(T4) §f/ §6TT Hollow Casing(T5)
 mte.DR.tooltips5=§bInsert chips into the controller to multiply parallels: §6T1:16 §f/ §6T2:32 §f/ §6T3:64 §f/ §6T4:128
@@ -250,6 +250,7 @@ Material.caesiumchloride=Caesium Chloride
 Material.rubidiumchloride=Rubidium Chloride
 Material.caesiumsorbent=Caesium-Selective Sorbent
 Material.rubidiumsorbent=Rubidium-Selective Sorbent
+Material.caesiumformatedrillingfluid=Caesium Formate Drilling Fluid
 item.potassiumSulfate.name=Potassium Sulfate
 
 mte.MEE=Multi-Effect Evaporator

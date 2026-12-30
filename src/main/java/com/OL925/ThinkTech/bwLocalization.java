@@ -61,7 +61,8 @@ public class bwLocalization {
             "bw.werkstoff.18133.name","fluid.rarealkalimetalconcentrate",
             "bw.werkstoff.18134.name","fluid.enrichedcaesiumsolution",
             "bw.werkstoff.18135.name","fluid.rubidiummotherliquor",
-            "bw.werkstoff.18136.name","fluid.enrichedrubidiumsolution"};
+            "bw.werkstoff.18136.name","fluid.enrichedrubidiumsolution",
+            "bw.werkstoff.18141.name","fluid.caesiumformatedrillingfluid"};
         String[] aenglish2 = new String[] {
             "fluid.AlkaneWaterMixture.name", "fluid.AlkaneWaterMixture.name",
             "fluid.Ethanedial.name","fluid.Ethanedial.name",
@@ -88,7 +89,8 @@ public class bwLocalization {
             "Material.rarealkalimetalconcentrate","Material.rarealkalimetalconcentrate",
             "Material.enrichedcaesiumsolution","Material.enrichedcaesiumsolution",
             "Material.rubidiummotherliquor","Material.rubidiummotherliquor",
-            "Material.enrichedrubidiumsolution","Material.enrichedrubidiumsolution"};
+            "Material.enrichedrubidiumsolution","Material.enrichedrubidiumsolution",
+            "Material.caesiumformatedrillingfluid","Material.caesiumformatedrillingfluid"};
         for (int i = 0; i < akey2.length; i++) {
             addStringLocalization(akey2[i], translateToLocalFormatted(aenglish2[i]));
         }

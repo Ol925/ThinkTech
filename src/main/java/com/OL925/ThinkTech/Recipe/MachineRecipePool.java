@@ -99,6 +99,19 @@ public class MachineRecipePool {
             .addTo(ThTRecipeMap.MultiEffectEvaporator);
     }
 
+    private static void registerDrilling(int circuit, int pipeTier, FluidStack output, long eut, int ticks) {
+        // 未安装提供不明液体或末影粘浆的模组时，不能空耗钻井液。
+        if (output == null) return;
+        GTValues.RA.stdBuilder()
+            .circuit(circuit)
+            .fluidInputs(ThTMaterial.caesiumFormateDrillingFluid.getFluidOrGas(10))
+            .fluidOutputs(output)
+            .eut(eut)
+            .duration(ticks)
+            .specialValue(pipeTier)
+            .addTo(ThTRecipeMap.DrillingRig);
+    }
+
     public void loadRecipes(){
         registerBrineConcentration(ThTMaterial.chlorideBrine, ThTMaterial.concentratedChlorideBrine);
         registerBrineConcentration(ThTMaterial.sulfateBrine, ThTMaterial.concentratedSulfateBrine);
@@ -561,143 +574,33 @@ public class MachineRecipePool {
             .duration(20 * 25)
             .addTo(RecipeMaps.laserEngraverRecipes);
 
-        //钻井
-        //岩浆
+        // CsOH + HCOOH → HCOOCs + H₂O。铯可由铯榴石取得，首次制液不依赖钻井平台。
         GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.Lava.getFluid(24000))
-                .eut(RECIPE_MV)
-                .duration(20 * 5)
-                .circuit(1)
-                .specialValue(1)
-                .addTo(ThTRecipeMap.DrillingRig);
+            .itemInputs(Materials.CaesiumHydroxide.getDust(3))
+            .fluidInputs(WerkstoffLoader.FormicAcid.getFluidOrGas(1_000))
+            .fluidOutputs(ThTMaterial.caesiumFormateDrillingFluid.getFluidOrGas(1_000))
+            .duration(20 * 5)
+            .eut(RECIPE_MV)
+            .addTo(UniversalChemical);
 
-        //天然气
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.NaturalGas.getGas(18000))
-                .eut(RECIPE_MV)
-                .duration(70)
-                .circuit(2)
-                .specialValue(1)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //原油
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.OilMedium.getFluid(18000))
-                .eut(RECIPE_HV)
-                .duration(20 * 5)
-                .circuit(3)
-                .specialValue(1)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //轻油
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.OilLight.getFluid(22000))
-                .eut(RECIPE_HV)
-                .duration(20 * 3)
-                .circuit(4)
-                .specialValue(1)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //重油
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.OilHeavy.getFluid(14000))
-                .eut(RECIPE_HV)
-                .duration(20 * 7)
-                .circuit(5)
-                .specialValue(1)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //极重油
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.OilExtraHeavy.getFluid(24000))
-                .eut(RECIPE_IV)
-                .duration(20 * 8)
-                .circuit(6)
-                .specialValue(1)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //盐水
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.SaltWater.getFluid(16000))
-                .eut(RECIPE_EV)
-                .duration(20 * 4)
-                .circuit(7)
-                .specialValue(2)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //蒸馏水
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(GTModHandler.getDistilledWater(24000))
-                .eut(RECIPE_HV)
-                .duration(20 * 4)
-                .circuit(8)
-                .specialValue(2)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //氯苯
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.Chlorobenzene.getFluid(20000))
-                .eut(RECIPE_EV)
-                .duration(20 * 8)
-                .circuit(9)
-                .specialValue(3)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //硫酸
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.SulfuricAcid.getFluid(18000))
-                .eut(RECIPE_EV)
-                .duration(20 * 10)
-                .circuit(10)
-                .specialValue(3)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //不明液体
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(FluidRegistry.getFluidStack("unknowwater", 12000))
-                .eut(RECIPE_LuV)
-                .duration(20 * 10)
-                .circuit(11)
-                .specialValue(5)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //熔融铁
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.Iron.getMolten(12000))
-                .eut(RECIPE_LuV)
-                .duration(20 * 16)
-                .circuit(12)
-                .specialValue(4)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //熔融铅
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(Materials.Lead.getMolten(14000))
-                .eut(RECIPE_LuV)
-                .duration(20 * 16)
-                .circuit(13)
-                .specialValue(4)
-                .addTo(ThTRecipeMap.DrillingRig);
-        //末影粘浆
-        GTValues.RA.stdBuilder()
-                .fluidOutputs(FluidRegistry.getFluidStack("endergoo", 12000))
-                .eut(RECIPE_EV)
-                .duration(20 * 8)
-                .circuit(14)
-                .specialValue(3)
-                .addTo(ThTRecipeMap.DrillingRig);
-
-        // 盐湖原卤
-        GTValues.RA.stdBuilder()
-            .fluidOutputs(ThTMaterial.chlorideBrine.getFluidOrGas(16000))
-            .eut(RECIPE_EV)
-            .duration(20 * 8)
-            .circuit(15)
-            .specialValue(2)
-            .addTo(ThTRecipeMap.DrillingRig);
-        GTValues.RA.stdBuilder()
-            .fluidOutputs(ThTMaterial.sulfateBrine.getFluidOrGas(12000))
-            .eut(RECIPE_EV)
-            .duration(20 * 8)
-            .circuit(16)
-            .specialValue(2)
-            .addTo(ThTRecipeMap.DrillingRig);
-        GTValues.RA.stdBuilder()
-            .fluidOutputs(ThTMaterial.carbonateBrine.getFluidOrGas(8000))
-            .eut(RECIPE_IV)
-            .duration(20 * 8)
-            .circuit(17)
-            .specialValue(3)
-            .addTo(ThTRecipeMap.DrillingRig);
+        // 钻井：电路、最低管道等级、产物、功率、耗时（刻）
+        registerDrilling(1, 1, Materials.Lava.getFluid(24_000), RECIPE_MV, 20 * 5);
+        registerDrilling(2, 1, Materials.NaturalGas.getGas(18_000), RECIPE_MV, 70);
+        registerDrilling(3, 1, Materials.OilMedium.getFluid(18_000), RECIPE_HV, 20 * 5);
+        registerDrilling(4, 1, Materials.OilLight.getFluid(22_000), RECIPE_HV, 20 * 3);
+        registerDrilling(5, 1, Materials.OilHeavy.getFluid(14_000), RECIPE_HV, 20 * 7);
+        registerDrilling(6, 1, Materials.OilExtraHeavy.getFluid(24_000), RECIPE_IV, 20 * 8);
+        registerDrilling(7, 2, Materials.SaltWater.getFluid(16_000), RECIPE_EV, 20 * 4);
+        registerDrilling(8, 2, GTModHandler.getDistilledWater(24_000), RECIPE_HV, 20 * 4);
+        registerDrilling(9, 3, Materials.Chlorobenzene.getFluid(20_000), RECIPE_EV, 20 * 8);
+        registerDrilling(10, 3, Materials.SulfuricAcid.getFluid(18_000), RECIPE_EV, 20 * 10);
+        registerDrilling(11, 5, FluidRegistry.getFluidStack("unknowwater", 12_000), RECIPE_LuV, 20 * 10);
+        registerDrilling(12, 4, Materials.Iron.getMolten(12_000), RECIPE_LuV, 20 * 16);
+        registerDrilling(13, 4, Materials.Lead.getMolten(12_000), RECIPE_LuV, 20 * 16);
+        registerDrilling(14, 3, FluidRegistry.getFluidStack("endergoo", 12_000), RECIPE_EV, 20 * 8);
+        registerDrilling(15, 2, ThTMaterial.chlorideBrine.getFluidOrGas(16_000), RECIPE_EV, 20 * 8);
+        registerDrilling(16, 2, ThTMaterial.sulfateBrine.getFluidOrGas(12_000), RECIPE_EV, 20 * 8);
+        registerDrilling(17, 3, ThTMaterial.carbonateBrine.getFluidOrGas(8_000), RECIPE_IV, 20 * 8);
 
         // ==================== 坩埚配方 ====================
 
