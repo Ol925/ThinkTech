@@ -33,5 +33,13 @@ public class ThTItemLoader {
         ThTList.BORON_NITRIDE_FILM_ROLL.set(new MachinePart("boronNitrideFilmRoll", "boron_nitride_film_roll"));
         ThTList.DRACONIUM_FILM_ROLL.set(new MachinePart("draconiumFilmRoll", "draconium_film_roll"));
         ThTList.OPTICAL_CAPACITOR_CORE.set(new MachinePart("opticalCapacitorCore", "optical_capacitor_core"));
+        ThTList.FESIB_RIBBON.set(new MachinePart("fesibRibbon", "fesib_ribbon"));
+        ThTList.FESIBCUNB_RIBBON.set(new MachinePart("fesibcunbRibbon", "fesibcunb_ribbon"));
+        ThTList.COFESIB_RIBBON.set(new MachinePart("cofesibRibbon", "cofesib_ribbon"));
+        ThTList.AMORPHOUS_CORE_BLANK.set(new MachinePart("amorphousCoreBlank", "amorphous_core_blank"));
+        ThTList.NANOCRYSTALLINE_CORE_BLANK.set(new MachinePart("nanocrystallineCoreBlank", "nanocrystalline_core_blank"));
+        ThTList.AMORPHOUS_CORE.set(new MachinePart("amorphousCore", "amorphous_core"));
+        ThTList.NANOCRYSTALLINE_CORE.set(new MachinePart("nanocrystallineCore", "nanocrystalline_core"));
+        ThTList.MAGNETIC_SHIELD.set(new MachinePart("magneticShield", "magnetic_shield"));
     }
 }

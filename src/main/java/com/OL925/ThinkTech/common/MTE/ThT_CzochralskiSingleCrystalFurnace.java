@@ -7,6 +7,7 @@ import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static gregtech.api.util.GTStructureUtility.ofFrame;
 import static net.minecraft.init.Blocks.hopper;
 import static net.minecraft.init.Blocks.stone_slab;
+import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 import com.OL925.ThinkTech.Tags;
@@ -256,7 +257,7 @@ public class ThT_CzochralskiSingleCrystalFurnace extends MTEExtendedPowerMultiBl
             .addInfo(translateToLocalFormatted("mte.CSCF.tooltips8"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips1"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(6, 8, 7, false)
             .addController("正面第二层中央")

@@ -5,6 +5,7 @@ import static com.OL925.ThinkTech.gui.ThTUITexture.PICTURE_Implosion_Generator;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.fluids.FluidRegistry;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.gui.modularui.GTUITextures;
@@ -75,6 +76,20 @@ public class ThTRecipeMap {
         .minInputs(3, 0)
         .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.R2R.vacuum"))
+        .build();
+
+    public static final RecipeMap<RecipeMapBackend> MeltSpinner = RecipeMapBuilder
+        .<RecipeMapBackend>of("tht.recipe.melt_spinner", properties -> new RecipeMapBackend(properties) {
+            // Allow filtered hatches to accept optional coolant even though only the melt is a recipe input.
+            @Override
+            public boolean containsInput(Fluid fluid) {
+                return fluid == FluidRegistry.getFluid("ic2coolant") || super.containsInput(fluid);
+            }
+        })
+        .maxIO(0, 1, 1, 0)
+        .minInputs(0, 1)
+        .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.MS.roller"))
         .build();
 
     public static final RecipeMap<RecipeMapBackend> FixedBedAdsorptionTower = RecipeMapBuilder

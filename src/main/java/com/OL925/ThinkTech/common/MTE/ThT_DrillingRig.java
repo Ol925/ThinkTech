@@ -491,7 +491,7 @@ public class ThT_DrillingRig extends MTEExtendedPowerMultiBlockBase<ThT_Drilling
                 .addInfo(translateToLocalFormatted("mte.DR.tooltips6"))
                 .addInfo(translateToLocalFormatted("mte.common.tooltips5"))
                 .addInfo(translateToLocalFormatted("mte.common.tooltips4"))
-                .addInfo("添加者：§4§nOL925 §r& §9瑶光")
+                .addInfo(translateToLocal("mte.common.author") + " §r& §9瑶光")
                 .addInfo("§d§l§o" + Tags.MODNAME)
                 .beginStructureBlock(9, 12, 7, false)
                 .addController("见结构预览")

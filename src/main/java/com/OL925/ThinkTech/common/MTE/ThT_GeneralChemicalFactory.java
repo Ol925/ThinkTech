@@ -54,6 +54,7 @@ import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static gregtech.api.util.GTStructureUtility.ofFrame;
 import static gregtech.api.util.GTUtility.validMTEList;
 import static net.minecraft.init.Blocks.*;
+import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 public class ThT_GeneralChemicalFactory extends MTEExtendedPowerMultiBlockBase<ThT_GeneralChemicalFactory>
@@ -448,7 +449,7 @@ public class ThT_GeneralChemicalFactory extends MTEExtendedPowerMultiBlockBase<T
             .addInfo(translateToLocalFormatted("mte.SAF.tooltips9"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips4"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(11, 13, 20, false)
             .addController("见结构预览")

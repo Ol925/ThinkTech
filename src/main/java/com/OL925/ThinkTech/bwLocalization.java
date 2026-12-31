@@ -20,7 +20,10 @@ public class bwLocalization {
             "bw.werkstoff.18137.name", "bw.werkstoff.18138.name",
             "bw.werkstoff.18139.name", "bw.werkstoff.18140.name",
             "bw.werkstoff.18142.name", "bw.werkstoff.18143.name", "bw.werkstoff.18144.name",
-            "bw.werkstoff.18145.name", "fluid.molten.polypropylene"};
+            "bw.werkstoff.18145.name", "fluid.molten.polypropylene",
+            "bw.werkstoff.18146.name", "fluid.molten.fesib",
+            "bw.werkstoff.18147.name", "fluid.molten.fesibcunb",
+            "bw.werkstoff.18148.name", "fluid.molten.cofesib"};
         String[] aenglish1 = new String[] { "item.2,4,6-trinitrotoluene.name", "item.2,4,6-trinitrotoluene.name",
             "item.leadAzide.name",
             "item.PETN.name","item.PETN.name",
@@ -34,7 +37,10 @@ public class bwLocalization {
             "Material.caesiumchloride", "Material.rubidiumchloride",
             "Material.caesiumsorbent", "Material.rubidiumsorbent",
             "Material.hexagonalboronnitride", "Material.titaniumdiboride", "Material.compositeceramic",
-            "Material.polypropylene", "fluid.molten.polypropylene"};
+            "Material.polypropylene", "fluid.molten.polypropylene",
+            "Material.fesib", "fluid.molten.fesib",
+            "Material.fesibcunb", "fluid.molten.fesibcunb",
+            "Material.cofesib", "fluid.molten.cofesib"};
         for (int i = 0; i < akey1.length; i++) {
             addStringLocalization(akey1[i], translateToLocalFormatted(aenglish1[i]));
         }

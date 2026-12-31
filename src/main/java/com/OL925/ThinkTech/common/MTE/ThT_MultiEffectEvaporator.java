@@ -208,7 +208,7 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips6"))
             .addInfo(translateToLocalFormatted("mte.MEE.tooltips7"))
-            .addInfo(translateToLocalFormatted("mte.MEE.author"))
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginVariableStructureBlock(7, 7, 9, 9, 13, 41, false)
             .addController(translateToLocal("mte.MEE.controller"))

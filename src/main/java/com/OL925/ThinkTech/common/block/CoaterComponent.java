@@ -1,10 +1,23 @@
 package com.OL925.ThinkTech.common.block;
 
 import static com.OL925.ThinkTech.common.block.CoaterComponent.Kind.*;
+import static com.OL925.ThinkTech.common.init.ThTBlockLoader.coaterCasings;
+import static com.OL925.ThinkTech.common.init.ThTBlockLoader.thtCasings0;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlocksTiered;
+import static com.gtnewhorizon.structurelib.structure.StructureUtility.withChannel;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+
+import net.minecraft.block.Block;
 import net.minecraft.util.StatCollector;
 
+import org.apache.commons.lang3.tuple.Pair;
+
 import com.OL925.ThinkTech.common.init.ThTList;
+import com.gtnewhorizon.structurelib.structure.IStructureElement;
 
 public enum CoaterComponent {
     // T1 retains its original block and metadata for existing machines.
@@ -14,15 +27,15 @@ public enum CoaterComponent {
 
     TURBOMOLECULAR(PUMP, 2, 90, 0, ThTList.turbomolecularPumpAssembly),
     INDUCTION(SOURCE, 2, 8, 1, ThTList.inductionEvaporationSource),
-    SILVER(COOLING, 2, 1.25, 2, ThTList.silverCoolingRoller),
+    SILVER(COOLING, 2, 2, 2, ThTList.silverCoolingRoller),
 
     CRYOGENIC(PUMP, 3, 80, 3, ThTList.cryogenicPumpAssembly),
     ELECTRON_BEAM(SOURCE, 3, 16, 4, ThTList.electronBeamEvaporationSource),
-    DIAMOND(COOLING, 3, 1.6, 5, ThTList.diamondCoolingRoller),
+    DIAMOND(COOLING, 3, 4, 5, ThTList.diamondCoolingRoller),
 
     ION_GETTER(PUMP, 4, 70, 6, ThTList.ionGetterPumpAssembly),
     MULTI_BEAM(SOURCE, 4, 32, 7, ThTList.multiBeamEvaporationSource),
-    MICROCHANNEL(COOLING, 4, 2, 8, ThTList.microchannelCoolingRoller);
+    MICROCHANNEL(COOLING, 4, 8, 8, ThTList.microchannelCoolingRoller);
 
     public enum Kind {
         PUMP("pump"), SOURCE("source"), COOLING("cooling");
@@ -61,6 +74,28 @@ public enum CoaterComponent {
     public static CoaterComponent fromMeta(boolean base, int meta) {
         CoaterComponent[] parts = base ? BASE : UPGRADES;
         return meta >= 0 && meta < parts.length ? parts[meta] : null;
+    }
+
+    public static <T> IStructureElement<T> component(Kind kind, BiConsumer<T, CoaterComponent> setter,
+        Function<T, CoaterComponent> getter) {
+        List<Pair<Block, Integer>> tiers = new ArrayList<>();
+        for (CoaterComponent part : values()) {
+            if (part.kind == kind) tiers.add(Pair.of(part.tier == 1 ? thtCasings0 : coaterCasings, part.meta));
+        }
+        return withChannel(kind.channel, ofBlocksTiered((block, meta) -> {
+            if (block != thtCasings0 && block != coaterCasings) return null;
+            CoaterComponent part = fromMeta(block == thtCasings0, meta);
+            return part != null && part.kind == kind ? part : null;
+        }, tiers, null, setter, getter));
+    }
+
+    public static double coolingSpeed(int tier) {
+        return switch (tier) {
+            case 2 -> SILVER.rating;
+            case 3 -> DIAMOND.rating;
+            case 4 -> MICROCHANNEL.rating;
+            default -> COPPER.rating;
+        };
     }
 
     public String description() {

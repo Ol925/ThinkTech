@@ -29,6 +29,7 @@ public class ThTBlockLoader {
         ThTList.chemicalEquipmentCasing.set(new ItemStack(thtCasings0, 1, ThTCasings0.CHEMICAL_CASING));
         ThTList.vacuumEquipmentCasing.set(new ItemStack(thtCasings0, 1, ThTCasings0.VACUUM_CASING));
         ThTList.webRoller.set(new ItemStack(thtCasings0, 1, ThTCasings0.WEB_ROLLER));
+        ThTList.slitNozzle.set(new ItemStack(thtCasings0, 1, ThTCasings0.SLIT_NOZZLE));
         for (CoaterComponent part : CoaterComponent.values()) {
             part.casing.set(new ItemStack(part.tier == 1 ? thtCasings0 : coaterCasings, 1, part.meta));
         }

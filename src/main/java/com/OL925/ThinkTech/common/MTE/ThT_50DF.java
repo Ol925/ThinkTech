@@ -452,6 +452,7 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
             .addInfo(translateToLocalFormatted("mte.50DF.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.50DF.tooltips6"))
             .addInfo(translateToLocalFormatted("mte.50DF.tooltips7"))
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(26, 11, 13, false)
             .addController("(23, 8, 5)")

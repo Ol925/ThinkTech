@@ -96,7 +96,7 @@ public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
             .addInfo(translateToLocal("mte.FBAT.tooltips5"))
             .addInfo(translateToLocal("mte.common.tooltips5"))
             .addInfo(translateToLocal("mte.common.tooltips4"))
-            .addInfo(translateToLocal("mte.FBAT.author"))
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginVariableStructureBlock(7, 7, 10, 38, 7, 7, false)
             .addController(translateToLocal("mte.FBAT.controller"))

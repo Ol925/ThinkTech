@@ -5,6 +5,7 @@ import static gregtech.api.enums.Textures.BlockIcons.*;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 
 import static net.minecraft.init.Blocks.stone_slab;
+import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 import com.OL925.ThinkTech.Tags;
@@ -255,7 +256,7 @@ public class ThT_Kiln extends MTESteamMultiBlockBase<ThT_Kiln> implements ISurvi
             .addInfo(translateToLocalFormatted("mte.kiln.tooltips3"))
             .addInfo(translateToLocalFormatted("mte.Kiln.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.Kiln.tooltips5"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(6, 5, 5, false)
             .addController("正面中央")
