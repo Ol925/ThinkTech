@@ -301,7 +301,7 @@ public class ThT_NobleGasEnrichmentSystem extends MTEExtendedPowerMultiBlockBase
             .addInfo(translateToLocalFormatted("mte.NGES.tt4"))
             .addInfo(translateToLocalFormatted("mte.NGES.tt5"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips5"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(7, 7, 7, false)
             .addController("见结构预览")

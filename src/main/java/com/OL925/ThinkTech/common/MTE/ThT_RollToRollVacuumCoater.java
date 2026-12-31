@@ -213,6 +213,7 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
             .addInfo(translateToLocal("mte.R2R.parallel"))
             .addInfo(translateToLocal("mte.R2R.cooling"))
             .addInfo(translateToLocal("mte.common.tooltips4"))
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(9, 5, 5, false)
             .addController(translateToLocal("mte.R2R.controller"))

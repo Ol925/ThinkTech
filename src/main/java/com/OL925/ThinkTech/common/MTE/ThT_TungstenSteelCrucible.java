@@ -4,6 +4,7 @@ import static com.gtnewhorizon.structurelib.structure.StructureUtility.*;
 import static gregtech.api.enums.HatchElement.*;
 import static gregtech.api.enums.Textures.BlockIcons.*;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
+import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 import com.OL925.ThinkTech.Tags;
@@ -108,7 +109,7 @@ public class ThT_TungstenSteelCrucible extends ThT_CrucibleBase<ThT_TungstenStee
             .addInfo(translateToLocalFormatted("mte.tungstenSteelCrucible.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.tungstenSteelCrucible.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.tungstenSteelCrucible.tooltips6"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(4, 4, 3, false)
             .addController("正面底层右侧")

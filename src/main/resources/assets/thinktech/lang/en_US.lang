@@ -95,6 +95,7 @@ mte.common.tooltips2=Production machine
 mte.common.tooltips3=Generator
 mte.common.tooltips4=§3Support Tec energy hatch
 mte.common.tooltips5=§bNo efficiency loss when overclocking
+mte.common.author=Added by: §4§nOL925
 
 mte.common.error.1=Pipe casing error
 
@@ -270,7 +271,6 @@ mte.FBAT.tooltips1=§eMight just beat my vacuum cleaner at home...
 mte.FBAT.tooltips3=§bEach bed adds §e%s §bparallels. Each extra bed saves §e%s%% §bof base power, up to 35%%.
 mte.FBAT.tooltips4=§bTier I–IV liquid distributors multiply parallels by §e1 / 2 / 4 / 8§b.
 mte.FBAT.tooltips5=§bDistributors also give §e1 / 1.5 / 2 / 3§b× processing speed.
-mte.FBAT.author=Added by: §4§nOL925
 mte.FBAT.controller=Front center of the base, second layer from bottom
 mte.FBAT.build=Stack size selects 1–8 beds. Channel distributor selects tier 1–4.
 mte.FBAT.casing=At least 110 Chemical Equipment Casings across the base and cap, excluding beds.
@@ -311,7 +311,6 @@ mte.MEE.tooltips4=§bSteam use at 1–5 effects: §e100%% / 52%% / 35%% / 27%% /
 mte.MEE.tooltips5=§bEach effect adds §e64 §bparallels. Tube tiers I–IV multiply this by §e1 / 2 / 4 / 8§b.
 mte.MEE.tooltips6=§bTubes also give §e1 / 1.5 / 2 / 3§b× speed without raising steam cost per recipe.
 mte.MEE.tooltips7=§3Pauses when steam runs out and resumes when the supply returns.
-mte.MEE.author=Added by: §4§nOL925
 mte.MEE.controller=Front center, third layer from bottom
 mte.MEE.build=Stack size selects 1–5 effects. Channel tube selects tier 1–4.
 mte.MEE.casing=Chemical Equipment Casings: at least 160 across both ends, plus 115 per effect.

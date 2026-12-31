@@ -826,7 +826,7 @@ public class ThT_ThermalDrill extends MTEEnhancedMultiBlockBase<ThT_ThermalDrill
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips4"))
             .addInfo(translateToLocalFormatted("mte.ThermalDrill.tooltips5"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips2"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(3, 2, 3, false)
             .addController("Front top")

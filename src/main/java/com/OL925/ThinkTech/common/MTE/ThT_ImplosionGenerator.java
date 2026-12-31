@@ -12,6 +12,7 @@ import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static gregtech.api.util.GTStructureUtility.ofFrame;
 import static gregtech.api.util.GTUtility.validMTEList;
 import static net.minecraft.init.Blocks.iron_bars;
+import static net.minecraft.util.StatCollector.translateToLocal;
 import static net.minecraft.util.StatCollector.translateToLocalFormatted;
 
 import com.OL925.ThinkTech.Tags;
@@ -284,7 +285,7 @@ import java.util.List;
             .addInfo(translateToLocalFormatted("mte.ImplosionGenerator.tooltips6"))
             .addInfo(translateToLocalFormatted("mte.ImplosionGenerator.tooltips7"))
             .addInfo(translateToLocalFormatted("mte.common.tooltips1"))
-            .addInfo("添加者：§4§nOL925")
+            .addInfo(translateToLocal("mte.common.author"))
             .addInfo("§d§l§o" + Tags.MODNAME)
             .beginStructureBlock(7, 5, 8, false)
             .addController("正面底部中央")

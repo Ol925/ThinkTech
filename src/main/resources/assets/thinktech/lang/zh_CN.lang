@@ -101,6 +101,7 @@ mte.common.tooltips2=生产机器
 mte.common.tooltips3=发电机
 mte.common.tooltips4=§3支持TecTech多A能源仓
 mte.common.tooltips5=§b超频时不会损失效率
+mte.common.author=添加者：§4§nOL925
 
 mte.common.error.1=管道方块放置错误
 
@@ -273,7 +274,6 @@ mte.FBAT.tooltips1=§e或许比我家的吸尘器给力...
 mte.FBAT.tooltips3=§b每段提供 §e%s §b基础并行，首段之后每段节省 §e%s%% §b基础功率，最多节省 35%%
 mte.FBAT.tooltips4=§bI～IV 级液体分布器提供 §e1 / 2 / 4 / 8 §b倍并行
 mte.FBAT.tooltips5=§b分布器同时提供 §e1 / 1.5 / 2 / 3 §b倍加工速度
-mte.FBAT.author=添加者：§4§nOL925
 mte.FBAT.controller=底座正面中央，从下往上第二格
 mte.FBAT.build=投影堆叠数选择 1～8 段，distributor 频道选择分布器等级（1～4）
 mte.FBAT.casing=底座与塔顶合计至少 110 个化工设备外壳，不含填料段
@@ -314,7 +314,6 @@ mte.MEE.tooltips4=§b一至五效的耗汽量分别为基础值的 §e100%% / 52
 mte.MEE.tooltips5=§b每效提供 §e64 §b并行，I～IV 级管束将并行提升至 §e1 / 2 / 4 / 8 §b倍
 mte.MEE.tooltips6=§b换热管束同时提供 §e1 / 1.5 / 2 / 3 §b倍加工速度，不增加单次耗汽量
 mte.MEE.tooltips7=§3断汽暂停，供汽恢复后继续加工
-mte.MEE.author=添加者：§4§nOL925
 mte.MEE.controller=正面中央，从下往上第三格
 mte.MEE.build=投影堆叠数选择 1～5 效，tube 频道选择管束等级（1～4）
 mte.MEE.casing=化工设备外壳：首尾合计至少 160 个，每效另需 115 个
