@@ -32,6 +32,14 @@ public enum ThTList {
     BORON_NITRIDE_FILM_ROLL,
     DRACONIUM_FILM_ROLL,
     OPTICAL_CAPACITOR_CORE,
+    FESIB_RIBBON,
+    FESIBCUNB_RIBBON,
+    COFESIB_RIBBON,
+    AMORPHOUS_CORE_BLANK,
+    NANOCRYSTALLINE_CORE_BLANK,
+    AMORPHOUS_CORE,
+    NANOCRYSTALLINE_CORE,
+    MAGNETIC_SHIELD,
 
     CHIPTIER1,
     CHIPTIER2,
@@ -67,6 +75,7 @@ public enum ThTList {
     ionGetterPumpAssembly,
     multiBeamEvaporationSource,
     microchannelCoolingRoller,
+    slitNozzle,
 
     // Machine
     ExplosiveGenerator,
@@ -86,6 +95,7 @@ public enum ThTList {
     MultiEffectEvaporator,
     FixedBedAdsorptionTower,
     RollToRollVacuumCoater,
+    MeltSpinner,
 
     TestItem;
 

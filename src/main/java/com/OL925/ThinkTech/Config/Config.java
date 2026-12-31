@@ -12,11 +12,15 @@ public class Config {
     public static int chlorideBrineWeight = 15;
     public static int sulfateBrineWeight = 7;
     public static int carbonateBrineWeight = 3;
+    public static boolean simpleMeltSpinner;
 
     public static void synchronizeConfiguration(File configFile) {
         Configuration configuration = new Configuration(configFile);
 
         greeting = configuration.getString("greeting", Configuration.CATEGORY_GENERAL, greeting, "How shall I greet?");
+
+        simpleMeltSpinner = configuration.getBoolean("simpleMeltSpinner", "client", false,
+            "Reduce melt spinner detail. Skip drive gears, moving reflections and coolant pulses.");
 
         enableBrineFields = configuration.getBoolean(
             "enableBrineFields",

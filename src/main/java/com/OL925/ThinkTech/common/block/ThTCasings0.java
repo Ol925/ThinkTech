@@ -23,7 +23,8 @@ public class ThTCasings0 extends BlockCasingsAbstract {
     public static final int COOLING_ROLLER = 7;
     public static final int EVAPORATION_SOURCE = 8;
     public static final int VACUUM_PUMP = 9;
-    private static final int VARIANT_COUNT = VACUUM_PUMP + 1;
+    public static final int SLIT_NOZZLE = 10;
+    private static final int VARIANT_COUNT = SLIT_NOZZLE + 1;
     private final IIcon[] icons = new IIcon[VARIANT_COUNT];
     private IIcon cylinderTopIcon;
 
@@ -52,6 +53,7 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         icons[COOLING_ROLLER] = reg.registerIcon("thinktech:copper_cooling_roller");
         icons[EVAPORATION_SOURCE] = reg.registerIcon("thinktech:resistive_evaporation_source");
         icons[VACUUM_PUMP] = reg.registerIcon("thinktech:diffusion_pump_assembly");
+        icons[SLIT_NOZZLE] = reg.registerIcon("thinktech:slit_nozzle");
     }
 
     @Override

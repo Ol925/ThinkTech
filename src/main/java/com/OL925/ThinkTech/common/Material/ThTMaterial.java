@@ -365,6 +365,18 @@ public class ThTMaterial implements Runnable {
 
     public static final Werkstoff polypropylene = createPolypropylene();
 
+    // The crucible supplies only the melt. Quenching determines the ribbon's microstructure.
+    public static final Werkstoff feSiB = melt(46, "FeSiB", "Fe13SiB2", 1500, new short[] { 221, 130, 62 });
+    public static final Werkstoff feSiBCuNb = melt(47, "FeSiBCuNb", "Fe47Si8B6CuNb2", 1550,
+        new short[] { 208, 167, 107 });
+    public static final Werkstoff coFeSiB = melt(48, "CoFeSiB", "Co11FeSi2B2", 1600, new short[] { 132, 153, 229 });
+
+    private static Werkstoff melt(int id, String name, String formula, int temperature, short[] color) {
+        return new Werkstoff(color, name, subscriptNumbers(formula), new Werkstoff.Stats().setMeltingPoint(temperature),
+            Werkstoff.Types.MATERIAL, new Werkstoff.GenerationFeatures().disable().addMolten(), OffsetID + id,
+            TextureSet.SET_METALLIC);
+    }
+
     private static Werkstoff createPolypropylene() {
         Werkstoff.Stats stats = new Werkstoff.Stats().setMeltingPoint(438);
         stats.setDurMod(0); // 塑料板材不生成工具配方。

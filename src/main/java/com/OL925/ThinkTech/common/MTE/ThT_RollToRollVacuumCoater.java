@@ -5,13 +5,10 @@ import static com.OL925.ThinkTech.common.block.CoaterComponent.Kind.PUMP;
 import static com.OL925.ThinkTech.common.block.CoaterComponent.Kind.SOURCE;
 import static com.OL925.ThinkTech.common.block.ThTCasings0.VACUUM_CASING;
 import static com.OL925.ThinkTech.common.block.ThTCasings0.WEB_ROLLER;
-import static com.OL925.ThinkTech.common.init.ThTBlockLoader.coaterCasings;
 import static com.OL925.ThinkTech.common.init.ThTBlockLoader.thtCasings0;
 import static com.OL925.ThinkTech.common.init.ThTBlockLoader.thtGlassCasings0;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlock;
-import static com.gtnewhorizon.structurelib.structure.StructureUtility.ofBlocksTiered;
 import static com.gtnewhorizon.structurelib.structure.StructureUtility.transpose;
-import static com.gtnewhorizon.structurelib.structure.StructureUtility.withChannel;
 import static gregtech.api.enums.HatchElement.Energy;
 import static gregtech.api.enums.HatchElement.ExoticEnergy;
 import static gregtech.api.enums.HatchElement.InputBus;
@@ -20,15 +17,12 @@ import static gregtech.api.enums.HatchElement.OutputBus;
 import static gregtech.api.util.GTStructureUtility.buildHatchAdder;
 import static net.minecraft.util.StatCollector.translateToLocal;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 
-import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
@@ -95,15 +89,8 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
 
     private static final class Definition {
         private static IStructureElement<ThT_RollToRollVacuumCoater> component(Kind kind) {
-            List<Pair<Block, Integer>> tiers = new ArrayList<>();
-            for (CoaterComponent part : CoaterComponent.values()) {
-                if (part.kind == kind) tiers.add(Pair.of(part.tier == 1 ? thtCasings0 : coaterCasings, part.meta));
-            }
-            return withChannel(kind.channel, ofBlocksTiered((block, meta) -> {
-                if (block != thtCasings0 && block != coaterCasings) return null;
-                CoaterComponent part = CoaterComponent.fromMeta(block == thtCasings0, meta);
-                return part != null && part.kind == kind ? part : null;
-            }, tiers, null, (machine, part) -> machine.components.put(kind, part), machine -> machine.components.get(kind)));
+            return CoaterComponent.component(kind, (machine, part) -> machine.components.put(kind, part),
+                machine -> machine.components.get(kind));
         }
 
         // Top to bottom, front row first. The web path must be clear, not skipped by the checker.
