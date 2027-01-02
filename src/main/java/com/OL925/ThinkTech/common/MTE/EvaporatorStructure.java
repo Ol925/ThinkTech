@@ -55,8 +55,8 @@ public abstract class EvaporatorStructure extends MTEEnhancedMultiBlockBase<ThT_
     private static final String FRAME_MARKER = "frame_marker";
     private static final int MAX_EFFECTS = 5;
     private static final int MIN_END_CASINGS = 160;
-    private static final int END_DEPTH = 3;
-    private static final int EFFECT_DEPTH = 7;
+    protected static final int END_DEPTH = 3;
+    protected static final int EFFECT_DEPTH = 7;
 
     protected int effectCount;
     protected HeatExchangerTier tubeTier;

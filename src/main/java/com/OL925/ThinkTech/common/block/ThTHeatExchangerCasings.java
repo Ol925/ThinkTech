@@ -4,11 +4,9 @@ import java.util.List;
 
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.StatCollector;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -50,14 +48,5 @@ public final class ThTHeatExchangerCasings extends BlockCasingsAbstract {
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> items) {
         for (HeatExchangerTier tier : TIERS) items.add(new ItemStack(item, 1, tier.meta));
-    }
-
-    @Override
-    public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
-        HeatExchangerTier tier = HeatExchangerTier.fromMeta(stack.getItemDamage());
-        if (tier != null) {
-            tooltip.add(StatCollector.translateToLocalFormatted(
-                "thinktech.tubeBundle.tooltip", tier.meta + 1, tier.speedMultiplier));
-        }
     }
 }

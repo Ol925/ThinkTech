@@ -26,6 +26,8 @@ public class ThTMachineLoader {
     public static ItemStack FixedBedAdsorptionTower;
     public static ItemStack RollToRollVacuumCoater;
     public static ItemStack MeltSpinner;
+    public static ItemStack MaskWriter;
+    public static ItemStack ProjectionStepper;
 
     public static void loadMachine() {
         ExplosiveGenerator = new ThT_ImplosionGenerator(
@@ -133,5 +135,13 @@ public class ThTMachineLoader {
         MeltSpinner = new ThT_MeltSpinner(27017, "NameMeltSpinner", translateToLocalFormatted("mte.MS"))
             .getStackForm(1);
         ThTList.MeltSpinner.set(MeltSpinner);
+
+        MaskWriter = new ThT_MaskWriter(27018, "NameMaskWriter", translateToLocalFormatted("mte.MaskWriter"))
+            .getStackForm(1);
+        ThTList.MaskWriter.set(MaskWriter);
+
+        ProjectionStepper = new ThT_ProjectionStepper(27019, "NameProjectionStepper", translateToLocalFormatted("mte.Stepper"))
+            .getStackForm(1);
+        ThTList.ProjectionStepper.set(ProjectionStepper);
     }
 }

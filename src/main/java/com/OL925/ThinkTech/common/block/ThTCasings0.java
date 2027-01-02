@@ -6,7 +6,6 @@ import gregtech.common.blocks.BlockCasingsAbstract;
 import gregtech.common.blocks.ItemCasings;
 import gregtech.common.blocks.MaterialCasings;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -24,9 +23,17 @@ public class ThTCasings0 extends BlockCasingsAbstract {
     public static final int EVAPORATION_SOURCE = 8;
     public static final int VACUUM_PUMP = 9;
     public static final int SLIT_NOZZLE = 10;
-    private static final int VARIANT_COUNT = SLIT_NOZZLE + 1;
+    public static final int VIBRATION_ISOLATION_MOUNT = 11;
+    public static final int PRECISION_STAGE_BASE = 12;
+    public static final int ELECTRON_GUN = 13;
+    public static final int BASIC_COLUMN = 14;
+    public static final int PRECISION_COLUMN = 15;
+    private static final int VARIANT_COUNT = PRECISION_COLUMN + 1;
     private final IIcon[] icons = new IIcon[VARIANT_COUNT];
     private IIcon cylinderTopIcon;
+    private IIcon isolationMountTopIcon;
+    private IIcon stageBaseTopIcon;
+    private IIcon gunApertureIcon;
 
     public ThTCasings0() {
         super(ItemCasings.class, "thinktech.thtCasings0", MaterialCasings.INSTANCE, VARIANT_COUNT);
@@ -54,6 +61,14 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         icons[EVAPORATION_SOURCE] = reg.registerIcon("thinktech:resistive_evaporation_source");
         icons[VACUUM_PUMP] = reg.registerIcon("thinktech:diffusion_pump_assembly");
         icons[SLIT_NOZZLE] = reg.registerIcon("thinktech:slit_nozzle");
+        icons[VIBRATION_ISOLATION_MOUNT] = reg.registerIcon("thinktech:stage_isolation_mount_side");
+        isolationMountTopIcon = reg.registerIcon("thinktech:stage_isolation_mount_top");
+        icons[PRECISION_STAGE_BASE] = reg.registerIcon("thinktech:stage_base_side");
+        stageBaseTopIcon = reg.registerIcon("thinktech:stage_base_top");
+        icons[ELECTRON_GUN] = reg.registerIcon("thinktech:mask_gun_side");
+        gunApertureIcon = reg.registerIcon("thinktech:mask_gun_aperture");
+        icons[BASIC_COLUMN] = reg.registerIcon("thinktech:mask_column_basic");
+        icons[PRECISION_COLUMN] = reg.registerIcon("thinktech:mask_column_precision");
     }
 
     @Override
@@ -61,6 +76,13 @@ public class ThTCasings0 extends BlockCasingsAbstract {
     public IIcon getIcon(int side, int meta) {
         int clamped = clampMeta(meta);
         if (clamped == 3 && (side == 0 || side == 1)) return cylinderTopIcon;
+        if (clamped == VIBRATION_ISOLATION_MOUNT && (side == 0 || side == 1)) return isolationMountTopIcon;
+        if (clamped == PRECISION_STAGE_BASE) {
+            if (side == 1) return stageBaseTopIcon;
+            if (side == 0) return icons[VACUUM_CASING];
+        }
+        if (clamped == ELECTRON_GUN && side == 0) return gunApertureIcon;
+        if (clamped >= ELECTRON_GUN && side < 2) return icons[VACUUM_CASING];
         return icons[clamped];
     }
 
@@ -69,12 +91,6 @@ public class ThTCasings0 extends BlockCasingsAbstract {
         for (int meta = 0; meta < VARIANT_COUNT; meta++) {
             list.add(new ItemStack(item, 1, meta));
         }
-    }
-
-    @Override
-    public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
-        CoaterComponent part = CoaterComponent.fromMeta(true, stack.getItemDamage());
-        if (part != null) tooltip.add(part.description());
     }
 
     @Override

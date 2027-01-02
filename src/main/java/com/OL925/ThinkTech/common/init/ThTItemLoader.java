@@ -41,5 +41,11 @@ public class ThTItemLoader {
         ThTList.AMORPHOUS_CORE.set(new MachinePart("amorphousCore", "amorphous_core"));
         ThTList.NANOCRYSTALLINE_CORE.set(new MachinePart("nanocrystallineCore", "nanocrystalline_core"));
         ThTList.MAGNETIC_SHIELD.set(new MachinePart("magneticShield", "magnetic_shield"));
+        ThTList.MASK_BLANK.set(new MachinePart("maskBlank", "mask_blank"));
+        for (MaskLayout layout : MaskLayout.values()) layout.registerItems();
+        ThTList.TRANSISTOR_DIE_STRIP.set(new MachinePart("transistorDieStrip", "transistor_die_strip"));
+        ThTList.DIODE_DIE_STRIP.set(new MachinePart("diodeDieStrip", "diode_die_strip"));
+        ThTList.TRANSISTOR_DIE_REEL.set(new MachinePart("transistorDieReel", "transistor_die_reel"));
+        ThTList.DIODE_DIE_REEL.set(new MachinePart("diodeDieReel", "diode_die_reel"));
     }
 }

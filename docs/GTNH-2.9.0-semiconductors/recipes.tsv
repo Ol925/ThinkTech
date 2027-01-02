@@ -1,0 +1,759 @@
+﻿类别	主产物标识	主产物英文名	配方表	输入物品（0 为保留）	输入流体（L）	输出物品	输出流体（L）	标称电压档	EU/t	基准刻数	洁净标记	备注
+01 衬底与晶棒	Circuit_Silicon_Ingot	Monocrystalline Silicon Boule	blastfurnace	32*Silicon Solar Grade (Poly SI) Dust|1*GalliumArsenideCrystalSmallPart|0*Programmed Circuit 2		1*Circuit_Silicon_Ingot		MV	120	9000	无标记	1784 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	2000*xenon	1*Circuit_Silicon_Ingot2		HV	480	4800	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	3200*krypton	1*Circuit_Silicon_Ingot2		HV	480	6000	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	4400*neon	1*Circuit_Silicon_Ingot2		HV	480	7200	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	5600*radon	1*Circuit_Silicon_Ingot2		HV	480	8400	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	6800*argon	1*Circuit_Silicon_Ingot2		HV	480	9600	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	800*oganesson	1*Circuit_Silicon_Ingot2		HV	480	3600	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	8000*helium	1*Circuit_Silicon_Ingot2		HV	480	10800	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	blastfurnace	64*Silicon Solar Grade (Poly SI) Dust|2*GalliumArsenideCrystalSmallPart|8*Phosphorus Dust|0*Programmed Circuit 3	8000*nitrogen	1*Circuit_Silicon_Ingot2		HV	480	12000	无标记	2484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	2000*xenon	1*Circuit_Silicon_Ingot3		EV	1920	6000	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	3200*krypton	1*Circuit_Silicon_Ingot3		EV	1920	7500	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	4400*neon	1*Circuit_Silicon_Ingot3		EV	1920	9000	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	5600*radon	1*Circuit_Silicon_Ingot3		EV	1920	10500	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	6800*argon	1*Circuit_Silicon_Ingot3		EV	1920	12000	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	800*oganesson	1*Circuit_Silicon_Ingot3		EV	1920	4500	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	8000*helium	1*Circuit_Silicon_Ingot3		EV	1920	13500	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|1*GalliumArsenideCrystal|1*Naquadah Ingot|0*Programmed Circuit 3	8000*nitrogen	1*Circuit_Silicon_Ingot3		EV	1920	15000	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	2000*xenon	1*Circuit_Silicon_Ingot3		IV	7680	400	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	3200*krypton	1*Circuit_Silicon_Ingot3		IV	7680	500	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	4400*neon	1*Circuit_Silicon_Ingot3		IV	7680	600	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	5600*radon	1*Circuit_Silicon_Ingot3		IV	7680	700	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	6800*argon	1*Circuit_Silicon_Ingot3		IV	7680	800	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	800*oganesson	1*Circuit_Silicon_Ingot3		IV	7680	300	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	8000*helium	1*Circuit_Silicon_Ingot3		IV	7680	900	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	blastfurnace	16*Block of Silicon Solar Grade (Poly SI)|3*Naquadahine Dust|1*GalliumArsenideCrystal	8000*nitrogen	1*Circuit_Silicon_Ingot3		IV	7680	1000	无标记	4484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	2000*xenon	1*Circuit_Silicon_Ingot4		IV	7680	7200	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	3200*krypton	1*Circuit_Silicon_Ingot4		IV	7680	9000	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	4400*neon	1*Circuit_Silicon_Ingot4		IV	7680	10800	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	5600*radon	1*Circuit_Silicon_Ingot4		IV	7680	12600	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	6800*argon	1*Circuit_Silicon_Ingot4		IV	7680	14400	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	800*oganesson	1*Circuit_Silicon_Ingot4		IV	7680	5400	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	8000*helium	1*Circuit_Silicon_Ingot4		IV	7680	16200	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	blastfurnace	32*Block of Silicon Solar Grade (Poly SI)|2*GalliumArsenideCrystal|2*Europium Ingot|0*Programmed Circuit 3	8000*nitrogen	1*Circuit_Silicon_Ingot4		IV	7680	18000	无标记	6484 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	11200*radon	1*Circuit_Silicon_Ingot5		LuV	30720	14699	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	13600*argon	1*Circuit_Silicon_Ingot5		LuV	30720	16800	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	1600*oganesson	1*Circuit_Silicon_Ingot5		LuV	30720	6300	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	16000*helium	1*Circuit_Silicon_Ingot5		LuV	30720	18900	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	16000*nitrogen	1*Circuit_Silicon_Ingot5		LuV	30720	21000	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	4000*xenon	1*Circuit_Silicon_Ingot5		LuV	30720	8400	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	6400*krypton	1*Circuit_Silicon_Ingot5		LuV	30720	10500	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	blastfurnace	64*Block of Silicon Solar Grade (Poly SI)|4*GalliumArsenideCrystal|4*Americium Ingot|0*Programmed Circuit 3	8800*neon	1*Circuit_Silicon_Ingot5		LuV	30720	12600	无标记	9000 K
+01 衬底与晶棒	Circuit_Silicon_Ingot6	Optically Enriched Crystalline Boule	laserengraver	1*Circuit_Silicon_Ingot5|0*Magneto Resonatic Lens|0*Fayalite Lens|0*Quite Certain Crystal Lens	16000*ic2uumatter	1*Circuit_Silicon_Ingot6		UEV	7864320	600	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer	Wafer	cuttingsaw	1*Circuit_Silicon_Ingot	28*ic2distilledwater	16*Circuit_Silicon_Wafer|4*Silicon Solar Grade (Poly SI) Dust		LV	30	800	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer	Wafer	cuttingsaw	1*Circuit_Silicon_Ingot	3*dimensionallyshiftedsuperfluid	16*Circuit_Silicon_Wafer|4*Silicon Solar Grade (Poly SI) Dust		LV	30	160	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer	Wafer	cuttingsaw	1*Circuit_Silicon_Ingot	37*water	16*Circuit_Silicon_Wafer|4*Silicon Solar Grade (Poly SI) Dust		LV	30	800	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer	Wafer	cuttingsaw	1*Circuit_Silicon_Ingot	9*lubricant	16*Circuit_Silicon_Wafer|4*Silicon Solar Grade (Poly SI) Dust		LV	30	400	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer2	Phosphorus doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot2	10*dimensionallyshiftedsuperfluid	32*Circuit_Silicon_Wafer2|8*Silicon Solar Grade (Poly SI) Dust		MV	120	320	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer2	Phosphorus doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot2	225*ic2distilledwater	32*Circuit_Silicon_Wafer2|8*Silicon Solar Grade (Poly SI) Dust		MV	120	1600	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer2	Phosphorus doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot2	300*water	32*Circuit_Silicon_Wafer2|8*Silicon Solar Grade (Poly SI) Dust		MV	120	1600	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer2	Phosphorus doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot2	75*lubricant	32*Circuit_Silicon_Wafer2|8*Silicon Solar Grade (Poly SI) Dust		MV	120	800	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer3	Naquadah doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot3	10*dimensionallyshiftedsuperfluid	64*Circuit_Silicon_Wafer3|16*Silicon Solar Grade (Poly SI) Dust		HV	480	640	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer3	Naquadah doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot3	100*grade1purifiedwater	64*Circuit_Silicon_Wafer3|16*Silicon Solar Grade (Poly SI) Dust		HV	480	1200	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer3	Naquadah doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot3	100*grade2purifiedwater	64*Circuit_Silicon_Wafer3|16*Silicon Solar Grade (Poly SI) Dust		HV	480	800	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer3	Naquadah doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot3	1000*water	64*Circuit_Silicon_Wafer3|16*Silicon Solar Grade (Poly SI) Dust		HV	480	3200	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer3	Naquadah doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot3	250*lubricant	64*Circuit_Silicon_Wafer3|16*Silicon Solar Grade (Poly SI) Dust		HV	480	1600	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer3	Naquadah doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot3	750*ic2distilledwater	64*Circuit_Silicon_Wafer3|16*Silicon Solar Grade (Poly SI) Dust		HV	480	3200	是	—
+01 衬底与晶棒	Circuit_Silicon_Wafer4	Europium doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot4	100*grade3purifiedwater	64*Circuit_Silicon_Wafer4|32*Circuit_Silicon_Wafer4|32*Silicon Solar Grade (Poly SI) Dust		EV	1920	2400	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer4	Europium doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot4	100*grade4purifiedwater	64*Circuit_Silicon_Wafer4|32*Circuit_Silicon_Wafer4|32*Silicon Solar Grade (Poly SI) Dust		EV	1920	1200	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer5	Americium doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot5	100*grade5purifiedwater	64*Circuit_Silicon_Wafer5|64*Circuit_Silicon_Wafer5|64*Silicon Solar Grade (Poly SI) Dust		IV	7680	3200	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer5	Americium doped Wafer	cuttingsaw	1*Circuit_Silicon_Ingot5	100*grade6purifiedwater	64*Circuit_Silicon_Wafer5|64*Circuit_Silicon_Wafer5|64*Silicon Solar Grade (Poly SI) Dust		IV	7680	1600	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer6	Photonically Prepared Wafer	cuttingsaw	1*Circuit_Silicon_Ingot6	1000*grade7purifiedwater	16*Circuit_Silicon_Wafer6		UEV	7864320	1000	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer6	Photonically Prepared Wafer	cuttingsaw	1*Circuit_Silicon_Ingot6	1000*grade8purifiedwater	24*Circuit_Silicon_Wafer6		UEV	7864320	500	无标记	—
+01 衬底与晶棒	Circuit_Silicon_Wafer8	Infinite Wafer	blastfurnace	1*Circuit_Silicon_Wafer7|4*Eternity Dust|4*Shirabon Dust	576*plasma.infinity	1*Circuit_Silicon_Wafer8		UXV	503316480	600	无标记	22000 K
+02 功率 IC	Circuit_Chip_APIC	Atto Power IC	laserengraver	1*Circuit_Wafer_APIC|0*Gravitational Lens	15*dimensionallyshiftedsuperfluid	2*Circuit_Chip_APIC		UIV	31457280	100	是	—
+02 功率 IC	Circuit_Chip_APIC	Atto Power IC	laserengraver	1*Circuit_Wafer_APIC|1*Energised Tesseract|0*Chromatic Lens	30*dimensionallyshiftedsuperfluid	1*Circuit_Chip_APIC|2*Seaweed Ash Dust		UIV	31457280	400	是	物品概率（万分）[10000, 6700]
+02 功率 IC	Circuit_Chip_FPIC	Femto Power IC	cuttingsaw	1*Circuit_Wafer_FPIC	10*dimensionallyshiftedsuperfluid	2*Circuit_Chip_FPIC		UEV	7864320	360	是	—
+02 功率 IC	Circuit_Chip_FPIC	Femto Power IC	cuttingsaw	1*Circuit_Wafer_FPIC	250*lubricant	2*Circuit_Chip_FPIC		UEV	7864320	900	是	—
+02 功率 IC	Circuit_Chip_HPIC	High Power IC	cuttingsaw	1*Circuit_Wafer_HPIC	10*dimensionallyshiftedsuperfluid	2*Circuit_Chip_HPIC		IV	7680	360	是	—
+02 功率 IC	Circuit_Chip_HPIC	High Power IC	cuttingsaw	1*Circuit_Wafer_HPIC	1000*water	2*Circuit_Chip_HPIC		IV	7680	1800	是	—
+02 功率 IC	Circuit_Chip_HPIC	High Power IC	cuttingsaw	1*Circuit_Wafer_HPIC	250*lubricant	2*Circuit_Chip_HPIC		IV	7680	900	是	—
+02 功率 IC	Circuit_Chip_HPIC	High Power IC	cuttingsaw	1*Circuit_Wafer_HPIC	750*ic2distilledwater	2*Circuit_Chip_HPIC		IV	7680	1800	是	—
+02 功率 IC	Circuit_Chip_LPIC	Low Power IC	cuttingsaw	1*Circuit_Wafer_LPIC	10*dimensionallyshiftedsuperfluid	4*Circuit_Chip_LPIC		HV	480	360	无标记	—
+02 功率 IC	Circuit_Chip_LPIC	Low Power IC	cuttingsaw	1*Circuit_Wafer_LPIC	1000*water	4*Circuit_Chip_LPIC		HV	480	1800	无标记	—
+02 功率 IC	Circuit_Chip_LPIC	Low Power IC	cuttingsaw	1*Circuit_Wafer_LPIC	250*lubricant	4*Circuit_Chip_LPIC		HV	480	900	无标记	—
+02 功率 IC	Circuit_Chip_LPIC	Low Power IC	cuttingsaw	1*Circuit_Wafer_LPIC	750*ic2distilledwater	4*Circuit_Chip_LPIC		HV	480	1800	无标记	—
+02 功率 IC	Circuit_Chip_NPIC	Nano Power IC	cuttingsaw	1*Circuit_Wafer_NPIC	10*dimensionallyshiftedsuperfluid	2*Circuit_Chip_NPIC		ZPM	122880	360	是	—
+02 功率 IC	Circuit_Chip_NPIC	Nano Power IC	cuttingsaw	1*Circuit_Wafer_NPIC	1000*water	2*Circuit_Chip_NPIC		ZPM	122880	1800	是	—
+02 功率 IC	Circuit_Chip_NPIC	Nano Power IC	cuttingsaw	1*Circuit_Wafer_NPIC	250*lubricant	2*Circuit_Chip_NPIC		ZPM	122880	900	是	—
+02 功率 IC	Circuit_Chip_NPIC	Nano Power IC	cuttingsaw	1*Circuit_Wafer_NPIC	750*ic2distilledwater	2*Circuit_Chip_NPIC		ZPM	122880	1800	是	—
+02 功率 IC	Circuit_Chip_PIC	Power IC	cuttingsaw	1*Circuit_Wafer_PIC	10*dimensionallyshiftedsuperfluid	4*Circuit_Chip_PIC		EV	1920	360	是	—
+02 功率 IC	Circuit_Chip_PIC	Power IC	cuttingsaw	1*Circuit_Wafer_PIC	1000*water	4*Circuit_Chip_PIC		EV	1920	1800	是	—
+02 功率 IC	Circuit_Chip_PIC	Power IC	cuttingsaw	1*Circuit_Wafer_PIC	250*lubricant	4*Circuit_Chip_PIC		EV	1920	900	是	—
+02 功率 IC	Circuit_Chip_PIC	Power IC	cuttingsaw	1*Circuit_Wafer_PIC	750*ic2distilledwater	4*Circuit_Chip_PIC		EV	1920	1800	是	—
+02 功率 IC	Circuit_Chip_PPIC	Piko Power IC	cuttingsaw	1*Circuit_Wafer_PPIC	10*dimensionallyshiftedsuperfluid	2*Circuit_Chip_PPIC		UV	491520	360	是	—
+02 功率 IC	Circuit_Chip_PPIC	Piko Power IC	cuttingsaw	1*Circuit_Wafer_PPIC	1000*water	2*Circuit_Chip_PPIC		UV	491520	1800	是	—
+02 功率 IC	Circuit_Chip_PPIC	Piko Power IC	cuttingsaw	1*Circuit_Wafer_PPIC	250*lubricant	2*Circuit_Chip_PPIC		UV	491520	900	是	—
+02 功率 IC	Circuit_Chip_PPIC	Piko Power IC	cuttingsaw	1*Circuit_Wafer_PPIC	750*ic2distilledwater	2*Circuit_Chip_PPIC		UV	491520	1800	是	—
+02 功率 IC	Circuit_Chip_QPIC	Quantum Power IC	cuttingsaw	1*Circuit_Wafer_QPIC	10*dimensionallyshiftedsuperfluid	2*Circuit_Chip_QPIC		UHV	1966080	360	是	—
+02 功率 IC	Circuit_Chip_QPIC	Quantum Power IC	cuttingsaw	1*Circuit_Wafer_QPIC	1000*water	2*Circuit_Chip_QPIC		UHV	1966080	1800	是	—
+02 功率 IC	Circuit_Chip_QPIC	Quantum Power IC	cuttingsaw	1*Circuit_Wafer_QPIC	250*lubricant	2*Circuit_Chip_QPIC		UHV	1966080	900	是	—
+02 功率 IC	Circuit_Chip_QPIC	Quantum Power IC	cuttingsaw	1*Circuit_Wafer_QPIC	750*ic2distilledwater	2*Circuit_Chip_QPIC		UHV	1966080	1800	是	—
+02 功率 IC	Circuit_Chip_UHPIC	Ultra High Power IC	cuttingsaw	1*Circuit_Wafer_UHPIC	10*dimensionallyshiftedsuperfluid	2*Circuit_Chip_UHPIC		LuV	30720	360	是	—
+02 功率 IC	Circuit_Chip_UHPIC	Ultra High Power IC	cuttingsaw	1*Circuit_Wafer_UHPIC	1000*water	2*Circuit_Chip_UHPIC		LuV	30720	1800	是	—
+02 功率 IC	Circuit_Chip_UHPIC	Ultra High Power IC	cuttingsaw	1*Circuit_Wafer_UHPIC	250*lubricant	2*Circuit_Chip_UHPIC		LuV	30720	900	是	—
+02 功率 IC	Circuit_Chip_UHPIC	Ultra High Power IC	cuttingsaw	1*Circuit_Wafer_UHPIC	750*ic2distilledwater	2*Circuit_Chip_UHPIC		LuV	30720	1800	是	—
+02 功率 IC	Circuit_Chip_ULPIC	Ultra Low Power IC	cuttingsaw	1*Circuit_Wafer_ULPIC	10*dimensionallyshiftedsuperfluid	6*Circuit_Chip_ULPIC		MV	120	360	无标记	—
+02 功率 IC	Circuit_Chip_ULPIC	Ultra Low Power IC	cuttingsaw	1*Circuit_Wafer_ULPIC	253*ic2distilledwater	6*Circuit_Chip_ULPIC		MV	120	1800	无标记	—
+02 功率 IC	Circuit_Chip_ULPIC	Ultra Low Power IC	cuttingsaw	1*Circuit_Wafer_ULPIC	337*water	6*Circuit_Chip_ULPIC		MV	120	1800	无标记	—
+02 功率 IC	Circuit_Chip_ULPIC	Ultra Low Power IC	cuttingsaw	1*Circuit_Wafer_ULPIC	84*lubricant	6*Circuit_Chip_ULPIC		MV	120	900	无标记	—
+02 功率 IC	Circuit_Chip_YPIC	Yocto Power IC	laserengraver	1*Circuit_Wafer_YPIC|0*Gravitational Lens	25*dimensionallyshiftedsuperfluid	2*Circuit_Chip_YPIC		UXV	503316480	100	是	—
+02 功率 IC	Circuit_Chip_ZPIC	Zepto Power IC	laserengraver	1*Circuit_Wafer_ZPIC|0*Gravitational Lens	20*dimensionallyshiftedsuperfluid	2*Circuit_Chip_ZPIC		UMV	125829120	100	是	—
+02 功率 IC	Circuit_Wafer_APIC	APIC Wafer	largechemicalreactor	1*Circuit_Wafer_Bioware|2*Tartarite Dust|1*Radox Polymer Pulp|1*TCetiE-Seaweed Extract	1000*dimensionallytranscendentresidue	1*Circuit_Wafer_APIC		UEV	7864320	1200	是	—
+02 功率 IC	Circuit_Wafer_FPIC	FPIC Wafer	chemicalreactor	1*Circuit_Wafer_QPIC|64*Iodine Dust	576*molten.infinitycatalyst	1*Circuit_Wafer_FPIC		UHV	1966080	1200	是	—
+02 功率 IC	Circuit_Wafer_FPIC	FPIC Wafer	largechemicalreactor	1*Circuit_Wafer_QPIC|64*Iodine Dust	576*molten.infinitycatalyst	1*Circuit_Wafer_FPIC		UHV	1966080	1200	无标记	—
+02 功率 IC	Circuit_Wafer_HPIC	HPIC Wafer	chemicalreactor	1*Circuit_Wafer_PIC|2*Indium Gallium Phosphide Dust	288*molten.vanadiumgallium	1*Circuit_Wafer_HPIC		IV	7680	1200	是	—
+02 功率 IC	Circuit_Wafer_HPIC	HPIC Wafer	largechemicalreactor	1*Circuit_Wafer_PIC|2*Indium Gallium Phosphide Dust	288*molten.vanadiumgallium	1*Circuit_Wafer_HPIC		IV	7680	1200	无标记	—
+02 功率 IC	Circuit_Wafer_LPIC	LPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer|0*Yellow Garnet Lens		1*Circuit_Wafer_LPIC		MV	120	800	无标记	—
+02 功率 IC	Circuit_Wafer_LPIC	LPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer2|0*Yellow Garnet Lens		4*Circuit_Wafer_LPIC		HV	480	600	是	—
+02 功率 IC	Circuit_Wafer_NPIC	NPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Ruby Lens	100*grade3purifiedwater	1*Circuit_Wafer_NPIC		LuV	30720	1800	是	—
+02 功率 IC	Circuit_Wafer_NPIC	NPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Ruby Lens	100*grade4purifiedwater	1*Circuit_Wafer_NPIC		LuV	30720	900	是	—
+02 功率 IC	Circuit_Wafer_NPIC	NPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Ruby Lens	100*grade5purifiedwater	4*Circuit_Wafer_NPIC		ZPM	122880	1500	是	—
+02 功率 IC	Circuit_Wafer_NPIC	NPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Ruby Lens	100*grade6purifiedwater	4*Circuit_Wafer_NPIC		ZPM	122880	750	是	—
+02 功率 IC	Circuit_Wafer_NPIC	NPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer6|0*Ruby Lens		32*Circuit_Wafer_NPIC		UV	491520	1200	是	—
+02 功率 IC	Circuit_Wafer_PIC	PIC Wafer	laserengraver	1*Circuit_Silicon_Wafer2|0*Sapphire Lens		1*Circuit_Wafer_PIC		HV	480	1200	是	—
+02 功率 IC	Circuit_Wafer_PIC	PIC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Sapphire Lens	100*grade1purifiedwater	4*Circuit_Wafer_PIC		EV	1920	600	是	—
+02 功率 IC	Circuit_Wafer_PIC	PIC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Sapphire Lens	100*grade2purifiedwater	4*Circuit_Wafer_PIC		EV	1920	400	是	—
+02 功率 IC	Circuit_Wafer_PIC	PIC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Sapphire Lens	100*ic2distilledwater	4*Circuit_Wafer_PIC		EV	1920	800	是	—
+02 功率 IC	Circuit_Wafer_PPIC	PPIC Wafer	chemicalreactor	1*Circuit_Wafer_NPIC|64*Indium Gallium Phosphide Dust	1440*molten.sunnarium	1*Circuit_Wafer_PPIC		ZPM	122880	1200	是	—
+02 功率 IC	Circuit_Wafer_PPIC	PPIC Wafer	largechemicalreactor	1*Circuit_Wafer_NPIC|64*Indium Gallium Phosphide Dust	1440*molten.sunnarium	1*Circuit_Wafer_PPIC		ZPM	122880	1200	无标记	—
+02 功率 IC	Circuit_Wafer_QPIC	QPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Sapphire Lens	100*grade5purifiedwater	1*Circuit_Wafer_QPIC		UV	491520	2400	是	—
+02 功率 IC	Circuit_Wafer_QPIC	QPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Sapphire Lens	100*grade6purifiedwater	1*Circuit_Wafer_QPIC		UV	491520	1200	是	—
+02 功率 IC	Circuit_Wafer_QPIC	QPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer6|0*Sapphire Lens		16*Circuit_Wafer_QPIC		UHV	1887440	2400	是	—
+02 功率 IC	Circuit_Wafer_UHPIC	UHPIC Wafer	chemicalreactor	1*Circuit_Wafer_HPIC|8*Indium Gallium Phosphide Dust	576*molten.naquadah	1*Circuit_Wafer_UHPIC		LuV	30720	1200	是	—
+02 功率 IC	Circuit_Wafer_UHPIC	UHPIC Wafer	largechemicalreactor	1*Circuit_Wafer_HPIC|8*Indium Gallium Phosphide Dust	576*molten.naquadah	1*Circuit_Wafer_UHPIC		LuV	30720	1200	无标记	—
+02 功率 IC	Circuit_Wafer_ULPIC	ULPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer|0*Emerald Lens		2*Circuit_Wafer_ULPIC		LV	30	600	无标记	—
+02 功率 IC	Circuit_Wafer_ULPIC	ULPIC Wafer	laserengraver	1*Circuit_Silicon_Wafer2|0*Emerald Lens		8*Circuit_Wafer_ULPIC		MV	120	600	无标记	—
+02 功率 IC	Circuit_Wafer_YPIC	YPIC Wafer	fluidsolidifier	1*Circuit_Silicon_Wafer8	1500*quarkgluonplasma	1*Circuit_Wafer_YPIC		MAX	2013265912	100	无标记	—
+02 功率 IC	Circuit_Wafer_ZPIC	ZPIC Wafer	beamcrafter	1*Circuit_Wafer_APIC|1*SpaceTime Dust	576*molten.creon|576*molten.mellion	1*Circuit_Wafer_ZPIC		UIV	31457280	40	无标记	两路各 20 个引力子
+03 逻辑与存储	Circuit_Chip_CPU	Central Processing Unit	cuttingsaw	1*Circuit_Wafer_CPU	10*dimensionallyshiftedsuperfluid	8*Circuit_Chip_CPU		MV	120	360	是	—
+03 逻辑与存储	Circuit_Chip_CPU	Central Processing Unit	cuttingsaw	1*Circuit_Wafer_CPU	253*ic2distilledwater	8*Circuit_Chip_CPU		MV	120	1800	是	—
+03 逻辑与存储	Circuit_Chip_CPU	Central Processing Unit	cuttingsaw	1*Circuit_Wafer_CPU	337*water	8*Circuit_Chip_CPU		MV	120	1800	是	—
+03 逻辑与存储	Circuit_Chip_CPU	Central Processing Unit	cuttingsaw	1*Circuit_Wafer_CPU	84*lubricant	8*Circuit_Chip_CPU		MV	120	900	是	—
+03 逻辑与存储	Circuit_Chip_ILC	Logic IC	cuttingsaw	1*Circuit_Wafer_ILC	10*dimensionallyshiftedsuperfluid	8*Circuit_Chip_ILC		MV	60	360	无标记	—
+03 逻辑与存储	Circuit_Chip_ILC	Logic IC	cuttingsaw	1*Circuit_Wafer_ILC	126*ic2distilledwater	8*Circuit_Chip_ILC		MV	60	1800	无标记	—
+03 逻辑与存储	Circuit_Chip_ILC	Logic IC	cuttingsaw	1*Circuit_Wafer_ILC	168*water	8*Circuit_Chip_ILC		MV	60	1800	无标记	—
+03 逻辑与存储	Circuit_Chip_ILC	Logic IC	cuttingsaw	1*Circuit_Wafer_ILC	42*lubricant	8*Circuit_Chip_ILC		MV	60	900	无标记	—
+03 逻辑与存储	Circuit_Chip_NAND	NAND Memory Chip	cuttingsaw	1*Circuit_Wafer_NAND	10*dimensionallyshiftedsuperfluid	32*Circuit_Chip_NAND		HV	192	360	是	—
+03 逻辑与存储	Circuit_Chip_NAND	NAND Memory Chip	cuttingsaw	1*Circuit_Wafer_NAND	135*lubricant	32*Circuit_Chip_NAND		HV	192	900	是	—
+03 逻辑与存储	Circuit_Chip_NAND	NAND Memory Chip	cuttingsaw	1*Circuit_Wafer_NAND	405*ic2distilledwater	32*Circuit_Chip_NAND		HV	192	1800	是	—
+03 逻辑与存储	Circuit_Chip_NAND	NAND Memory Chip	cuttingsaw	1*Circuit_Wafer_NAND	540*water	32*Circuit_Chip_NAND		HV	192	1800	是	—
+03 逻辑与存储	Circuit_Chip_NOR	NOR Memory Chip	cuttingsaw	1*Circuit_Wafer_NOR	10*dimensionallyshiftedsuperfluid	16*Circuit_Chip_NOR		HV	192	360	是	—
+03 逻辑与存储	Circuit_Chip_NOR	NOR Memory Chip	cuttingsaw	1*Circuit_Wafer_NOR	135*lubricant	16*Circuit_Chip_NOR		HV	192	900	是	—
+03 逻辑与存储	Circuit_Chip_NOR	NOR Memory Chip	cuttingsaw	1*Circuit_Wafer_NOR	405*ic2distilledwater	16*Circuit_Chip_NOR		HV	192	1800	是	—
+03 逻辑与存储	Circuit_Chip_NOR	NOR Memory Chip	cuttingsaw	1*Circuit_Wafer_NOR	540*water	16*Circuit_Chip_NOR		HV	192	1800	是	—
+03 逻辑与存储	Circuit_Chip_NanoCPU	Nanocomponent Central Processing Unit	cuttingsaw	1*Circuit_Wafer_NanoCPU	10*dimensionallyshiftedsuperfluid	8*Circuit_Chip_NanoCPU		HV	480	360	是	—
+03 逻辑与存储	Circuit_Chip_NanoCPU	Nanocomponent Central Processing Unit	cuttingsaw	1*Circuit_Wafer_NanoCPU	1000*water	8*Circuit_Chip_NanoCPU		HV	480	1800	是	—
+03 逻辑与存储	Circuit_Chip_NanoCPU	Nanocomponent Central Processing Unit	cuttingsaw	1*Circuit_Wafer_NanoCPU	250*lubricant	8*Circuit_Chip_NanoCPU		HV	480	900	是	—
+03 逻辑与存储	Circuit_Chip_NanoCPU	Nanocomponent Central Processing Unit	cuttingsaw	1*Circuit_Wafer_NanoCPU	750*ic2distilledwater	8*Circuit_Chip_NanoCPU		HV	480	1800	是	—
+03 逻辑与存储	Circuit_Chip_QuantumCPU	QBit Processing Unit	cuttingsaw	1*Circuit_Wafer_QuantumCPU	10*dimensionallyshiftedsuperfluid	4*Circuit_Chip_QuantumCPU		EV	1920	360	是	—
+03 逻辑与存储	Circuit_Chip_QuantumCPU	QBit Processing Unit	cuttingsaw	1*Circuit_Wafer_QuantumCPU	1000*water	4*Circuit_Chip_QuantumCPU		EV	1920	1800	是	—
+03 逻辑与存储	Circuit_Chip_QuantumCPU	QBit Processing Unit	cuttingsaw	1*Circuit_Wafer_QuantumCPU	250*lubricant	4*Circuit_Chip_QuantumCPU		EV	1920	900	是	—
+03 逻辑与存储	Circuit_Chip_QuantumCPU	QBit Processing Unit	cuttingsaw	1*Circuit_Wafer_QuantumCPU	750*ic2distilledwater	4*Circuit_Chip_QuantumCPU		EV	1920	1800	是	—
+03 逻辑与存储	Circuit_Chip_Ram	Random Access Memory Chip	cuttingsaw	1*Circuit_Wafer_Ram	10*dimensionallyshiftedsuperfluid	32*Circuit_Chip_Ram		MV	96	360	无标记	—
+03 逻辑与存储	Circuit_Chip_Ram	Random Access Memory Chip	cuttingsaw	1*Circuit_Wafer_Ram	202*ic2distilledwater	32*Circuit_Chip_Ram		MV	96	1800	无标记	—
+03 逻辑与存储	Circuit_Chip_Ram	Random Access Memory Chip	cuttingsaw	1*Circuit_Wafer_Ram	270*water	32*Circuit_Chip_Ram		MV	96	1800	无标记	—
+03 逻辑与存储	Circuit_Chip_Ram	Random Access Memory Chip	cuttingsaw	1*Circuit_Wafer_Ram	67*lubricant	32*Circuit_Chip_Ram		MV	96	900	无标记	—
+03 逻辑与存储	Circuit_Chip_Simple_SoC	Simple SoC	cuttingsaw	1*Circuit_Wafer_Simple_SoC	10*dimensionallyshiftedsuperfluid	6*Circuit_Chip_Simple_SoC		MV	60	360	无标记	—
+03 逻辑与存储	Circuit_Chip_Simple_SoC	Simple SoC	cuttingsaw	1*Circuit_Wafer_Simple_SoC	126*ic2distilledwater	6*Circuit_Chip_Simple_SoC		MV	60	1800	无标记	—
+03 逻辑与存储	Circuit_Chip_Simple_SoC	Simple SoC	cuttingsaw	1*Circuit_Wafer_Simple_SoC	168*water	6*Circuit_Chip_Simple_SoC		MV	60	1800	无标记	—
+03 逻辑与存储	Circuit_Chip_Simple_SoC	Simple SoC	cuttingsaw	1*Circuit_Wafer_Simple_SoC	42*lubricant	6*Circuit_Chip_Simple_SoC		MV	60	900	无标记	—
+03 逻辑与存储	Circuit_Chip_SoC	SoC	cuttingsaw	1*Circuit_Wafer_SoC	10*dimensionallyshiftedsuperfluid	6*Circuit_Chip_SoC		HV	480	360	是	—
+03 逻辑与存储	Circuit_Chip_SoC	SoC	cuttingsaw	1*Circuit_Wafer_SoC	1000*water	6*Circuit_Chip_SoC		HV	480	1800	是	—
+03 逻辑与存储	Circuit_Chip_SoC	SoC	cuttingsaw	1*Circuit_Wafer_SoC	250*lubricant	6*Circuit_Chip_SoC		HV	480	900	是	—
+03 逻辑与存储	Circuit_Chip_SoC	SoC	cuttingsaw	1*Circuit_Wafer_SoC	750*ic2distilledwater	6*Circuit_Chip_SoC		HV	480	1800	是	—
+03 逻辑与存储	Circuit_Chip_SoC2	ASoC	cuttingsaw	1*Circuit_Wafer_SoC2	10*dimensionallyshiftedsuperfluid	6*Circuit_Chip_SoC2		EV	960	360	是	—
+03 逻辑与存储	Circuit_Chip_SoC2	ASoC	cuttingsaw	1*Circuit_Wafer_SoC2	1000*water	6*Circuit_Chip_SoC2		EV	960	1800	是	—
+03 逻辑与存储	Circuit_Chip_SoC2	ASoC	cuttingsaw	1*Circuit_Wafer_SoC2	250*lubricant	6*Circuit_Chip_SoC2		EV	960	900	是	—
+03 逻辑与存储	Circuit_Chip_SoC2	ASoC	cuttingsaw	1*Circuit_Wafer_SoC2	750*ic2distilledwater	6*Circuit_Chip_SoC2		EV	960	1800	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer|0*Diamond Lens		1*Circuit_Wafer_CPU		MV	120	1200	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer2|0*Diamond Lens		4*Circuit_Wafer_CPU		HV	480	900	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Diamond Lens	100*grade1purifiedwater	8*Circuit_Wafer_CPU		EV	1920	450	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Diamond Lens	100*grade2purifiedwater	8*Circuit_Wafer_CPU		EV	1920	300	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Diamond Lens	100*ic2distilledwater	8*Circuit_Wafer_CPU		EV	1920	600	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Diamond Lens	100*grade3purifiedwater	16*Circuit_Wafer_CPU		IV	7680	300	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Diamond Lens	100*grade4purifiedwater	16*Circuit_Wafer_CPU		IV	7680	150	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Diamond Lens	100*grade5purifiedwater	32*Circuit_Wafer_CPU		LuV	30720	150	是	—
+03 逻辑与存储	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Diamond Lens	100*grade6purifiedwater	32*Circuit_Wafer_CPU		LuV	30720	75	是	—
+03 逻辑与存储	Circuit_Wafer_ILC	Logic IC (Wafer)	laserengraver	1*Circuit_Silicon_Wafer|0*Ruby Lens		1*Circuit_Wafer_ILC		MV	120	1200	无标记	—
+03 逻辑与存储	Circuit_Wafer_ILC	Logic IC (Wafer)	laserengraver	1*Circuit_Silicon_Wafer2|0*Ruby Lens		4*Circuit_Wafer_ILC		HV	480	900	是	—
+03 逻辑与存储	Circuit_Wafer_ILC	Logic IC (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Ruby Lens	100*grade1purifiedwater	8*Circuit_Wafer_ILC		EV	1920	450	是	—
+03 逻辑与存储	Circuit_Wafer_ILC	Logic IC (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Ruby Lens	100*grade2purifiedwater	8*Circuit_Wafer_ILC		EV	1920	300	是	—
+03 逻辑与存储	Circuit_Wafer_ILC	Logic IC (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Ruby Lens	100*ic2distilledwater	8*Circuit_Wafer_ILC		EV	1920	600	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer2|0*Enderpearl Lens		1*Circuit_Wafer_NAND		HV	480	900	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Enderpearl Lens	100*grade1purifiedwater	4*Circuit_Wafer_NAND		EV	1920	450	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Enderpearl Lens	100*grade2purifiedwater	4*Circuit_Wafer_NAND		EV	1920	300	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Enderpearl Lens	100*ic2distilledwater	4*Circuit_Wafer_NAND		EV	1920	600	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Enderpearl Lens	100*grade3purifiedwater	8*Circuit_Wafer_NAND		IV	7680	600	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Enderpearl Lens	100*grade4purifiedwater	8*Circuit_Wafer_NAND		IV	7680	300	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Enderpearl Lens	100*grade5purifiedwater	16*Circuit_Wafer_NAND		LuV	30720	600	是	—
+03 逻辑与存储	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Enderpearl Lens	100*grade6purifiedwater	16*Circuit_Wafer_NAND		LuV	30720	300	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer2|0*Endereye Lens		1*Circuit_Wafer_NOR		HV	480	900	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Endereye Lens	100*grade1purifiedwater	4*Circuit_Wafer_NOR		EV	1920	450	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Endereye Lens	100*grade2purifiedwater	4*Circuit_Wafer_NOR		EV	1920	300	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Endereye Lens	100*ic2distilledwater	4*Circuit_Wafer_NOR		EV	1920	600	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Endereye Lens	100*grade3purifiedwater	8*Circuit_Wafer_NOR		IV	7680	600	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Endereye Lens	100*grade4purifiedwater	8*Circuit_Wafer_NOR		IV	7680	300	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Endereye Lens	100*grade5purifiedwater	16*Circuit_Wafer_NOR		LuV	30720	600	是	—
+03 逻辑与存储	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Endereye Lens	100*grade6purifiedwater	16*Circuit_Wafer_NOR		LuV	30720	300	是	—
+03 逻辑与存储	Circuit_Wafer_NanoCPU	NanoCPU Wafer	chemicalreactor	1*Circuit_Wafer_CPU|16*Raw Carbon Fibre	576*molten.glowstone	1*Circuit_Wafer_NanoCPU		EV	1920	1200	是	—
+03 逻辑与存储	Circuit_Wafer_NanoCPU	NanoCPU Wafer	largechemicalreactor	1*Circuit_Wafer_CPU|16*Raw Carbon Fibre	576*molten.glowstone	1*Circuit_Wafer_NanoCPU		EV	1920	1200	无标记	—
+03 逻辑与存储	Circuit_Wafer_QuantumCPU	QBit Wafer	chemicalreactor	1*Circuit_Wafer_NanoCPU|1*Indium Gallium Phosphide Dust	50*radon	1*Circuit_Wafer_QuantumCPU		EV	1920	1200	是	—
+03 逻辑与存储	Circuit_Wafer_QuantumCPU	QBit Wafer	chemicalreactor	1*Circuit_Wafer_NanoCPU|2*Quantum Eye	288*molten.galliumarsenide	1*Circuit_Wafer_QuantumCPU		EV	1920	900	是	—
+03 逻辑与存储	Circuit_Wafer_QuantumCPU	QBit Wafer	largechemicalreactor	1*Circuit_Wafer_NanoCPU|1*Indium Gallium Phosphide Dust	50*radon	1*Circuit_Wafer_QuantumCPU		EV	1920	1200	无标记	—
+03 逻辑与存储	Circuit_Wafer_QuantumCPU	QBit Wafer	largechemicalreactor	1*Circuit_Wafer_NanoCPU|2*Quantum Eye	288*molten.galliumarsenide	1*Circuit_Wafer_QuantumCPU		EV	1920	900	无标记	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer|0*Green Sapphire Lens		1*Circuit_Wafer_Ram		MV	120	1200	无标记	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer2|0*Green Sapphire Lens		4*Circuit_Wafer_Ram		HV	480	900	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Green Sapphire Lens	100*grade1purifiedwater	8*Circuit_Wafer_Ram		EV	1920	450	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Green Sapphire Lens	100*grade2purifiedwater	8*Circuit_Wafer_Ram		EV	1920	300	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer3|0*Green Sapphire Lens	100*ic2distilledwater	8*Circuit_Wafer_Ram		EV	1920	600	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Green Sapphire Lens	100*grade3purifiedwater	16*Circuit_Wafer_Ram		IV	7680	300	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer4|0*Green Sapphire Lens	100*grade4purifiedwater	16*Circuit_Wafer_Ram		IV	7680	150	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Green Sapphire Lens	100*grade5purifiedwater	32*Circuit_Wafer_Ram		LuV	30720	150	是	—
+03 逻辑与存储	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	laserengraver	1*Circuit_Silicon_Wafer5|0*Green Sapphire Lens	100*grade6purifiedwater	32*Circuit_Wafer_Ram		LuV	30720	75	是	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer|0*Topaz Lens		1*Circuit_Wafer_Simple_SoC		MV	60	300	无标记	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer2|0*Topaz Lens		4*Circuit_Wafer_Simple_SoC		HV	240	300	无标记	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Topaz Lens	100*grade1purifiedwater	16*Circuit_Wafer_Simple_SoC		EV	960	225	无标记	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Topaz Lens	100*grade2purifiedwater	16*Circuit_Wafer_Simple_SoC		EV	960	150	无标记	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Topaz Lens	100*ic2distilledwater	16*Circuit_Wafer_Simple_SoC		EV	960	300	无标记	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Topaz Lens	100*grade3purifiedwater	64*Circuit_Wafer_Simple_SoC		IV	3840	300	无标记	—
+03 逻辑与存储	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Topaz Lens	100*grade4purifiedwater	64*Circuit_Wafer_Simple_SoC		IV	3840	150	无标记	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Yellow Garnet Lens	100*grade1purifiedwater	1*Circuit_Wafer_SoC		EV	1920	675	是	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Yellow Garnet Lens	100*grade2purifiedwater	1*Circuit_Wafer_SoC		EV	1920	450	是	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Yellow Garnet Lens	100*ic2distilledwater	1*Circuit_Wafer_SoC		EV	1920	900	是	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Yellow Garnet Lens	100*grade3purifiedwater	4*Circuit_Wafer_SoC		IV	7680	600	是	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Yellow Garnet Lens	100*grade4purifiedwater	4*Circuit_Wafer_SoC		IV	7680	300	是	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Yellow Garnet Lens	100*grade5purifiedwater	8*Circuit_Wafer_SoC		LuV	30720	300	是	—
+03 逻辑与存储	Circuit_Wafer_SoC	SoC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Yellow Garnet Lens	100*grade6purifiedwater	8*Circuit_Wafer_SoC		LuV	30720	150	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Emerald Lens	100*grade1purifiedwater	1*Circuit_Wafer_SoC2		EV	1920	1350	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Emerald Lens	100*grade2purifiedwater	1*Circuit_Wafer_SoC2		EV	1920	900	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer3|0*Emerald Lens	100*ic2distilledwater	1*Circuit_Wafer_SoC2		EV	1920	1800	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Emerald Lens	100*grade3purifiedwater	2*Circuit_Wafer_SoC2		IV	7680	1500	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer4|0*Emerald Lens	100*grade4purifiedwater	2*Circuit_Wafer_SoC2		IV	7680	750	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Emerald Lens	100*grade5purifiedwater	4*Circuit_Wafer_SoC2		LuV	30720	1200	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer5|0*Emerald Lens	100*grade6purifiedwater	4*Circuit_Wafer_SoC2		LuV	30720	600	是	—
+03 逻辑与存储	Circuit_Wafer_SoC2	ASoC Wafer	laserengraver	1*Circuit_Silicon_Wafer6|0*Emerald Lens		32*Circuit_Wafer_SoC2		ZPM	122880	900	是	—
+04 贴片元件	Circuit_Parts_CapacitorASMD	Advanced SMD Capacitor	assembler	4*Thin Polybenzimidazole Sheet|2*HSS-S Foil|4*Tungstensteel Bolt|0*Programmed Circuit 6	576*molten.polybenzimidazole	64*Circuit_Parts_CapacitorASMD		EV	1920	300	无标记	—
+04 贴片元件	Circuit_Parts_CapacitorSMD	SMD Capacitor	assembler	2*Thin Silicone Rubber Sheet|2*Aluminium Foil|0*Programmed Circuit 3	144*molten.plastic	16*Circuit_Parts_CapacitorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_CapacitorSMD	SMD Capacitor	assembler	2*Thin Silicone Rubber Sheet|2*Tantalum Foil|0*Programmed Circuit 3	144*molten.plastic	32*Circuit_Parts_CapacitorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_CapacitorSMD	SMD Capacitor	assembler	4*Thin Polyvinyl Chloride Sheet|2*Aluminium Foil|0*Programmed Circuit 3	144*molten.plastic	24*Circuit_Parts_CapacitorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_CapacitorSMD	SMD Capacitor	assembler	4*Thin Polyvinyl Chloride Sheet|2*Tantalum Foil|0*Programmed Circuit 3	144*molten.plastic	48*Circuit_Parts_CapacitorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_CapacitorXSMD	Optical SMD Capacitor	assembler	4*Draconium Foil|2*Cinobite A243 Foil|1*Superconductor Base ZPM Foil|1*1x Superconductor LuV Wire|0*Programmed Circuit 9	144*xenoxene	32*Circuit_Parts_CapacitorXSMD		ZPM	122880	160	无标记	—
+04 贴片元件	Circuit_Parts_DiodeASMD	Advanced SMD Diode	assembler	1*Indium Gallium Phosphide Dust|16*Fine Niobium-Titanium Wire|4*Tungstensteel Bolt|0*Programmed Circuit 6	576*molten.polybenzimidazole	64*Circuit_Parts_DiodeASMD		EV	1920	300	无标记	—
+04 贴片元件	Circuit_Parts_DiodeSMD	SMD Diode	assembler	16*Fine Platinum Wire|1*Gallium Arsenide Dust|0*Programmed Circuit 3	576*molten.plastic	64*Circuit_Parts_DiodeSMD		HV	480	600	无标记	—
+04 贴片元件	Circuit_Parts_DiodeXSMD	Optical SMD Diode	assembler	4*Tritanium Foil|2*Lafium Compound Foil|1*Superconductor Base ZPM Foil|1*1x Superconductor LuV Wire|0*Programmed Circuit 9	144*xenoxene	64*Circuit_Parts_DiodeXSMD		ZPM	122880	160	无标记	—
+04 贴片元件	Circuit_Parts_InductorASMD	Advanced SMD Inductor	assembler	1*Samarium Ring|32*Fine HSS-E Wire|4*Tungstensteel Bolt|0*Programmed Circuit 6	576*molten.polybenzimidazole	64*Circuit_Parts_InductorASMD		EV	1920	160	无标记	—
+04 贴片元件	Circuit_Parts_InductorSMD	SMD Inductor	assembler	1*Neodymium Ring|8*Fine Conductive Iron Wire|0*Programmed Circuit 3	36*molten.plastic	24*Circuit_Parts_InductorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_InductorSMD	SMD Inductor	assembler	1*Neodymium Ring|8*Fine Iridium Wire|0*Programmed Circuit 3	36*molten.plastic	64*Circuit_Parts_InductorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_InductorSMD	SMD Inductor	assembler	1*Neodymium Ring|8*Fine Platinum Wire|0*Programmed Circuit 3	36*molten.plastic	32*Circuit_Parts_InductorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_InductorSMD	SMD Inductor	assembler	1*Neodymium Ring|8*Fine Tantalum Wire|0*Programmed Circuit 3	36*molten.plastic	48*Circuit_Parts_InductorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_InductorXSMD	Optical SMD Inductor	assembler	4*Hikarium Foil|1*Artherium-Sn Foil|1*1x Superconductor LuV Wire|0*Programmed Circuit 9	144*xenoxene	32*Circuit_Parts_InductorXSMD		ZPM	122880	160	无标记	—
+04 贴片元件	Circuit_Parts_ResistorASMD	Advanced SMD Resistor	assembler	2*Graphene Dust|16*Fine Platinum Wire|4*Tungstensteel Bolt|0*Programmed Circuit 6	576*molten.polybenzimidazole	64*Circuit_Parts_ResistorASMD		EV	1920	300	无标记	—
+04 贴片元件	Circuit_Parts_ResistorSMD	SMD Resistor	assembler	1*Carbon Dust|4*Fine Electrum Wire|0*Programmed Circuit 3	288*molten.plastic	16*Circuit_Parts_ResistorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_ResistorSMD	SMD Resistor	assembler	1*Carbon Dust|4*Fine Tantalum Wire|0*Programmed Circuit 3	288*molten.plastic	32*Circuit_Parts_ResistorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_ResistorXSMD	Optical SMD Resistor	assembler	1*Netherite Foil|4*Pikyonium 64B Foil|2*Superconductor Base ZPM Foil|2*1x Superconductor LuV Wire|0*Programmed Circuit 9	288*xenoxene	64*Circuit_Parts_ResistorXSMD		ZPM	122880	320	无标记	—
+04 贴片元件	Circuit_Parts_TransistorASMD	Advanced SMD Transistor	assembler	2*Vanadium-Gallium Foil|16*Fine HSS-G Wire|4*Tungstensteel Bolt|0*Programmed Circuit 6	576*molten.polybenzimidazole	64*Circuit_Parts_TransistorASMD		EV	1920	300	无标记	—
+04 贴片元件	Circuit_Parts_TransistorSMD	SMD Transistor	assembler	1*Gallium Foil|8*Fine Annealed Copper Wire|0*Programmed Circuit 3	288*molten.plastic	16*Circuit_Parts_TransistorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_TransistorSMD	SMD Transistor	assembler	1*Gallium Foil|8*Fine Tantalum Wire|0*Programmed Circuit 3	288*molten.plastic	32*Circuit_Parts_TransistorSMD		HV	480	160	无标记	—
+04 贴片元件	Circuit_Parts_TransistorXSMD	Optical SMD Transistor	assembler	4*Black Plutonium Foil|2*Arceus Alloy 2B Foil|1*Superconductor Base ZPM Foil|1*1x Superconductor LuV Wire|0*Programmed Circuit 9	144*xenoxene	32*Circuit_Parts_TransistorXSMD		ZPM	122880	160	无标记	—
+05 特殊路线	Advanced Wafer	Advanced Wafer	laserengraver	1*Circuit_Silicon_Wafer2|0*Reinforced Glass Lens		1*Advanced Wafer		HV	480	200	无标记	—
+05 特殊路线	Basic Wafer	Basic Wafer	laserengraver	1*Circuit_Silicon_Wafer|0*Reinforced Glass Lens		1*Basic Wafer		HV	240	200	无标记	—
+05 特殊路线	Circuit_Chip_Biocell	Biocells	chemicalreactor	32*Circuit_Chip_Stemcell|4*Cosmic Neutronium Dust	2000*biohmediumsterilized	32*Circuit_Chip_Biocell		UV	491520	1200	无标记	—
+05 特殊路线	Circuit_Chip_Biocell	Biocells	largechemicalreactor	32*Circuit_Chip_Stemcell|4*Cosmic Neutronium Dust	2000*biohmediumsterilized	32*Circuit_Chip_Biocell		UV	491520	1200	无标记	—
+05 特殊路线	Circuit_Chip_CrystalCPU	Crystal Processing Unit	laserengraver	1*Circuit_Parts_Crystal_Chip_Elite|0*Emerald Lens		1*Circuit_Chip_CrystalCPU		LuV	10000	600	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	1*Circuit_Chip_CrystalCPU|0*Sapphire Lens		1*Circuit_Chip_CrystalSoC		ZPM	40000	600	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	0*BArTiMaEuSNeK Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	0*Emerald Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	0*Hedenbergite Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	0*Terra Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC	Crystal SoC	laserengraver	0*Tiberium Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	laserengraver	1*Circuit_Chip_CrystalSoC|0*Emerald Lens		1*Circuit_Chip_CrystalSoC2		ZPM	80000	1200	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	laserengraver	0*Aqua Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC2		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	laserengraver	0*Blue Topaz Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC2		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	laserengraver	0*Opal Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC2		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	laserengraver	0*Sapphire Lens|1*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		16*Circuit_Chip_CrystalSoC2		UV	160000	800	是	—
+05 特殊路线	Circuit_Chip_Optical	Raw Exposed Optical Chip	hammer	1*Circuit_Silicon_Wafer7	100*grade7purifiedwater	8*Circuit_Chip_Optical		UEV	7864320	200	无标记	上游 W7 需整合包可选模组，详见报告
+05 特殊路线	Circuit_Chip_Optical	Raw Exposed Optical Chip	hammer	1*Circuit_Silicon_Wafer7	100*grade8purifiedwater	12*Circuit_Chip_Optical		UEV	7864320	100	无标记	上游 W7 需整合包可选模组，详见报告
+05 特殊路线	Circuit_Chip_Stemcell	Stemcells	chemicalreactor	2*Osmiridium Dust	1000*growthmediumsterilized	64*Circuit_Chip_Stemcell	1000*bacterialsludge	LuV	30720	600	无标记	—
+05 特殊路线	Circuit_Chip_Stemcell	Stemcells	largechemicalreactor	2*Osmiridium Dust	1000*growthmediumsterilized	64*Circuit_Chip_Stemcell	1000*bacterialsludge	LuV	30720	600	无标记	—
+05 特殊路线	Circuit_Parts_Chip_Bioware	Living Bio Chip	cuttingsaw	1*Circuit_Wafer_Bioware	8000*ic2uumatter	16*Circuit_Parts_Chip_Bioware|16*Circuit_Chip_Biocell		UEV	7864320	300	无标记	—
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	100*oganesson	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	270	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	1000*helium	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	810	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	1000*nitrogen	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	900	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	250*xenon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	360	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	400*krypton	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	450	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	550*neon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	540	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	700*radon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	630	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Emerald Plate	850*argon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	720	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	100*oganesson	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	270	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	1000*helium	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	810	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	1000*nitrogen	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	900	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	250*xenon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	360	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	400*krypton	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	450	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	550*neon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	540	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	700*radon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	630	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Elite	Engraved Crystal Chip	blastfurnace	1*Circuit_Parts_RawCrystalChip|1*Olivine Plate	850*argon	1*Circuit_Parts_Crystal_Chip_Elite		HV	480	720	无标记	5000 K
+05 特殊路线	Circuit_Parts_Crystal_Chip_Master	Engraved Lapotron Chip	laserengraver	1*Lapotron Crystal|0*Sapphire Lens		3*Circuit_Parts_Crystal_Chip_Master		HV	480	900	是	—
+05 特殊路线	Circuit_Parts_Crystal_Chip_Wetware	Living Crystal Chip	laserengraver	0*Diamond Lens|1*Circuit_Chip_CrystalSoC2	50*biohmediumsterilized	1*Circuit_Parts_Crystal_Chip_Wetware		UV	160000	1200	是	—
+05 特殊路线	Circuit_Parts_RawCrystalChip	Raw Crystal Chip	autoclave	1*Exquisite Emerald	16*molten.europium	1*Circuit_Parts_RawCrystalChip		HV	320	12000	是	另有低重力标记。物品概率（万分）[1000]
+05 特殊路线	Circuit_Parts_RawCrystalChip	Raw Crystal Chip	autoclave	1*Exquisite Olivine	16*molten.europium	1*Circuit_Parts_RawCrystalChip		HV	320	12000	是	另有低重力标记。物品概率（万分）[1000]
+05 特殊路线	Circuit_Parts_RawCrystalChip	Raw Crystal Chip	autoclave	1*Circuit_Parts_RawCrystalParts	16*molten.europium	1*Circuit_Parts_RawCrystalChip		HV	480	12000	无标记	—
+05 特殊路线	Circuit_Parts_RawCrystalChip	Raw Crystal Chip	autoclave	1*Circuit_Parts_RawCrystalParts	250*bacterialsludge	1*Circuit_Parts_RawCrystalChip		HV	480	12000	无标记	物品概率（万分）[6000]
+05 特殊路线	Circuit_Parts_RawCrystalParts	Raw Crystal Chip Parts	hammer	1*Circuit_Parts_RawCrystalChip		9*Circuit_Parts_RawCrystalParts		HV	480	100	无标记	—
+05 特殊路线	Circuit_Wafer_Bioware	Living Bio Wafer	autoclave	1*Circuit_Silicon_Wafer6|1*Hypogen Dust	8000*biohmediumsterilized	1*Circuit_Wafer_Bioware		UHV	1966080	300	无标记	—
+05 特殊路线	Optical_Cpu_Containment_Housing	Optical CPU Containment Housing	press	1*Circuit_Board_Optical|1*Botmium Foil|1*Nickel-Zinc Ferrite Foil|1*Naquadah Alloy Foil|1*Vibrant Alloy Foil|8*Bedrockium Bolt		1*Optical_Cpu_Containment_Housing		UEV	7864320	100	无标记	—
+05 特殊路线	Optically_Perfected_CPU	Optically Perfected CPU	spaceAssembler	1*Circuit_Chip_Optical|1*Optical_Cpu_Containment_Housing|4*Infinity Catalyst Screw|4*Cosmic Neutronium Screw|4*Fine Draconium Wire|1*Optical Fiber Cable|4*Atomic Separation Catalyst Screw|4*Precious Metals Alloy Screw	288*molten.mutatedlivingsolder	1*Optically_Perfected_CPU		UHV	1966080	400	无标记	另有太空组装模块等级要求
+05 特殊路线	Optically_Perfected_CPU	Optically Perfected CPU	spaceAssembler	4*Circuit_Chip_Optical|4*Optical_Cpu_Containment_Housing|8*Superconductor Base UHV Screw|8*Attuned Tengam Screw|8*Fine Awakened Draconium Wire|4*Optical Fiber Cable|8*Precious Metals Alloy Screw|8*Enriched Naquadah Alloy Screw	576*molten.mutatedlivingsolder	4*Optically_Perfected_CPU		UEV	7864320	400	无标记	另有太空组装模块等级要求
+05 特殊路线	Optically_Perfected_CPU	Optically Perfected CPU	spaceAssembler	16*Circuit_Chip_Optical|16*Optical_Cpu_Containment_Housing|16*Celestial Tungsten Screw|16*SpaceTime Screw|16*Fine Tritanium Wire|16*Optical Fiber Cable|16*Enriched Naquadah Alloy Screw|16*Shirabon Screw	1152*molten.mutatedlivingsolder	16*Optically_Perfected_CPU		UIV	31457280	400	无标记	另有太空组装模块等级要求
+05 特殊路线	Pico Wafer	Pico Wafer	largechemicalreactor	1*Raw Pico Wafer|2*Mysterious Crystal Dust|0*Tiny Pile of Infinity Catalyst Dust|1*TCetiE-Seaweed Extract	144*molten.neutronium	1*Pico Wafer		UHV	1887437	3000	无标记	—
+05 特殊路线	Raw Pico Wafer	Raw Pico Wafer	laserengraver	1*Circuit_Wafer_SoC2|0*Nether Star Lens		1*Raw Pico Wafer		UV	471860	6000	是	—
+05 特殊路线	Raw Pico Wafer	Raw Pico Wafer	laserengraver	1*Circuit_Silicon_Wafer6|0*Nether Star Lens		16*Raw Pico Wafer		UHV	1887440	6000	是	—
+05 特殊路线	Wafer Tier 3	Wafer Tier 3	laserengraver	1*Circuit_Silicon_Wafer3|0*Reinforced Glass Lens	100*grade1purifiedwater	1*Wafer Tier 3		EV	960	150	无标记	—
+05 特殊路线	Wafer Tier 3	Wafer Tier 3	laserengraver	1*Circuit_Silicon_Wafer3|0*Reinforced Glass Lens	100*grade2purifiedwater	1*Wafer Tier 3		EV	960	100	无标记	—
+05 特殊路线	Wafer Tier 3	Wafer Tier 3	laserengraver	1*Circuit_Silicon_Wafer3|0*Reinforced Glass Lens	100*ic2distilledwater	1*Wafer Tier 3		EV	960	200	无标记	—
+06 束线掩模	Mask (Advanced Crystal Chip)	Mask (Advanced Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Olivine Lens	32000*grade6purifiedwater	1*Mask (Advanced Crystal Chip)		ZPM	80000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced Crystal Chip)	Mask (Advanced Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Olivine Lens	32000*grade7purifiedwater	1*Mask (Advanced Crystal Chip)		ZPM	80000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced Crystal Chip)	Mask (Advanced Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Olivine Lens	32000*grade8purifiedwater	1*Mask (Advanced Crystal Chip)		ZPM	80000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*BArTiMaEuSNeK Lens	32000*grade4purifiedwater	1*Mask (Advanced SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*BArTiMaEuSNeK Lens	32000*grade5purifiedwater	1*Mask (Advanced SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade4purifiedwater	1*Mask (Advanced SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade5purifiedwater	1*Mask (Advanced SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Emerald Lens	32000*grade4purifiedwater	1*Mask (Advanced SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Emerald Lens	32000*grade5purifiedwater	1*Mask (Advanced SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Hedenbergite Lens	32000*grade4purifiedwater	1*Mask (Advanced SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Hedenbergite Lens	32000*grade5purifiedwater	1*Mask (Advanced SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Terra Lens	32000*grade4purifiedwater	1*Mask (Advanced SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Terra Lens	32000*grade5purifiedwater	1*Mask (Advanced SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Tiberium Lens	32000*grade4purifiedwater	1*Mask (Advanced SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Advanced SoC)	Mask (Advanced SoC)	laserengraver	1*Mask (T2 Blank)|0*Tiberium Lens	32000*grade5purifiedwater	1*Mask (Advanced SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Cubic Zirconia Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Cubic Zirconia Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Diamond Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Diamond Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Dilithium Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Dilithium Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Forsterite Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Forsterite Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Glass Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Glass Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Ordo Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Ordo Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Salt Lens	32000*grade4purifiedwater	1*Mask (Central Processing Unit)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Central Processing Unit)	Mask (Central Processing Unit)	laserengraver	1*Mask (T2 Blank)|0*Salt Lens	32000*grade5purifiedwater	1*Mask (Central Processing Unit)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*BArTiMaEuSNeK Lens	32000*grade6purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*BArTiMaEuSNeK Lens	32000*grade7purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*BArTiMaEuSNeK Lens	32000*grade8purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade6purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade7purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade8purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Emerald Lens	32000*grade6purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Emerald Lens	32000*grade7purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Emerald Lens	32000*grade8purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Hedenbergite Lens	32000*grade6purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Hedenbergite Lens	32000*grade7purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Hedenbergite Lens	32000*grade8purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Terra Lens	32000*grade6purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Terra Lens	32000*grade7purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Terra Lens	32000*grade8purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Tiberium Lens	32000*grade6purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Tiberium Lens	32000*grade7purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal Central Processing Unit)	Mask (Crystal Central Processing Unit)	laserengraver	1*Mask (Crystal)|0*Tiberium Lens	32000*grade8purifiedwater	1*Mask (Crystal Central Processing Unit)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Aqua Lens	32000*grade6purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Aqua Lens	32000*grade7purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Aqua Lens	32000*grade8purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Blue Topaz Lens	32000*grade6purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Blue Topaz Lens	32000*grade7purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Blue Topaz Lens	32000*grade8purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Opal Lens	32000*grade6purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Opal Lens	32000*grade7purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Opal Lens	32000*grade8purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Sapphire Lens	32000*grade6purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Sapphire Lens	32000*grade7purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal SoC)	Mask (Crystal SoC)	laserengraver	1*Mask (Crystal)|0*Sapphire Lens	32000*grade8purifiedwater	1*Mask (Crystal SoC)		ZPM	40000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Crystal)	Mask (Crystal)	blastfurnace	4*Etched Mask|2*Glass Pane|2*Lithium Hydroxide Dust|4*Epoxid Pulp	2000*hydrogen	1*Mask (Crystal)		ZPM	122880	4800	无标记	4200 K
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Chromo-Alumino-Povondraite Lens	32000*grade6purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Chromo-Alumino-Povondraite Lens	32000*grade7purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Chromo-Alumino-Povondraite Lens	32000*grade8purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Green Sapphire Lens	32000*grade6purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Green Sapphire Lens	32000*grade7purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Green Sapphire Lens	32000*grade8purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Methane Clathrate Lens	32000*grade6purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Methane Clathrate Lens	32000*grade7purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Methane Clathrate Lens	32000*grade8purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Vanadio-Oxy-Dravite Lens	32000*grade6purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Vanadio-Oxy-Dravite Lens	32000*grade7purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Engraved Lapotron Chip)	Mask (Engraved Lapotron Chip)	laserengraver	1*Mask (Crystal)|0*Vanadio-Oxy-Dravite Lens	32000*grade8purifiedwater	1*Mask (Engraved Lapotron Chip)		LuV	10000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (FPIC)	Mask (FPIC)	laserengraver	1*Mask (Prepared Quantum Power IC)|0*Tanzanite Lens		1*Mask (FPIC)		UHV	1966080	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (High Power IC)	Mask (High Power IC)	laserengraver	1*Mask (Prepared Power IC)|0*Aqua Lens		1*Mask (High Power IC)		IV	7680	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (High Power IC)	Mask (High Power IC)	laserengraver	1*Mask (Prepared Power IC)|0*Blue Topaz Lens		1*Mask (High Power IC)		IV	7680	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (High Power IC)	Mask (High Power IC)	laserengraver	1*Mask (Prepared Power IC)|0*Opal Lens		1*Mask (High Power IC)		IV	7680	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (High Power IC)	Mask (High Power IC)	laserengraver	1*Mask (Prepared Power IC)|0*Sapphire Lens		1*Mask (High Power IC)		IV	7680	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Cubic Zirconia Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Cubic Zirconia Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Cubic Zirconia Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Diamond Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Diamond Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Diamond Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Dilithium Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Dilithium Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Dilithium Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Forsterite Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Forsterite Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Forsterite Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Glass Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Glass Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Glass Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Ordo Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Ordo Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Ordo Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Salt Lens	11250*biohmediumsterilized|32000*grade6purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Salt Lens	11250*biohmediumsterilized|32000*grade7purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Living Crystal Chip)	Mask (Living Crystal Chip)	laserengraver	1*Mask (Crystal)|0*Salt Lens	11250*biohmediumsterilized|32000*grade8purifiedwater	1*Mask (Living Crystal Chip)		UV	160000	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Fluorspar Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Fluorspar Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Fluorspar Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Ignis Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Ignis Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Ignis Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Jasper Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Jasper Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Jasper Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Lanthanum Hexaboride Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Lanthanum Hexaboride Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Lanthanum Hexaboride Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Orundum Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Orundum Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Orundum Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Red Garnet Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Red Garnet Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Red Garnet Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Red Zircon Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Red Zircon Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Red Zircon Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Ruby Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Ruby Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Ruby Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Spinel Lens	32000*grade1purifiedwater	1*Mask (Logic IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Spinel Lens	32000*grade2purifiedwater	1*Mask (Logic IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Logic IC)	Mask (Logic IC)	laserengraver	1*Mask (T1 Blank)|0*Spinel Lens	32000*grade3purifiedwater	1*Mask (Logic IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Aer Lens	32000*grade1purifiedwater	1*Mask (Low Power IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Aer Lens	32000*grade2purifiedwater	1*Mask (Low Power IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Aer Lens	32000*grade3purifiedwater	1*Mask (Low Power IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Bismutite Lens	32000*grade1purifiedwater	1*Mask (Low Power IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Bismutite Lens	32000*grade2purifiedwater	1*Mask (Low Power IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Bismutite Lens	32000*grade3purifiedwater	1*Mask (Low Power IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Prasiolite Lens	32000*grade1purifiedwater	1*Mask (Low Power IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Prasiolite Lens	32000*grade2purifiedwater	1*Mask (Low Power IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Prasiolite Lens	32000*grade3purifiedwater	1*Mask (Low Power IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Yellow Garnet Lens	32000*grade1purifiedwater	1*Mask (Low Power IC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Yellow Garnet Lens	32000*grade2purifiedwater	1*Mask (Low Power IC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Low Power IC)	Mask (Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Yellow Garnet Lens	32000*grade3purifiedwater	1*Mask (Low Power IC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NAND)	Mask (NAND)	laserengraver	1*Mask (T2 Blank)|0*Enderpearl Lens	32000*grade4purifiedwater	1*Mask (NAND)		HV	480	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NAND)	Mask (NAND)	laserengraver	1*Mask (T2 Blank)|0*Enderpearl Lens	32000*grade5purifiedwater	1*Mask (NAND)		HV	480	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NOR)	Mask (NOR)	laserengraver	1*Mask (T2 Blank)|0*Endereye Lens	32000*grade4purifiedwater	1*Mask (NOR)		HV	480	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NOR)	Mask (NOR)	laserengraver	1*Mask (T2 Blank)|0*Endereye Lens	32000*grade5purifiedwater	1*Mask (NOR)		HV	480	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Fluorspar Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Fluorspar Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Ignis Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Ignis Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Jasper Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Jasper Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Lanthanum Hexaboride Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Lanthanum Hexaboride Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Orundum Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Orundum Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Red Garnet Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Red Garnet Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Red Zircon Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Red Zircon Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Ruby Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Ruby Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Spinel Lens	32000*grade4purifiedwater	1*Mask (Nano Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Nano Power IC)	Mask (Nano Power IC)	laserengraver	1*Mask (T2 Blank)|0*Spinel Lens	32000*grade5purifiedwater	1*Mask (Nano Power IC)		LuV	30720	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Cubic Zirconia Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Diamond Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Dilithium Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Forsterite Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Glass Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Ordo Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (NanoCPU)	Mask (NanoCPU)	laserengraver	1*Mask (Prepared Central Processing Unit)|0*Salt Lens		1*Mask (NanoCPU)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Fluorspar Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Ignis Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Jasper Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Lanthanum Hexaboride Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Orundum Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Red Garnet Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Red Zircon Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Ruby Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (PPIC)	Mask (PPIC)	laserengraver	1*Mask (Prepared Nano Power IC)|0*Spinel Lens		1*Mask (PPIC)		ZPM	122880	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Aqua Lens	32000*grade4purifiedwater	1*Mask (Power IC)		HV	480	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Aqua Lens	32000*grade5purifiedwater	1*Mask (Power IC)		HV	480	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Blue Topaz Lens	32000*grade4purifiedwater	1*Mask (Power IC)		HV	480	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Blue Topaz Lens	32000*grade5purifiedwater	1*Mask (Power IC)		HV	480	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Opal Lens	32000*grade4purifiedwater	1*Mask (Power IC)		HV	480	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Opal Lens	32000*grade5purifiedwater	1*Mask (Power IC)		HV	480	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Sapphire Lens	32000*grade4purifiedwater	1*Mask (Power IC)		HV	480	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Power IC)	Mask (Power IC)	laserengraver	1*Mask (T2 Blank)|0*Sapphire Lens	32000*grade5purifiedwater	1*Mask (Power IC)		HV	480	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Prepared Central Processing Unit)	Mask (Prepared Central Processing Unit)	chemicalreactor	1*Mask (Central Processing Unit)|16*Raw Carbon Fibre	576*molten.glowstone	1*Mask (Prepared Central Processing Unit)		EV	1920	1200	是	—
+06 束线掩模	Mask (Prepared Central Processing Unit)	Mask (Prepared Central Processing Unit)	largechemicalreactor	1*Mask (Central Processing Unit)|16*Raw Carbon Fibre	576*molten.glowstone	1*Mask (Prepared Central Processing Unit)		EV	1920	1200	无标记	—
+06 束线掩模	Mask (Prepared High Power IC)	Mask (Prepared High Power IC)	chemicalreactor	1*Mask (High Power IC)|8*Indium Gallium Phosphide Dust	576*molten.naquadah	1*Mask (Prepared High Power IC)		LuV	30720	1200	是	—
+06 束线掩模	Mask (Prepared High Power IC)	Mask (Prepared High Power IC)	largechemicalreactor	1*Mask (High Power IC)|8*Indium Gallium Phosphide Dust	576*molten.naquadah	1*Mask (Prepared High Power IC)		LuV	30720	1200	无标记	—
+06 束线掩模	Mask (Prepared Nano Power IC)	Mask (Prepared Nano Power IC)	chemicalreactor	1*Mask (Nano Power IC)|64*Indium Gallium Phosphide Dust	1440*molten.sunnarium	1*Mask (Prepared Nano Power IC)		ZPM	122880	1200	是	—
+06 束线掩模	Mask (Prepared Nano Power IC)	Mask (Prepared Nano Power IC)	largechemicalreactor	1*Mask (Nano Power IC)|64*Indium Gallium Phosphide Dust	1440*molten.sunnarium	1*Mask (Prepared Nano Power IC)		ZPM	122880	1200	无标记	—
+06 束线掩模	Mask (Prepared NanoCPU)	Mask (Prepared NanoCPU)	chemicalreactor	1*Mask (NanoCPU)|1*Indium Gallium Phosphide Dust	50*radon	1*Mask (Prepared NanoCPU)		EV	1920	1200	是	—
+06 束线掩模	Mask (Prepared NanoCPU)	Mask (Prepared NanoCPU)	chemicalreactor	1*Mask (NanoCPU)|2*Quantum Eye	288*molten.galliumarsenide	1*Mask (Prepared NanoCPU)		EV	1920	900	是	—
+06 束线掩模	Mask (Prepared NanoCPU)	Mask (Prepared NanoCPU)	largechemicalreactor	1*Mask (NanoCPU)|1*Indium Gallium Phosphide Dust	50*radon	1*Mask (Prepared NanoCPU)		EV	1920	1200	无标记	—
+06 束线掩模	Mask (Prepared NanoCPU)	Mask (Prepared NanoCPU)	largechemicalreactor	1*Mask (NanoCPU)|2*Quantum Eye	288*molten.galliumarsenide	1*Mask (Prepared NanoCPU)		EV	1920	900	无标记	—
+06 束线掩模	Mask (Prepared Power IC)	Mask (Prepared Power IC)	chemicalreactor	1*Mask (Power IC)|2*Indium Gallium Phosphide Dust	288*molten.vanadiumgallium	1*Mask (Prepared Power IC)		IV	7680	1200	是	—
+06 束线掩模	Mask (Prepared Power IC)	Mask (Prepared Power IC)	largechemicalreactor	1*Mask (Power IC)|2*Indium Gallium Phosphide Dust	288*molten.vanadiumgallium	1*Mask (Prepared Power IC)		IV	7680	1200	无标记	—
+06 束线掩模	Mask (Prepared Quantum Power IC)	Mask (Prepared Quantum Power IC)	chemicalreactor	1*Mask (QPIC)|64*Iodine Dust	576*molten.infinitycatalyst	1*Mask (Prepared Quantum Power IC)		UHV	1966080	1200	是	—
+06 束线掩模	Mask (Prepared Quantum Power IC)	Mask (Prepared Quantum Power IC)	largechemicalreactor	1*Mask (QPIC)|64*Iodine Dust	576*molten.infinitycatalyst	1*Mask (Prepared Quantum Power IC)		UHV	1966080	1200	无标记	—
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Cubic Zirconia Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Diamond Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Dilithium Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Forsterite Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Glass Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Ordo Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QBit)	Mask (QBit)	laserengraver	1*Mask (Prepared NanoCPU)|0*Salt Lens		1*Mask (QBit)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Aqua Lens	32000*grade6purifiedwater	1*Mask (QPIC)		UV	491520	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Aqua Lens	32000*grade7purifiedwater	1*Mask (QPIC)		UV	491520	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Aqua Lens	32000*grade8purifiedwater	1*Mask (QPIC)		UV	491520	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Blue Topaz Lens	32000*grade6purifiedwater	1*Mask (QPIC)		UV	491520	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Blue Topaz Lens	32000*grade7purifiedwater	1*Mask (QPIC)		UV	491520	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Blue Topaz Lens	32000*grade8purifiedwater	1*Mask (QPIC)		UV	491520	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Opal Lens	32000*grade6purifiedwater	1*Mask (QPIC)		UV	491520	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Opal Lens	32000*grade7purifiedwater	1*Mask (QPIC)		UV	491520	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Opal Lens	32000*grade8purifiedwater	1*Mask (QPIC)		UV	491520	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Sapphire Lens	32000*grade6purifiedwater	1*Mask (QPIC)		UV	491520	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Sapphire Lens	32000*grade7purifiedwater	1*Mask (QPIC)		UV	491520	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (QPIC)	Mask (QPIC)	laserengraver	1*Mask (T3 Blank)|0*Sapphire Lens	32000*grade8purifiedwater	1*Mask (QPIC)		UV	491520	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Chromo-Alumino-Povondraite Lens	32000*grade1purifiedwater	1*Mask (Random Access Memory)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Chromo-Alumino-Povondraite Lens	32000*grade2purifiedwater	1*Mask (Random Access Memory)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Chromo-Alumino-Povondraite Lens	32000*grade3purifiedwater	1*Mask (Random Access Memory)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Green Sapphire Lens	32000*grade1purifiedwater	1*Mask (Random Access Memory)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Green Sapphire Lens	32000*grade2purifiedwater	1*Mask (Random Access Memory)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Green Sapphire Lens	32000*grade3purifiedwater	1*Mask (Random Access Memory)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Methane Clathrate Lens	32000*grade1purifiedwater	1*Mask (Random Access Memory)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Methane Clathrate Lens	32000*grade2purifiedwater	1*Mask (Random Access Memory)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Methane Clathrate Lens	32000*grade3purifiedwater	1*Mask (Random Access Memory)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Vanadio-Oxy-Dravite Lens	32000*grade1purifiedwater	1*Mask (Random Access Memory)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Vanadio-Oxy-Dravite Lens	32000*grade2purifiedwater	1*Mask (Random Access Memory)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Random Access Memory)	Mask (Random Access Memory)	laserengraver	1*Mask (T1 Blank)|0*Vanadio-Oxy-Dravite Lens	32000*grade3purifiedwater	1*Mask (Random Access Memory)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Simple SoC)	Mask (Simple SoC)	laserengraver	1*Mask (T1 Blank)|0*Amber Lens	32000*grade1purifiedwater	1*Mask (Simple SoC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Simple SoC)	Mask (Simple SoC)	laserengraver	1*Mask (T1 Blank)|0*Amber Lens	32000*grade2purifiedwater	1*Mask (Simple SoC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Simple SoC)	Mask (Simple SoC)	laserengraver	1*Mask (T1 Blank)|0*Amber Lens	32000*grade3purifiedwater	1*Mask (Simple SoC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Simple SoC)	Mask (Simple SoC)	laserengraver	1*Mask (T1 Blank)|0*Topaz Lens	32000*grade1purifiedwater	1*Mask (Simple SoC)		MV	120	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Simple SoC)	Mask (Simple SoC)	laserengraver	1*Mask (T1 Blank)|0*Topaz Lens	32000*grade2purifiedwater	1*Mask (Simple SoC)		MV	120	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Simple SoC)	Mask (Simple SoC)	laserengraver	1*Mask (T1 Blank)|0*Topaz Lens	32000*grade3purifiedwater	1*Mask (Simple SoC)		MV	120	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Aer Lens	32000*grade4purifiedwater	1*Mask (SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Aer Lens	32000*grade5purifiedwater	1*Mask (SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Bismutite Lens	32000*grade4purifiedwater	1*Mask (SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Bismutite Lens	32000*grade5purifiedwater	1*Mask (SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Prasiolite Lens	32000*grade4purifiedwater	1*Mask (SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Prasiolite Lens	32000*grade5purifiedwater	1*Mask (SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Yellow Garnet Lens	32000*grade4purifiedwater	1*Mask (SoC)		EV	1920	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (SoC)	Mask (SoC)	laserengraver	1*Mask (T2 Blank)|0*Yellow Garnet Lens	32000*grade5purifiedwater	1*Mask (SoC)		EV	1920	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (T1 Blank)	Mask (T1 Blank)	autoclave	1*Iron Quartz Plate	1000*oxygen	1*Mask (T1 Blank)		LuV	30720	2880	是	—
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	100*oganesson	1*Mask (T2 Blank)		ZPM	122880	480	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	1000*helium	1*Mask (T2 Blank)		ZPM	122880	1440	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	1000*nitrogen	1*Mask (T2 Blank)		ZPM	122880	1600	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	250*xenon	1*Mask (T2 Blank)		ZPM	122880	640	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	400*krypton	1*Mask (T2 Blank)		ZPM	122880	800	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	550*neon	1*Mask (T2 Blank)		ZPM	122880	960	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	700*radon	1*Mask (T2 Blank)		ZPM	122880	1120	无标记	2400 K
+06 束线掩模	Mask (T2 Blank)	Mask (T2 Blank)	blastfurnace	1*Processed Mask Substrate|2*Lithium Chloride Dust|4*Potassium Hydroxide Dust	850*argon	1*Mask (T2 Blank)		ZPM	122880	1280	无标记	2400 K
+06 束线掩模	Mask (T3 Blank)	Mask (T3 Blank)	blastfurnace	1*Etched Mask|1*Sodium Dust|1*Chrome Plate|2*Gold Plate	1000*hydrogen	1*Mask (T3 Blank)		ZPM	122880	2400	无标记	3600 K
+06 束线掩模	Mask (Ultra High Power IC)	Mask (Ultra High Power IC)	laserengraver	1*Mask (Prepared High Power IC)|0*Aqua Lens		1*Mask (Ultra High Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra High Power IC)	Mask (Ultra High Power IC)	laserengraver	1*Mask (Prepared High Power IC)|0*Blue Topaz Lens		1*Mask (Ultra High Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra High Power IC)	Mask (Ultra High Power IC)	laserengraver	1*Mask (Prepared High Power IC)|0*Opal Lens		1*Mask (Ultra High Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra High Power IC)	Mask (Ultra High Power IC)	laserengraver	1*Mask (Prepared High Power IC)|0*Sapphire Lens		1*Mask (Ultra High Power IC)		LuV	30720	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*BArTiMaEuSNeK Lens	32000*grade1purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*BArTiMaEuSNeK Lens	32000*grade2purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*BArTiMaEuSNeK Lens	32000*grade3purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade1purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade2purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG) Lens	32000*grade3purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Emerald Lens	32000*grade1purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Emerald Lens	32000*grade2purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Emerald Lens	32000*grade3purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Hedenbergite Lens	32000*grade1purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Hedenbergite Lens	32000*grade2purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Hedenbergite Lens	32000*grade3purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Terra Lens	32000*grade1purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Terra Lens	32000*grade2purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Terra Lens	32000*grade3purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1200	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Tiberium Lens	32000*grade1purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	2400	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Tiberium Lens	32000*grade2purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1800	是	同一产物可能兼容多种透镜
+06 束线掩模	Mask (Ultra Low Power IC)	Mask (Ultra Low Power IC)	laserengraver	1*Mask (T1 Blank)|0*Tiberium Lens	32000*grade3purifiedwater	1*Mask (Ultra Low Power IC)		LV	30	1200	是	同一产物可能兼容多种透镜
+07 ThinkTech 光刻	Circuit_Parts_DiodeSMD	SMD Diode	unpackager	1*Wrap_SMDDiodes		16*Circuit_Parts_DiodeSMD		LV	30	20	无标记	—
+07 ThinkTech 光刻	Circuit_Parts_TransistorSMD	SMD Transistor	unpackager	1*Wrap_SMDTransistors		16*Circuit_Parts_TransistorSMD		LV	30	20	无标记	—
+07 ThinkTech 光刻	Diode Die Reel	Diode Die Reel	cuttingsaw	1*Diode Exposed Wafer D1	1000*ic2distilledwater	4*Diode Die Reel|8*Diode Die Strip		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Diode Die Reel	Diode Die Reel	cuttingsaw	1*Diode Exposed Wafer D2	1000*ic2distilledwater	10*Diode Die Reel|2*Diode Die Strip		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Diode Die Reel	Diode Die Reel	cuttingsaw	1*Diode Exposed Wafer D3	1000*ic2distilledwater	18*Diode Die Reel		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Diode Die Strip	Diode Die Strip	unpackager	1*Diode Die Reel		16*Diode Die Strip		HV	480	40	无标记	—
+07 ThinkTech 光刻	Diode Exposed Wafer D1	Diode Exposed Wafer D1	tht.recipe.projection_stepper	1*Pre Wafer|0*Diode Photomask D1		1*Diode Exposed Wafer D1		IV	7680	1432	无标记	最低物镜 T1，表中为首片基准
+07 ThinkTech 光刻	Diode Exposed Wafer D2	Diode Exposed Wafer D2	tht.recipe.projection_stepper	1*Pre Wafer|0*Diode Photomask D2		1*Diode Exposed Wafer D2		IV	7680	1176	无标记	最低物镜 T2，表中为首片基准
+07 ThinkTech 光刻	Diode Exposed Wafer D3	Diode Exposed Wafer D3	tht.recipe.projection_stepper	1*Pre Wafer|0*Diode Photomask D3		1*Diode Exposed Wafer D3		IV	7680	1048	无标记	最低物镜 T3，表中为首片基准
+07 ThinkTech 光刻	Diode Layout Data	Diode Layout Data	assembler	1*Data Stick|4*Circuit_Parts_DiodeSMD|0*Programmed Circuit 2		1*Diode Layout Data		IV	7680	200	无标记	—
+07 ThinkTech 光刻	Diode Photomask D1	Diode Photomask D1	laserengraver	1*Chrome-Coated Mask Blank|0*Diode Layout Data		1*Diode Photomask D1		IV	7680	600	无标记	—
+07 ThinkTech 光刻	Diode Photomask D2	Diode Photomask D2	tht.recipe.mask_writer	1*Chrome-Coated Mask Blank|0*Diode Layout Data|0*Programmed Circuit 2		1*Diode Photomask D2		IV	7680	1200	无标记	最低柱芯 T1
+07 ThinkTech 光刻	Diode Photomask D3	Diode Photomask D3	tht.recipe.mask_writer	1*Chrome-Coated Mask Blank|0*Diode Layout Data|0*Programmed Circuit 3		1*Diode Photomask D3		LuV	30720	1800	无标记	最低柱芯 T2
+07 ThinkTech 光刻	Mixed Exposed Wafer D1	Mixed Exposed Wafer D1	tht.recipe.projection_stepper	1*Pre Wafer|0*Mixed Transistor/Diode Photomask D1		1*Mixed Exposed Wafer D1		IV	7680	1432	无标记	最低物镜 T1，表中为首片基准
+07 ThinkTech 光刻	Mixed Exposed Wafer D2	Mixed Exposed Wafer D2	tht.recipe.projection_stepper	1*Pre Wafer|0*Mixed Transistor/Diode Photomask D2		1*Mixed Exposed Wafer D2		IV	7680	1176	无标记	最低物镜 T2，表中为首片基准
+07 ThinkTech 光刻	Mixed Exposed Wafer D3	Mixed Exposed Wafer D3	tht.recipe.projection_stepper	1*Pre Wafer|0*Mixed Transistor/Diode Photomask D3		1*Mixed Exposed Wafer D3		IV	7680	1048	无标记	最低物镜 T3，表中为首片基准
+07 ThinkTech 光刻	Mixed Transistor/Diode Layout Data	Mixed Transistor/Diode Layout Data	assembler	1*Data Stick|4*Circuit_Parts_TransistorSMD|1*Circuit_Parts_DiodeSMD|0*Programmed Circuit 3		1*Mixed Transistor/Diode Layout Data		IV	7680	200	无标记	—
+07 ThinkTech 光刻	Mixed Transistor/Diode Photomask D1	Mixed Transistor/Diode Photomask D1	laserengraver	1*Chrome-Coated Mask Blank|0*Mixed Transistor/Diode Layout Data		1*Mixed Transistor/Diode Photomask D1		IV	7680	600	无标记	—
+07 ThinkTech 光刻	Mixed Transistor/Diode Photomask D2	Mixed Transistor/Diode Photomask D2	tht.recipe.mask_writer	1*Chrome-Coated Mask Blank|0*Mixed Transistor/Diode Layout Data|0*Programmed Circuit 2		1*Mixed Transistor/Diode Photomask D2		IV	7680	1200	无标记	最低柱芯 T1
+07 ThinkTech 光刻	Mixed Transistor/Diode Photomask D3	Mixed Transistor/Diode Photomask D3	tht.recipe.mask_writer	1*Chrome-Coated Mask Blank|0*Mixed Transistor/Diode Layout Data|0*Programmed Circuit 3		1*Mixed Transistor/Diode Photomask D3		LuV	30720	1800	无标记	最低柱芯 T2
+07 ThinkTech 光刻	Pre Wafer	Pre Wafer	laserengraver	1*Circuit_Silicon_Wafer	200*photoresist	1*Pre Wafer		MV	120	500	无标记	—
+07 ThinkTech 光刻	Pre Wafer	Pre Wafer	laserengraver	1*Circuit_Silicon_Wafer2	200*photoresist	1*Pre Wafer		MV	120	500	无标记	—
+07 ThinkTech 光刻	Pre Wafer	Pre Wafer	laserengraver	1*Circuit_Silicon_Wafer3	200*photoresist	1*Pre Wafer		MV	120	500	无标记	—
+07 ThinkTech 光刻	Pre Wafer	Pre Wafer	laserengraver	1*Circuit_Silicon_Wafer4	200*photoresist	1*Pre Wafer		MV	120	500	无标记	—
+07 ThinkTech 光刻	Pre Wafer	Pre Wafer	laserengraver	1*Circuit_Silicon_Wafer5	200*photoresist	1*Pre Wafer		MV	120	500	无标记	—
+07 ThinkTech 光刻	Transistor Die Reel	Transistor Die Reel	cuttingsaw	1*Mixed Exposed Wafer D1	1000*ic2distilledwater	2*Transistor Die Reel|8*Diode Die Strip		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Transistor Die Reel	Transistor Die Reel	cuttingsaw	1*Mixed Exposed Wafer D2	1000*ic2distilledwater	4*Transistor Die Reel|8*Transistor Die Strip|1*Diode Die Reel|2*Diode Die Strip		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Transistor Die Reel	Transistor Die Reel	cuttingsaw	1*Mixed Exposed Wafer D3	1000*ic2distilledwater	8*Transistor Die Reel|2*Diode Die Reel		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Transistor Die Reel	Transistor Die Reel	cuttingsaw	1*Transistor Exposed Wafer D1	1000*ic2distilledwater	2*Transistor Die Reel|4*Transistor Die Strip		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Transistor Die Reel	Transistor Die Reel	cuttingsaw	1*Transistor Exposed Wafer D2	1000*ic2distilledwater	5*Transistor Die Reel|1*Transistor Die Strip		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Transistor Die Reel	Transistor Die Reel	cuttingsaw	1*Transistor Exposed Wafer D3	1000*ic2distilledwater	9*Transistor Die Reel		IV	7680	400	无标记	—
+07 ThinkTech 光刻	Transistor Die Strip	Transistor Die Strip	unpackager	1*Transistor Die Reel		16*Transistor Die Strip		HV	480	40	无标记	—
+07 ThinkTech 光刻	Transistor Exposed Wafer D1	Transistor Exposed Wafer D1	tht.recipe.projection_stepper	1*Pre Wafer|0*Transistor Photomask D1		1*Transistor Exposed Wafer D1		IV	7680	1432	无标记	最低物镜 T1，表中为首片基准
+07 ThinkTech 光刻	Transistor Exposed Wafer D2	Transistor Exposed Wafer D2	tht.recipe.projection_stepper	1*Pre Wafer|0*Transistor Photomask D2		1*Transistor Exposed Wafer D2		IV	7680	1176	无标记	最低物镜 T2，表中为首片基准
+07 ThinkTech 光刻	Transistor Exposed Wafer D3	Transistor Exposed Wafer D3	tht.recipe.projection_stepper	1*Pre Wafer|0*Transistor Photomask D3		1*Transistor Exposed Wafer D3		IV	7680	1048	无标记	最低物镜 T3，表中为首片基准
+07 ThinkTech 光刻	Transistor Layout Data	Transistor Layout Data	assembler	1*Data Stick|4*Circuit_Parts_TransistorSMD|0*Programmed Circuit 1		1*Transistor Layout Data		IV	7680	200	无标记	—
+07 ThinkTech 光刻	Transistor Photomask D1	Transistor Photomask D1	laserengraver	1*Chrome-Coated Mask Blank|0*Transistor Layout Data		1*Transistor Photomask D1		IV	7680	600	无标记	—
+07 ThinkTech 光刻	Transistor Photomask D2	Transistor Photomask D2	tht.recipe.mask_writer	1*Chrome-Coated Mask Blank|0*Transistor Layout Data|0*Programmed Circuit 2		1*Transistor Photomask D2		IV	7680	1200	无标记	最低柱芯 T1
+07 ThinkTech 光刻	Transistor Photomask D3	Transistor Photomask D3	tht.recipe.mask_writer	1*Chrome-Coated Mask Blank|0*Transistor Layout Data|0*Programmed Circuit 3		1*Transistor Photomask D3		LuV	30720	1800	无标记	最低柱芯 T2
+07 ThinkTech 光刻	Wrap_SMDDiodes	Wrap of SMD Diode	assembler	1*Diode Die Strip|32*Fine Platinum Wire	2880*molten.plastic	32*Wrap_SMDDiodes		IV	7680	80	无标记	—
+07 ThinkTech 光刻	Wrap_SMDTransistors	Wrap of SMD Transistor	assembler	1*Transistor Die Strip|32*Fine Tantalum Wire	2880*molten.plastic	32*Wrap_SMDTransistors		IV	7680	80	无标记	—
+08 束线靶室	Circuit_Chip_CrystalCPU	Crystal Processing Unit	gtnhlanth.recipe.tc	1*Mask (Crystal Central Processing Unit)|100*Circuit_Parts_Crystal_Chip_Elite		400*Circuit_Chip_CrystalCPU		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Chip_CrystalSoC	Crystal SoC	gtnhlanth.recipe.tc	1*Mask (Crystal SoC)|100*Circuit_Chip_CrystalCPU		400*Circuit_Chip_CrystalSoC		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Chip_CrystalSoC	Crystal SoC	gtnhlanth.recipe.tc	1*Mask (Crystal SoC)|64*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		6400*Circuit_Chip_CrystalSoC		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	gtnhlanth.recipe.tc	1*Mask (Advanced Crystal Chip)|100*Circuit_Chip_CrystalSoC		400*Circuit_Chip_CrystalSoC2		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Chip_CrystalSoC2	Raw Advanced Crystal Chip	gtnhlanth.recipe.tc	1*Mask (Advanced Crystal Chip)|64*Exquisite Cerium-doped Lutetium Aluminium Garnet (Ce:LuAG)		6400*Circuit_Chip_CrystalSoC2		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Parts_Crystal_Chip_Master	Engraved Lapotron Chip	gtnhlanth.recipe.tc	1*Mask (Engraved Lapotron Chip)|120*Lapotron Crystal		480*Circuit_Parts_Crystal_Chip_Master		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Parts_Crystal_Chip_Wetware	Living Crystal Chip	gtnhlanth.recipe.tc	1*Mask (Living Crystal Chip)|75*Circuit_Chip_CrystalSoC2		300*Circuit_Parts_Crystal_Chip_Wetware		LuV	30720	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer		800*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer2		1600*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer3		3200*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer4		6400*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer5		12800*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer6		25600*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_CPU	Central Processing Unit (Wafer)	gtnhlanth.recipe.tc	1*Mask (Central Processing Unit)|100*Circuit_Silicon_Wafer7		51200*Circuit_Wafer_CPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_FPIC	FPIC Wafer	gtnhlanth.recipe.tc	1*Mask (FPIC)|50*Circuit_Silicon_Wafer5		6400*Circuit_Wafer_FPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_FPIC	FPIC Wafer	gtnhlanth.recipe.tc	1*Mask (FPIC)|50*Circuit_Silicon_Wafer6		12800*Circuit_Wafer_FPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_FPIC	FPIC Wafer	gtnhlanth.recipe.tc	1*Mask (FPIC)|50*Circuit_Silicon_Wafer7		25600*Circuit_Wafer_FPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_HPIC	HPIC Wafer	gtnhlanth.recipe.tc	1*Mask (High Power IC)|80*Circuit_Silicon_Wafer2		1280*Circuit_Wafer_HPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_HPIC	HPIC Wafer	gtnhlanth.recipe.tc	1*Mask (High Power IC)|80*Circuit_Silicon_Wafer3		2560*Circuit_Wafer_HPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_HPIC	HPIC Wafer	gtnhlanth.recipe.tc	1*Mask (High Power IC)|80*Circuit_Silicon_Wafer4		5120*Circuit_Wafer_HPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_HPIC	HPIC Wafer	gtnhlanth.recipe.tc	1*Mask (High Power IC)|80*Circuit_Silicon_Wafer5		10240*Circuit_Wafer_HPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_HPIC	HPIC Wafer	gtnhlanth.recipe.tc	1*Mask (High Power IC)|80*Circuit_Silicon_Wafer6		20480*Circuit_Wafer_HPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_HPIC	HPIC Wafer	gtnhlanth.recipe.tc	1*Mask (High Power IC)|80*Circuit_Silicon_Wafer7		40960*Circuit_Wafer_HPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer		800*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer2		1600*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer3		3200*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer4		6400*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer5		12800*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer6		25600*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ILC	Logic IC (Wafer)	gtnhlanth.recipe.tc	1*Mask (Logic IC)|100*Circuit_Silicon_Wafer7		51200*Circuit_Wafer_ILC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer		1200*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer2		2400*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer3		4800*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer4		9600*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer5		19200*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer6		38400*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_LPIC	LPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Low Power IC)|150*Circuit_Silicon_Wafer7		76800*Circuit_Wafer_LPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NAND)|200*Circuit_Silicon_Wafer2		3200*Circuit_Wafer_NAND		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NAND)|200*Circuit_Silicon_Wafer3		6400*Circuit_Wafer_NAND		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NAND)|200*Circuit_Silicon_Wafer4		12800*Circuit_Wafer_NAND		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NAND)|200*Circuit_Silicon_Wafer5		25600*Circuit_Wafer_NAND		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NAND)|200*Circuit_Silicon_Wafer6		51200*Circuit_Wafer_NAND		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NAND	NAND Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NAND)|200*Circuit_Silicon_Wafer7		102400*Circuit_Wafer_NAND		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NOR)|100*Circuit_Silicon_Wafer3		3200*Circuit_Wafer_NOR		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NOR)|100*Circuit_Silicon_Wafer4		6400*Circuit_Wafer_NOR		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NOR)|100*Circuit_Silicon_Wafer5		12800*Circuit_Wafer_NOR		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NOR)|100*Circuit_Silicon_Wafer6		25600*Circuit_Wafer_NOR		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NOR	NOR Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (NOR)|100*Circuit_Silicon_Wafer7		51200*Circuit_Wafer_NOR		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NPIC	NPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Nano Power IC)|70*Circuit_Silicon_Wafer4		4480*Circuit_Wafer_NPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NPIC	NPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Nano Power IC)|70*Circuit_Silicon_Wafer5		8960*Circuit_Wafer_NPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NPIC	NPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Nano Power IC)|70*Circuit_Silicon_Wafer6		17920*Circuit_Wafer_NPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NPIC	NPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Nano Power IC)|70*Circuit_Silicon_Wafer7		35840*Circuit_Wafer_NPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NanoCPU	NanoCPU Wafer	gtnhlanth.recipe.tc	1*Mask (NanoCPU)|60*Circuit_Silicon_Wafer2		960*Circuit_Wafer_NanoCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NanoCPU	NanoCPU Wafer	gtnhlanth.recipe.tc	1*Mask (NanoCPU)|60*Circuit_Silicon_Wafer3		1920*Circuit_Wafer_NanoCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NanoCPU	NanoCPU Wafer	gtnhlanth.recipe.tc	1*Mask (NanoCPU)|60*Circuit_Silicon_Wafer4		3840*Circuit_Wafer_NanoCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NanoCPU	NanoCPU Wafer	gtnhlanth.recipe.tc	1*Mask (NanoCPU)|60*Circuit_Silicon_Wafer5		7680*Circuit_Wafer_NanoCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NanoCPU	NanoCPU Wafer	gtnhlanth.recipe.tc	1*Mask (NanoCPU)|60*Circuit_Silicon_Wafer6		15360*Circuit_Wafer_NanoCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_NanoCPU	NanoCPU Wafer	gtnhlanth.recipe.tc	1*Mask (NanoCPU)|60*Circuit_Silicon_Wafer7		30720*Circuit_Wafer_NanoCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PIC	PIC Wafer	gtnhlanth.recipe.tc	1*Mask (Power IC)|100*Circuit_Silicon_Wafer2		1600*Circuit_Wafer_PIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PIC	PIC Wafer	gtnhlanth.recipe.tc	1*Mask (Power IC)|100*Circuit_Silicon_Wafer3		3200*Circuit_Wafer_PIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PIC	PIC Wafer	gtnhlanth.recipe.tc	1*Mask (Power IC)|100*Circuit_Silicon_Wafer4		6400*Circuit_Wafer_PIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PIC	PIC Wafer	gtnhlanth.recipe.tc	1*Mask (Power IC)|100*Circuit_Silicon_Wafer5		12800*Circuit_Wafer_PIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PIC	PIC Wafer	gtnhlanth.recipe.tc	1*Mask (Power IC)|100*Circuit_Silicon_Wafer6		25600*Circuit_Wafer_PIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PIC	PIC Wafer	gtnhlanth.recipe.tc	1*Mask (Power IC)|100*Circuit_Silicon_Wafer7		51200*Circuit_Wafer_PIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PPIC	PPIC Wafer	gtnhlanth.recipe.tc	1*Mask (PPIC)|50*Circuit_Silicon_Wafer4		3200*Circuit_Wafer_PPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PPIC	PPIC Wafer	gtnhlanth.recipe.tc	1*Mask (PPIC)|50*Circuit_Silicon_Wafer5		6400*Circuit_Wafer_PPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PPIC	PPIC Wafer	gtnhlanth.recipe.tc	1*Mask (PPIC)|50*Circuit_Silicon_Wafer6		12800*Circuit_Wafer_PPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_PPIC	PPIC Wafer	gtnhlanth.recipe.tc	1*Mask (PPIC)|50*Circuit_Silicon_Wafer7		25600*Circuit_Wafer_PPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QPIC	QPIC Wafer	gtnhlanth.recipe.tc	1*Mask (QPIC)|50*Circuit_Silicon_Wafer5		6400*Circuit_Wafer_QPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QPIC	QPIC Wafer	gtnhlanth.recipe.tc	1*Mask (QPIC)|50*Circuit_Silicon_Wafer6		12800*Circuit_Wafer_QPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QPIC	QPIC Wafer	gtnhlanth.recipe.tc	1*Mask (QPIC)|50*Circuit_Silicon_Wafer7		25600*Circuit_Wafer_QPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QuantumCPU	QBit Wafer	gtnhlanth.recipe.tc	1*Mask (QBit)|50*Circuit_Silicon_Wafer2		800*Circuit_Wafer_QuantumCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QuantumCPU	QBit Wafer	gtnhlanth.recipe.tc	1*Mask (QBit)|50*Circuit_Silicon_Wafer3		1600*Circuit_Wafer_QuantumCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QuantumCPU	QBit Wafer	gtnhlanth.recipe.tc	1*Mask (QBit)|50*Circuit_Silicon_Wafer4		3200*Circuit_Wafer_QuantumCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QuantumCPU	QBit Wafer	gtnhlanth.recipe.tc	1*Mask (QBit)|50*Circuit_Silicon_Wafer5		6400*Circuit_Wafer_QuantumCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QuantumCPU	QBit Wafer	gtnhlanth.recipe.tc	1*Mask (QBit)|50*Circuit_Silicon_Wafer6		12800*Circuit_Wafer_QuantumCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_QuantumCPU	QBit Wafer	gtnhlanth.recipe.tc	1*Mask (QBit)|50*Circuit_Silicon_Wafer7		25600*Circuit_Wafer_QuantumCPU		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (Random Access Memory)|200*Circuit_Silicon_Wafer2		3200*Circuit_Wafer_Ram		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (Random Access Memory)|200*Circuit_Silicon_Wafer3		6400*Circuit_Wafer_Ram		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (Random Access Memory)|200*Circuit_Silicon_Wafer4		12800*Circuit_Wafer_Ram		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (Random Access Memory)|200*Circuit_Silicon_Wafer5		25600*Circuit_Wafer_Ram		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (Random Access Memory)|200*Circuit_Silicon_Wafer6		51200*Circuit_Wafer_Ram		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Ram	Random Access Memory Chip (Wafer)	gtnhlanth.recipe.tc	1*Mask (Random Access Memory)|200*Circuit_Silicon_Wafer7		102400*Circuit_Wafer_Ram		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer		1200*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer2		2400*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer3		4800*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer4		9600*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer5		19200*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer6		38400*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_Simple_SoC	Simple SoC Wafer	gtnhlanth.recipe.tc	1*Mask (Simple SoC)|150*Circuit_Silicon_Wafer7		76800*Circuit_Wafer_Simple_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC	SoC Wafer	gtnhlanth.recipe.tc	1*Mask (SoC)|150*Circuit_Silicon_Wafer3		4800*Circuit_Wafer_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC	SoC Wafer	gtnhlanth.recipe.tc	1*Mask (SoC)|150*Circuit_Silicon_Wafer4		9600*Circuit_Wafer_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC	SoC Wafer	gtnhlanth.recipe.tc	1*Mask (SoC)|150*Circuit_Silicon_Wafer5		19200*Circuit_Wafer_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC	SoC Wafer	gtnhlanth.recipe.tc	1*Mask (SoC)|150*Circuit_Silicon_Wafer6		38400*Circuit_Wafer_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC	SoC Wafer	gtnhlanth.recipe.tc	1*Mask (SoC)|150*Circuit_Silicon_Wafer7		76800*Circuit_Wafer_SoC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC2	ASoC Wafer	gtnhlanth.recipe.tc	1*Mask (Advanced SoC)|120*Circuit_Silicon_Wafer3		3840*Circuit_Wafer_SoC2		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC2	ASoC Wafer	gtnhlanth.recipe.tc	1*Mask (Advanced SoC)|120*Circuit_Silicon_Wafer4		7680*Circuit_Wafer_SoC2		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC2	ASoC Wafer	gtnhlanth.recipe.tc	1*Mask (Advanced SoC)|120*Circuit_Silicon_Wafer5		15360*Circuit_Wafer_SoC2		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC2	ASoC Wafer	gtnhlanth.recipe.tc	1*Mask (Advanced SoC)|120*Circuit_Silicon_Wafer6		30720*Circuit_Wafer_SoC2		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_SoC2	ASoC Wafer	gtnhlanth.recipe.tc	1*Mask (Advanced SoC)|120*Circuit_Silicon_Wafer7		61440*Circuit_Wafer_SoC2		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_UHPIC	UHPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra High Power IC)|60*Circuit_Silicon_Wafer3		1920*Circuit_Wafer_UHPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_UHPIC	UHPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra High Power IC)|60*Circuit_Silicon_Wafer4		3840*Circuit_Wafer_UHPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_UHPIC	UHPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra High Power IC)|60*Circuit_Silicon_Wafer5		7680*Circuit_Wafer_UHPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_UHPIC	UHPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra High Power IC)|60*Circuit_Silicon_Wafer6		15360*Circuit_Wafer_UHPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_UHPIC	UHPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra High Power IC)|60*Circuit_Silicon_Wafer7		30720*Circuit_Wafer_UHPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer		1600*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer2		3200*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer3		6400*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer4		12800*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer5		25600*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer6		51200*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+08 束线靶室	Circuit_Wafer_ULPIC	ULPIC Wafer	gtnhlanth.recipe.tc	1*Mask (Ultra Low Power IC)|200*Circuit_Silicon_Wafer7		102400*Circuit_Wafer_ULPIC		EV	1920	1	无标记	整版批量。须另满足光子束能量、聚焦与通量。1 刻不可用作整线工时
+09 ThinkTech 其他	Circuit_Chip_Stemcell	Stemcells	tht.recipe.SAF	1*Osmiridium Dust|16*Protein Block	100*freezedpreculturedbacterialsolution|800*growthmediumsterilized	320*Circuit_Chip_Stemcell	1000*rawbiosludge	LuV	30720	2300	无标记	—
+09 ThinkTech 其他	Circuit_Silicon_Ingot	Monocrystalline Silicon Boule	tht.recipe.CSCF	0*Silicon Solar Grade (Poly SI) Dust	32000*silicontetrachloride|64000*hydrogen|2304*molten.galliumarsenide	16*Circuit_Silicon_Ingot	64000*hydrochloricacid_gt5u	HV	480	9000	无标记	—
+09 ThinkTech 其他	Circuit_Silicon_Ingot2	Phosphorus doped Monocrystalline Silicon Boule	tht.recipe.CSCF	0*Crystalline Substrate	64000*silicontetrachloride|128000*hydrogen|4608*molten.galliumarsenide|8000*molten.pentachloride	16*Circuit_Silicon_Ingot2	64000*hydrochloricacid_gt5u	EV	1920	5000	无标记	—
+09 ThinkTech 其他	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	tht.recipe.CSCF	0*Crystalline Substrate	2304*molten.naquadah|4608*molten.galliumarsenide|128000*silicontetrachloride|256000*hydrogen	16*Circuit_Silicon_Ingot3	128000*hydrochloricacid_gt5u	IV	7680	8000	无标记	—
+09 ThinkTech 其他	Circuit_Silicon_Ingot3	Naquadah doped Monocrystalline Silicon Boule	tht.recipe.CSCF	0*Crystalline Substrate|48*Naquadahine Dust	4608*molten.galliumarsenide|128000*silicontetrachloride|256000*hydrogen	16*Circuit_Silicon_Ingot3	128000*hydrochloricacid_gt5u	IV	7680	2500	无标记	—
+09 ThinkTech 其他	Circuit_Silicon_Ingot4	Europium doped Monocrystalline Silicon Boule	tht.recipe.CSCF	0*Crystalline Substrate|0*Europium Dust	4608*molten.europium|9216*molten.galliumarsenide|128000*silicontetrachloride|256000*hydrogen	16*Circuit_Silicon_Ingot4	128000*hydrochloricacid_gt5u	IV	7680	13800	无标记	—
+09 ThinkTech 其他	Circuit_Silicon_Ingot5	Americium doped Monocrystalline Silicon Boule	tht.recipe.CSCF	0*Crystalline Substrate|0*Americium Dust	9216*molten.americium|18432*molten.galliumarsenide|256000*silicontetrachloride|512000*hydrogen	16*Circuit_Silicon_Ingot5	256000*hydrochloricacid_gt5u	LuV	30720	20000	无标记	—
+09 ThinkTech 被动件	Circuit_Parts_CapacitorASMD	Advanced SMD Capacitor	assembler	16*High-Temperature Film Capacitor Core Strip|1*Tungstensteel Bolt	144*molten.polybenzimidazole	64*Circuit_Parts_CapacitorASMD		EV	1920	120	无标记	—
+09 ThinkTech 被动件	Circuit_Parts_CapacitorSMD	SMD Capacitor	assembler	16*Film Capacitor Core Strip|1*Tin Foil	108*molten.epoxid	64*Circuit_Parts_CapacitorSMD		EV	1920	120	无标记	—
+09 ThinkTech 被动件	Circuit_Parts_CapacitorXSMD	Optical SMD Capacitor	assembler	16*Optical Capacitor Core Strip|1*Cinobite A243 Foil|1*Superconductor Base ZPM Foil|1*1x Superconductor LuV Wire	108*xenoxene	64*Circuit_Parts_CapacitorXSMD		ZPM	122880	120	无标记	—
+09 ThinkTech 被动件	Circuit_Parts_InductorASMD	Advanced SMD Inductor	assembler	1*Nanocrystalline Core Set|8*Fine HSS-E Wire|1*Tungstensteel Bolt|0*Programmed Circuit 6	144*molten.polybenzimidazole	64*Circuit_Parts_InductorASMD		EV	1920	80	无标记	—
+09 ThinkTech 被动件	Circuit_Parts_InductorSMD	SMD Inductor	assembler	1*Stress-Relieved Amorphous Core Set|4*Fine Conductive Iron Wire|0*Programmed Circuit 3	18*molten.plastic	64*Circuit_Parts_InductorSMD		HV	480	80	无标记	—
+09 ThinkTech 被动件	Circuit_Parts_InductorXSMD	Optical SMD Inductor	assembler	1*Slit Magnetic Shield Set|1*Hikarium Foil|1*Artherium-Sn Foil|1*1x Superconductor LuV Wire|0*Programmed Circuit 9	72*xenoxene	64*Circuit_Parts_InductorXSMD		ZPM	122880	80	无标记	—
+10 条件注册（源码）	Circuit_Silicon_Wafer7	Photonically Enhanced Wafer	laserengraver	1*Circuit_Silicon_Wafer6|1*Glowstone Nanite|0*Solar Light Splitter	1000*plasma.tin|4000*oganesson	1*Circuit_Silicon_Wafer7	1000*molten.tin	UEV	7864320	200	是	NH LaserEngraverRecipes 176–188。需要 Super Solar Panels，缺 oganesson 则使用 radon
+10 条件注册（源码）	Optically_Compatible_Memory	Optically Compatible Memory	spaceAssembler	1*OC Memory 3.5|1*Circuit_Chip_Optical|4*Data Pipe|4*1x Superconductor UEV Wire|8*Infinity Screw|1*Solar Light Splitter	288*solderUEV	2*Optically_Compatible_Memory		UHV	1966080	400	无标记	NH SpaceAssemblerRecipes 301–335。需要 OpenComputers、Super Solar Panels，模块等级 1
+10 条件注册（源码）	Optically_Compatible_Memory	Optically Compatible Memory	spaceAssembler	4*OC Memory 3.5|1*Circuit_Chip_Optical|16*Data Pipe|4*1x Superconductor UIV Wire|16*Infinity Screw|4*Solar Light Splitter	576*solderUEV	8*Optically_Compatible_Memory		UEV	7864320	400	无标记	NH SpaceAssemblerRecipes 301–335。需要 OpenComputers、Super Solar Panels，模块等级 2
+10 条件注册（源码）	Optically_Compatible_Memory	Optically Compatible Memory	spaceAssembler	16*OC Memory 3.5|1*Circuit_Chip_Optical|64*Data Pipe|4*1x Superconductor UMV Wire|32*Infinity Screw|16*Solar Light Splitter	1152*solderUEV	32*Optically_Compatible_Memory		UIV	31457280	400	无标记	NH SpaceAssemblerRecipes 301–335。需要 OpenComputers、Super Solar Panels，模块等级 2

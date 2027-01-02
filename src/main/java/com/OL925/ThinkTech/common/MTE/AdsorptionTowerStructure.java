@@ -61,9 +61,9 @@ public abstract class AdsorptionTowerStructure extends MTEExtendedPowerMultiBloc
     private static final String FRAME_MARKER = "frame_marker";
     private static final int MAX_BEDS = 8;
     private static final int MIN_END_CASINGS = 110;
-    private static final int BED_HEIGHT = 4;
+    protected static final int BED_HEIGHT = 4;
     private static final int TOP_HEIGHT = 3;
-    private static final int FIRST_BED_Y = 2;
+    protected static final int FIRST_BED_Y = 2;
 
     protected int bedCount;
     protected LiquidDistributorTier distributorTier;

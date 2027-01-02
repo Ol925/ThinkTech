@@ -8,6 +8,9 @@ import com.OL925.ThinkTech.common.block.HeatExchangerTier;
 import com.OL925.ThinkTech.common.block.ThTHeatExchangerCasings;
 import com.OL925.ThinkTech.common.block.LiquidDistributorTier;
 import com.OL925.ThinkTech.common.block.ThTLiquidDistributorCasings;
+import com.OL925.ThinkTech.common.block.StageComponent;
+import com.OL925.ThinkTech.common.block.ThTStageComponents;
+import com.OL925.ThinkTech.common.block.ThTProjectionCasings;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
@@ -18,6 +21,8 @@ public class ThTBlockLoader {
     public static final Block tubeBundle = new ThTHeatExchangerCasings();
     public static final Block liquidDistributor = new ThTLiquidDistributorCasings();
     public static final Block coaterCasings = new ThTCoaterCasings();
+    public static final Block stageComponents = new ThTStageComponents();
+    public static final Block projectionCasings = new ThTProjectionCasings();
 
     public static void init()
     {
@@ -30,6 +35,17 @@ public class ThTBlockLoader {
         ThTList.vacuumEquipmentCasing.set(new ItemStack(thtCasings0, 1, ThTCasings0.VACUUM_CASING));
         ThTList.webRoller.set(new ItemStack(thtCasings0, 1, ThTCasings0.WEB_ROLLER));
         ThTList.slitNozzle.set(new ItemStack(thtCasings0, 1, ThTCasings0.SLIT_NOZZLE));
+        ThTList.vibrationIsolationMount.set(new ItemStack(thtCasings0, 1, ThTCasings0.VIBRATION_ISOLATION_MOUNT));
+        ThTList.precisionStageBase.set(new ItemStack(thtCasings0, 1, ThTCasings0.PRECISION_STAGE_BASE));
+        ThTList.electronGun.set(new ItemStack(thtCasings0, 1, ThTCasings0.ELECTRON_GUN));
+        ThTList.basicColumn.set(new ItemStack(thtCasings0, 1, ThTCasings0.BASIC_COLUMN));
+        ThTList.precisionColumn.set(new ItemStack(thtCasings0, 1, ThTCasings0.PRECISION_COLUMN));
+        for (ThTProjectionCasings.Part part : ThTProjectionCasings.Part.values()) {
+            part.casing.set(new ItemStack(projectionCasings, 1, part.meta));
+        }
+        for (StageComponent part : StageComponent.values()) {
+            part.casing.set(new ItemStack(stageComponents, 1, part.meta));
+        }
         for (CoaterComponent part : CoaterComponent.values()) {
             part.casing.set(new ItemStack(part.tier == 1 ? thtCasings0 : coaterCasings, 1, part.meta));
         }
