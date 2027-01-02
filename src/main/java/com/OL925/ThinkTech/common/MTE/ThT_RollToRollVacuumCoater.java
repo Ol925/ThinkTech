@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.client.MachineSounds;
 import com.OL925.ThinkTech.common.block.CoaterComponent;
 import com.OL925.ThinkTech.common.block.CoaterComponent.Kind;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
@@ -40,7 +41,10 @@ import com.gtnewhorizon.structurelib.structure.IStructureElement;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.casing.Casings;
+import gregtech.api.enums.SoundResource;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
@@ -54,6 +58,8 @@ import gregtech.api.render.TextureFactory;
 import gregtech.api.structure.error.StructureError;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.MultiblockTooltipBuilder;
+import gregtech.client.GTSoundLoop;
+import gregtech.client.volumetric.LinearSound;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<ThT_RollToRollVacuumCoater>
@@ -162,6 +168,19 @@ public class ThT_RollToRollVacuumCoater extends MTEExtendedPowerMultiBlockBase<T
     public int getDisplayedComponent(Kind kind) {
         CoaterComponent part = components.get(kind);
         return mMachine && part != null ? part.ordinal() : -1;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected SoundResource getActivitySoundLoop() {
+        return MachineSounds.CUSTOM_LOOP;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected @NotNull GTSoundLoop createSoundLoop(SoundResource activitySound) {
+        return MachineSounds.loop(getBaseMetaTileEntity(), "roll_to_roll_coater",
+            new LinearSound(this, -3, 2, 2, 3, 2, 2, 24));
     }
 
     @Override

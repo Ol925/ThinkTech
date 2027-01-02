@@ -15,11 +15,15 @@ import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.client.MachineSounds;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
 import com.OL925.ThinkTech.gui.ThT_MultiEffectEvaporatorGui;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.SoundResource;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
@@ -32,6 +36,8 @@ import gregtech.api.render.TextureFactory;
 import gregtech.api.util.GTRecipe;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.OverclockCalculator;
+import gregtech.client.GTSoundLoop;
+import gregtech.client.volumetric.LinearSound;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
@@ -184,6 +190,35 @@ public class ThT_MultiEffectEvaporator extends EvaporatorStructure {
 
     public boolean isWaitingForSteam() {
         return mMachine && waitingForSteam && mMaxProgresstime > 0;
+    }
+
+    @SideOnly(Side.CLIENT)
+    private LinearSound boilingSound;
+
+    @Override
+    public byte getUpdateData() {
+        // GT keeps the recipe active while steam is unavailable. Zero silences all effects.
+        return (byte) (isWaitingForSteam() ? 0 : getEffectCount());
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void onValueUpdate(byte effects) {
+        int end = END_DEPTH + effects * EFFECT_DEPTH - 1;
+        boilingSound = effects == 0 ? null : new LinearSound(this, 0, 1, END_DEPTH, 0, 1, end, 56);
+        if (activitySoundLoop != null && boilingSound != null) activitySoundLoop.setPosition(boilingSound);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected SoundResource getActivitySoundLoop() {
+        return boilingSound == null ? null : MachineSounds.CUSTOM_LOOP;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected @NotNull GTSoundLoop createSoundLoop(SoundResource activitySound) {
+        return MachineSounds.loop(getBaseMetaTileEntity(), "multi_effect_evaporator", boilingSound);
     }
 
     @Override

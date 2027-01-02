@@ -23,6 +23,9 @@ public class RecipeLoader {
         new OtherRecipePool().loadRecipes();
         new MachineRecipePool().loadRecipes();
         MeltSpinningRecipes.register();
+        StageComponentRecipes.register();
+        MaskWriterRecipes.register();
+        ProjectionStepperRecipes.register();
         GTModHandler.addCraftingRecipe(
             GTModHandler.getIC2Item("miningPipe", 8L),
             GTModHandler.RecipeBits.BITS_STD,

@@ -16,6 +16,7 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
@@ -24,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.client.MachineSounds;
 import com.OL925.ThinkTech.client.MeltSpinnerRenderer;
 import com.OL925.ThinkTech.common.block.CoaterComponent;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
@@ -41,6 +43,7 @@ import bartworks.API.BorosilicateGlass;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.casing.Casings;
+import gregtech.api.enums.SoundResource;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
@@ -60,6 +63,8 @@ import gregtech.api.util.GTRecipe;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.OverclockCalculator;
 import gregtech.api.util.ParallelHelper;
+import gregtech.client.GTSoundLoop;
+import gregtech.client.volumetric.LinearSound;
 import gregtech.common.blocks.ItemMachines;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 import gregtech.common.render.IMTERenderer;
@@ -312,6 +317,33 @@ public class ThT_MeltSpinner extends MTEExtendedPowerMultiBlockBase<ThT_MeltSpin
         if (mMaxProgresstime <= 0) return roller.tier;
         boolean enhanced = mOutputFluids != null && mOutputFluids.length > 0;
         return roller.tier | (Math.min(MAX_PARALLELS, activeParallels) << 3) | (enhanced ? 128 : 0);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected SoundResource getActivitySoundLoop() {
+        return MachineSounds.CUSTOM_LOOP;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected @NotNull GTSoundLoop createSoundLoop(SoundResource activitySound) {
+        // Use the renderer's synchronized state, even when the rollers are outside the camera view.
+        return new GTSoundLoop(new ResourceLocation(Tags.MODID, "melt_spinner"), getBaseMetaTileEntity(), false, true) {
+            @Override
+            public float getPitch() {
+                int tier = displayState & 7;
+                float cooling = (displayState & 128) != 0 ? .05f : 0f;
+                // Follow GT's fade for spin-up and coast-down, keeping the 8x roller speed in a comfortable range.
+                return .70f + super.getVolume() * (.12f + .08f * tier + cooling);
+            }
+
+            @Override
+            public float getVolume() {
+                int jets = (displayState >> 3) & 15;
+                return super.getVolume() * (.76f + .03f * jets);
+            }
+        }.setPosition(new LinearSound(this, -1, 2, 2, 2, 2, 2, 24));
     }
 
     @Override

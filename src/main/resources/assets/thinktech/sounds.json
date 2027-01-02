@@ -7,5 +7,41 @@
         "stream": false
       }
     ]
+  },
+  "projection_stepper": {
+    "category": "block",
+    "sounds": ["thinktech:projection_stepper"]
+  },
+  "stepper_shutter": {
+    "category": "block",
+    "sounds": ["thinktech:stepper_shutter"]
+  },
+  "stepper_slide": {
+    "category": "block",
+    "sounds": ["thinktech:stepper_slide"]
+  },
+  "mask_writer": {
+    "category": "block",
+    "sounds": ["thinktech:mask_writer"]
+  },
+  "engine_50df": {
+    "category": "block",
+    "sounds": ["thinktech:engine_50df"]
+  },
+  "fixed_bed_adsorption": {
+    "category": "block",
+    "sounds": ["thinktech:fixed_bed_adsorption"]
+  },
+  "multi_effect_evaporator": {
+    "category": "block",
+    "sounds": ["thinktech:multi_effect_evaporator"]
+  },
+  "roll_to_roll_coater": {
+    "category": "block",
+    "sounds": ["thinktech:roll_to_roll_coater"]
+  },
+  "melt_spinner": {
+    "category": "block",
+    "sounds": ["thinktech:melt_spinner"]
   }
 }

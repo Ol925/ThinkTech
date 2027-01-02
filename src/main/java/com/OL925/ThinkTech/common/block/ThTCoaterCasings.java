@@ -7,7 +7,6 @@ import java.util.Locale;
 
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -48,11 +47,5 @@ public final class ThTCoaterCasings extends BlockCasingsAbstract {
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> items) {
         for (CoaterComponent part : UPGRADES) items.add(new ItemStack(item, 1, part.meta));
-    }
-
-    @Override
-    public void addInformation(ItemStack stack, EntityPlayer player, List<String> tooltip, boolean advanced) {
-        CoaterComponent part = CoaterComponent.fromMeta(false, stack.getItemDamage());
-        if (part != null) tooltip.add(part.description());
     }
 }

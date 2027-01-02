@@ -11,10 +11,14 @@ import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Recipe.ThTRecipeMap;
 import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.client.MachineSounds;
 import com.OL925.ThinkTech.common.block.ThTCasings0;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
 import com.OL925.ThinkTech.gui.ThT_FixedBedAdsorptionTowerGui;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import gregtech.api.enums.SoundResource;
 import gregtech.api.interfaces.ITexture;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
@@ -22,6 +26,8 @@ import gregtech.api.logic.ProcessingLogic;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.render.TextureFactory;
 import gregtech.api.util.MultiblockTooltipBuilder;
+import gregtech.client.GTSoundLoop;
+import gregtech.client.volumetric.LinearSound;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
@@ -73,6 +79,34 @@ public class ThT_FixedBedAdsorptionTower extends AdsorptionTowerStructure {
 
     public int getDisplayedBedCount() {
         return mMachine ? bedCount : 0;
+    }
+
+    @SideOnly(Side.CLIENT)
+    private LinearSound bedSound;
+
+    @Override
+    public byte getUpdateData() {
+        return (byte) getDisplayedBedCount();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void onValueUpdate(byte beds) {
+        int top = FIRST_BED_Y + beds * BED_HEIGHT - 1;
+        bedSound = beds == 0 ? null : new LinearSound(this, 0, FIRST_BED_Y, 3, 0, top, 3, 56);
+        if (activitySoundLoop != null && bedSound != null) activitySoundLoop.setPosition(bedSound);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected SoundResource getActivitySoundLoop() {
+        return bedSound == null ? null : MachineSounds.CUSTOM_LOOP;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected @NotNull GTSoundLoop createSoundLoop(SoundResource activitySound) {
+        return MachineSounds.loop(getBaseMetaTileEntity(), "fixed_bed_adsorption", bedSound);
     }
 
     @Override

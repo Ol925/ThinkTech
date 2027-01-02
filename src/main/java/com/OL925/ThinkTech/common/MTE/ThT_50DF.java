@@ -34,6 +34,7 @@ import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 
 import com.OL925.ThinkTech.Tags;
+import com.OL925.ThinkTech.client.MachineSounds;
 import com.OL925.ThinkTech.common.init.ThTBlockLoader;
 import com.OL925.ThinkTech.gui.ThT_50DFGui;
 import com.gtnewhorizon.structurelib.alignment.IAlignmentLimits;
@@ -44,9 +45,12 @@ import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 import com.gtnewhorizon.structurelib.structure.ISurvivalBuildEnvironment;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.GregTechAPI;
 import gregtech.api.casing.Casings;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.SoundResource;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.IIconContainer;
 import gregtech.api.interfaces.ITexture;
@@ -69,6 +73,8 @@ import gregtech.api.util.GTRecipe;
 import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.shutdown.ShutDownReason;
+import gregtech.client.GTSoundLoop;
+import gregtech.client.volumetric.LinearSound;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
 public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implements ISurvivalConstructable {
@@ -408,6 +414,19 @@ public class ThT_50DF extends MTEExtendedPowerMultiBlockBase<ThT_50DF> implement
         if (mDynamoHatches.isEmpty() && mExoticDynamoHatches.isEmpty()) {
             errors.add(StructureErrors.hatchCount(ErrorType.TOO_FEW, Dynamo, 0, 1));
         }
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected SoundResource getActivitySoundLoop() {
+        return MachineSounds.CUSTOM_LOOP;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    protected @NotNull GTSoundLoop createSoundLoop(SoundResource activitySound) {
+        return MachineSounds.loop(getBaseMetaTileEntity(), "engine_50df",
+            new LinearSound(this, -20, 2, 1, -3, 2, 1, 40));
     }
 
     @Override

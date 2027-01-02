@@ -78,6 +78,22 @@ public class ThTRecipeMap {
         .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.R2R.vacuum"))
         .build();
 
+    public static final RecipeMap<RecipeMapBackend> ProjectionStepper = RecipeMapBuilder
+        .of("tht.recipe.projection_stepper")
+        .maxIO(2, 1, 0, 0)
+        .minInputs(2, 0)
+        .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.Stepper.objective"))
+        .build();
+
+    public static final RecipeMap<RecipeMapBackend> MaskWriter = RecipeMapBuilder
+        .of("tht.recipe.mask_writer")
+        .maxIO(3, 1, 0, 0)
+        .minInputs(3, 0)
+        .progressBar(GTUITextures.PROGRESSBAR_ARROW_MULTIPLE)
+        .neiSpecialInfoFormatter(new SimpleSpecialValueFormatter("value.MaskWriter.column"))
+        .build();
+
     public static final RecipeMap<RecipeMapBackend> MeltSpinner = RecipeMapBuilder
         .<RecipeMapBackend>of("tht.recipe.melt_spinner", properties -> new RecipeMapBackend(properties) {
             // Allow filtered hatches to accept optional coolant even though only the melt is a recipe input.

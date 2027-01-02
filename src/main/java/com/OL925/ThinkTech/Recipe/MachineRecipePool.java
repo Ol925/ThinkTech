@@ -720,45 +720,16 @@ public class MachineRecipePool {
             .addTo(ThTRecipeMap.GeneralChemicalFactory);
 
         //光刻胶预处理五种晶圆
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Circuit_Silicon_Wafer.get(1))
-            .fluidInputs(ThTMaterial.Photoresist.getFluidOrGas(200))
-            .itemOutputs(PWAFER.get(1))
-            .eut(RECIPE_LV)
-            .duration(20 * 25)
-            .addTo(RecipeMaps.laserEngraverRecipes);
-
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Circuit_Silicon_Wafer2.get(1))
-            .fluidInputs(ThTMaterial.Photoresist.getFluidOrGas(200))
-            .itemOutputs(PWAFER.get(1))
-            .eut(RECIPE_MV)
-            .duration(20 * 25)
-            .addTo(RecipeMaps.laserEngraverRecipes);
-
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Circuit_Silicon_Wafer3.get(1))
-            .fluidInputs(ThTMaterial.Photoresist.getFluidOrGas(200))
-            .itemOutputs(PWAFER.get(1))
-            .eut(RECIPE_EV)
-            .duration(20 * 25)
-            .addTo(RecipeMaps.laserEngraverRecipes);
-
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Circuit_Silicon_Wafer4.get(1))
-            .fluidInputs(ThTMaterial.Photoresist.getFluidOrGas(200))
-            .itemOutputs(PWAFER.get(1))
-            .eut(RECIPE_IV)
-            .duration(20 * 25)
-            .addTo(RecipeMaps.laserEngraverRecipes);
-
-        GTValues.RA.stdBuilder()
-            .itemInputs(ItemList.Circuit_Silicon_Wafer5.get(1))
-            .fluidInputs(ThTMaterial.Photoresist.getFluidOrGas(200))
-            .itemOutputs(PWAFER.get(1))
-            .eut(RECIPE_LuV)
-            .duration(20 * 25)
-            .addTo(RecipeMaps.laserEngraverRecipes);
+        for (ItemList wafer : new ItemList[] { ItemList.Circuit_Silicon_Wafer, ItemList.Circuit_Silicon_Wafer2,
+            ItemList.Circuit_Silicon_Wafer3, ItemList.Circuit_Silicon_Wafer4, ItemList.Circuit_Silicon_Wafer5 }) {
+            GTValues.RA.stdBuilder()
+                .itemInputs(wafer.get(1))
+                .fluidInputs(ThTMaterial.Photoresist.getFluidOrGas(200))
+                .itemOutputs(PWAFER.get(1))
+                .eut(RECIPE_MV)
+                .duration(20 * 25)
+                .addTo(RecipeMaps.laserEngraverRecipes);
+        }
 
         // CsOH + HCOOH → HCOOCs + H₂O。铯可由铯榴石取得，首次制液不依赖钻井平台。
         GTValues.RA.stdBuilder()
